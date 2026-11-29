@@ -1,7 +1,7 @@
 id: no-skip-without-reason
 language: Python
 severity: error
-message: Say why the test is skipped (reason="..."), so it can be revisited
+message: Say why the test is skipped or expected to fail (reason="..."), so it can be revisited
 note: |
   An unexplained skip or xfail is never revisited, and the test it hides stops
   protecting anything.
@@ -14,9 +14,25 @@ rule:
             inside:
               kind: call
               field: function
-    # skip() and pytest.skip() with no reason at all.
-    - pattern: pytest.mark.skip()
-    - pattern: pytest.skip()
+    - all:
+        - any:
+            - pattern: pytest.mark.skip($$$)
+            - pattern: pytest.skip($$$)
+            - pattern: pytest.xfail($$$)
+        - not:
+            has:
+              kind: argument_list
+              has:
+                any:
+                  - kind: keyword_argument
+                    has:
+                      field: name
+                      regex: "^reason$"
+                  - pattern: $POSITIONAL
+                    not:
+                      any:
+                        - kind: keyword_argument
+                        - kind: comment
     # xfail's first positional argument is the condition, so only reason= counts.
     - all:
         - pattern: pytest.mark.xfail($$$)
@@ -24,10 +40,12 @@ rule:
             has:
               kind: argument_list
               has:
-                kind: keyword_argument
-                has:
-                  field: name
-                  regex: "^reason$"
+                any:
+                  - kind: dictionary_splat
+                  - kind: keyword_argument
+                    has:
+                      field: name
+                      regex: "^reason$"
 constraints:
   MARK:
     regex: "^(skip|xfail)$"

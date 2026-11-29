@@ -43,7 +43,7 @@ Only for rules that passed step 0. Try them in this order and stop at the first 
 
 Use the existing hook when it covers the standard. Keep it pinned to a full tag or SHA in `.pre-commit-config.yaml` and skip steps 2 to 6.
 
-If no tool fits, or the check grows past what step 0 allows, the rule is judgment: mark it `enforcement: llm-review` and stop. Do not force a pattern at the cost of false positives; a narrower check shipped as `warning` is better than a broad one that people learn to ignore.
+If no tool fits, or the check grows past what step 0 allows, the rule is judgment: mark it `enforcement: llm-review` and stop. Narrow the check to a construct it can identify reliably, and keep the remaining guidance in prose.
 
 ## 2. Write the YAML
 
@@ -94,12 +94,9 @@ rulepack lint --only scan --json
 
 The scan skips the `[scan].exclude` globs. Count the findings whose `rule` is `<id>` and look at each one: is it a real violation or a false positive? Fix false positives in the rule (back to step 2).
 
-## 6. Pick the severity
+## 6. Enforce as an error
 
-- `error` if there are 0 violations, or you fix all of them in the same change.
-- Otherwise `warning`, plus a migration issue. `rulepack lint --changed` (and `make lint-rules-changed`) passes `--error` to ast-grep, so a `warning` rule still fails on new or touched code; only the old instances are tolerated.
-
-Never ship as `error` a rule that would break `main` on the next CI run.
+Set ast-grep checks to `severity: error`. Fix every existing violation in the same change and verify the full scan passes before shipping the check. If the migration is too large for the current change, defer the check until the code is ready.
 
 ## 7. Update the Checks section
 
@@ -113,7 +110,7 @@ Reread everything you generated. Rewrite any identifier of the analyzed repo, UR
 
 ```bash
 rulepack lint
-rulepack lint --changed   # only the changed files, warnings included
+rulepack lint --changed   # only the changed files
 ```
 
 A repo with `make lint-rules` targets may call them instead; they run the same command.

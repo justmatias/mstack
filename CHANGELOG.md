@@ -2,6 +2,47 @@
 
 <!-- version list -->
 
+## v8.3.0 (2026-11-29)
+
+### Bug Fixes
+
+- **lint**: Catch broad exceptions in pytest raises tuples
+  ([`8fc74c0`](https://github.com/justmatias/mstack/commit/8fc74c0ca4dad6909a4e9917c24246033d0fe279))
+
+- **lint**: Catch missing pytest skip and xfail reasons
+  ([`ee7a401`](https://github.com/justmatias/mstack/commit/ee7a401144ae079a4273275ca2ea8d5648633229))
+
+- **reflect**: Prefer standalone automated checks
+  ([`4ce1589`](https://github.com/justmatias/mstack/commit/4ce158925087c1f6389b587cde1736d6200898a1))
+
+### Documentation
+
+- **rules**: Link existing pytest checks
+  ([`f20145e`](https://github.com/justmatias/mstack/commit/f20145ea0b2ea11e64d09b53b33e34203e0aa1d4))
+
+- **rules**: Link the model boilerplate check
+  ([`51246e0`](https://github.com/justmatias/mstack/commit/51246e06c1d68b924dabbe2ad4cc873e989e2cc6))
+
+### Features
+
+- **lint**: Enforce Conventional Commit message format
+  ([`2a1915c`](https://github.com/justmatias/mstack/commit/2a1915c932baf8631a027c9e023ada10fad1245e))
+
+- **lint**: Fail the full scan on every rule violation
+  ([`afbefce`](https://github.com/justmatias/mstack/commit/afbefceea7a0a52167121d3589ee7a6c34824582))
+
+### Refactoring
+
+- **lint**: Leave commit messages to commitlint
+  ([`5c0ffa3`](https://github.com/justmatias/mstack/commit/5c0ffa3830500c019d29c8db1d5bae35c2598ee1))
+
+- **rules**: Defer fixture syntax to lint checks
+  ([`b4ff3d5`](https://github.com/justmatias/mstack/commit/b4ff3d50cbedf5f458c724fec9bacbec770b2642))
+
+- **rules**: Defer import syntax to lint checks
+  ([`864bd97`](https://github.com/justmatias/mstack/commit/864bd97c5a14f1a1c1b11f4f3759bac89ca5c9d8))
+
+
 ## v8.2.0 (2026-11-29)
 
 ### Features

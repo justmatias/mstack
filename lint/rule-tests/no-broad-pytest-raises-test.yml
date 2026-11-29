@@ -7,6 +7,8 @@ valid:
   - |
     with pytest.raises(ItemException, match="missing"):
         load_item()
+  - |
+    pytest.raises((ValueError, ItemException))
 invalid:
   - |
     with pytest.raises(Exception):
@@ -14,3 +16,7 @@ invalid:
   - |
     with pytest.raises(BaseException, match="stop"):
         run()
+  - |
+    pytest.raises((ValueError, Exception))
+  - |
+    pytest.raises((BaseException, ValueError), match="stop")

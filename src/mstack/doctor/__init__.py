@@ -1,10 +1,3 @@
-"""`mstack doctor`: whether this machine is set up like the others.
-
-Every check is a function from a `Context` to a list of `Result`s, registered in
-`CHECKS`. Adding a check means adding one function. Doctor only reports: each
-problem comes with the command or step that fixes it.
-"""
-
 import argparse
 import importlib.metadata
 import json
@@ -80,6 +73,12 @@ def parse_tool(value: str) -> str:
 
 
 def run_checks(context: Context, checks: list[Check] | None = None) -> list[Result]:
+    """`mstack doctor`: whether this machine is set up like the others.
+
+    Every check is a function from a `Context` to a list of `Result`s, registered in
+    `CHECKS`. Adding a check means adding one function. Doctor only reports: each
+    problem comes with the command or step that fixes it.
+    """
     return [result for check in checks or CHECKS for result in check(context)]
 
 

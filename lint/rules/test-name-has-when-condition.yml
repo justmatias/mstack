@@ -1,6 +1,6 @@
 id: test-name-has-when-condition
 language: Python
-severity: warning
+severity: error
 message: Name tests test_<behavior>_when_<condition>
 note: State the tested behavior and the condition that exercises it.
 files:

@@ -18,4 +18,8 @@ alwaysApply: false
 Why: sleeps make tests slow and flaky; a broad `pytest.raises` passes on the wrong error; an unexplained skip is never revisited; tests tied to internals break on refactors and can miss regressions. Keep specialized setup near the tests that use it.
 
 ## Checks
+- enforced-by: no-sleep-in-tests
+- enforced-by: no-broad-pytest-raises
+- enforced-by: no-skip-without-reason
+- enforced-by: test-name-has-when-condition
 - enforcement: llm-review

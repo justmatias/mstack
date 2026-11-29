@@ -1,6 +1,6 @@
 id: conftest-has-only-fixtures
 language: Python
-severity: warning
+severity: error
 message: Keep fixtures and pytest hooks here; move plain helpers to a helpers.py beside this conftest.py
 note: |
   pytest loads conftest.py for its fixtures and hooks. A plain helper there is

@@ -9,4 +9,10 @@ rule:
   pattern: pytest.raises($EXCEPTION $$$)
 constraints:
   EXCEPTION:
-    regex: "^(Exception|BaseException)$"
+    any:
+      - kind: identifier
+        regex: "^(Exception|BaseException)$"
+      - kind: tuple
+        has:
+          kind: identifier
+          regex: "^(Exception|BaseException)$"

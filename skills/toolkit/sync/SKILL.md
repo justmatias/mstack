@@ -77,7 +77,7 @@ In `--check` mode, print the table, write nothing, and fail if any row is not `o
 ## 6. Apply what was approved
 
 - `new` covered by a pack: add the pack to `packs` in `.rulepack.toml` if it is not selected yet, run `rulepack packs lock` when the source is a new git source, and add `- enforced-by: <pack check id>` to the rule's Checks section. Write no local check.
-- `new`, `stale` otherwise: follow [authoring-a-check.md](references/authoring-a-check.md) end to end, including the synthetic invalid case and the severity decision.
+- `new`, `stale` otherwise: follow [authoring-a-check.md](references/authoring-a-check.md) end to end, including the synthetic invalid case and the full-scan cleanup before enabling the check.
 - `broken-link`: repair a link that connects distinct guidance to a check. Otherwise remove the link and keep the standalone check.
 - `duplicate`: remove the repeated prose. Use the existing linter when it covers the standard.
 - `judgment-unmarked`: add `- enforcement: llm-review` to its Checks section.
@@ -101,6 +101,6 @@ A short list, no preamble:
 - Checks created, updated and deleted (`id`, severity).
 - Rules marked as judgment.
 - Translations proposed or applied.
-- Existing violations per new check, and the severity chosen.
+- Existing violations fixed for each new check, and any check deferred for migration.
 - Abstracted: what was generalized. Dropped: anything `domain-dependent`, with the reason.
 - Pending: what was not approved or could not be checked.

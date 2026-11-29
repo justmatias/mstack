@@ -17,6 +17,12 @@ valid:
     def test_optional():
         if not installed():
             pytest.skip("the optional extra is not installed")
+  - |
+    pytest.xfail("optional feature is unavailable")
+  - |
+    pytest.skip(reason="optional feature is unavailable", allow_module_level=True)
+  - |
+    pytest.mark.xfail(**marker_options)
 invalid:
   - |
     @pytest.mark.skip
@@ -33,3 +39,9 @@ invalid:
   - |
     def test_optional():
         pytest.skip()
+  - |
+    pytest.xfail()
+  - |
+    pytest.skip(allow_module_level=True)
+  - |
+    pytest.mark.skip(unused=True)

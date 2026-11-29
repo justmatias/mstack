@@ -7,6 +7,8 @@ import pytest
 from mstack.guards.check_skills import find_skills
 from tests.conftest import REPOSITORY_ROOT
 
+from .helpers import write_grouped_skill
+
 
 @pytest.fixture
 def skills_sandbox(tmp_path: Path) -> Path:
@@ -266,3 +268,80 @@ def layout_coverage(run_mstack, import_linter_layout: Path):
 @pytest.fixture
 def _write_invalid_rulepack_config(rules_sandbox: Path) -> None:
     (rules_sandbox / ".rulepack.toml").write_text("sgconfig = [\n", encoding="utf-8")
+
+
+@pytest.fixture(
+    params=[
+        ("---\nname: sync", "name: sync", "[frontmatter] no '---'"),
+        ("name: sync", "name: [sync", "[frontmatter] invalid frontmatter"),
+        (
+            "name: sync",
+            "name: Sync_Rules",
+            "[name] 'Sync_Rules' is not kebab-case",
+        ),
+        ('description: "Sync', 'description: ""\nold: "Sync', "[description] missing"),
+        ('description: "Sync', 'description: "' + "x" * 1025, "over 1024"),
+        (
+            "[discovery](references/discovery.md)",
+            "[discovery](references/gone.md)",
+            "[links] 'references/gone.md' does not exist",
+        ),
+        (
+            "[discovery](references/discovery.md)",
+            "[discovery](../../README.md)",
+            "[links] '../../README.md' points outside the skills folder",
+        ),
+        ("> **Principles (always apply):**", "Principles:", "[principles]"),
+        (
+            "name: sync",
+            "name: sync\nauthor: someone",
+            "[keys] unknown frontmatter key 'author'",
+        ),
+    ],
+    ids=[
+        "no-frontmatter",
+        "bad-yaml",
+        "not-kebab-case",
+        "empty-description",
+        "long-description",
+        "broken-link",
+        "link-outside",
+        "no-principles",
+        "unknown-key",
+    ],
+)
+def broken_skill(request) -> tuple[str, str, str]:
+    return request.param
+
+
+@pytest.fixture(
+    params=[
+        (
+            '  upstream-commit: "e58dd043600587dbaf58ba315e7f2b38373eeb43"\n',
+            "",
+            "'adapted-from' needs a 'upstream-commit' set to a 40-character sha",
+        ),
+        (
+            '"e58dd043600587dbaf58ba315e7f2b38373eeb43"',
+            '"e58dd04"',
+            "'adapted-from' needs a 'upstream-commit' set to a 40-character sha",
+        ),
+        ("license: MIT\n", "", "'adapted-from' without 'license'"),
+    ],
+    ids=["no-upstream-commit", "short-sha", "no-license"],
+)
+def incomplete_credit(request) -> tuple[str, str, str]:
+    return request.param
+
+
+@pytest.fixture
+def grouped_skills(tmp_path: Path) -> Path:
+    root = tmp_path / "skills"
+    write_grouped_skill(root, "toolkit", "sync")
+    principles = root / "toolkit" / "sync" / "references" / "principles.md"
+    principles.parent.mkdir()
+    principles.write_text(
+        "> **Principles (always apply):** English only; practices, not domain.\n",
+        encoding="utf-8",
+    )
+    return root

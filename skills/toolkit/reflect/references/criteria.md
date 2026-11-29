@@ -6,8 +6,8 @@
 
 | Kind | Means | Ends up as |
 | --- | --- | --- |
-| **pattern** | A concrete construct one simple ast-grep rule can deny from the file alone, with no false positives | Prose rule + ast-grep check |
-| **architecture** | A dependency between modules one import-linter contract can deny | Prose rule + import-linter contract |
+| **pattern** | A concrete construct one simple ast-grep rule can deny from the file alone, with no false positives | Ast-grep check or existing linter |
+| **architecture** | A dependency between modules one import-linter contract can deny | Import-linter contract |
 | **judgment** | Anything else, including what a tool could check only with complex logic, cross-file knowledge or many exceptions | Prose rule with `enforcement: llm-review` |
 | **borderline** | Fails one of the static tests, but not clearly | Both options prepared; the user picks |
 
@@ -18,7 +18,7 @@ For pattern and architecture, name the generic construct to match ("a call to `d
 - **Durable:** still true in six months, once paths, SHAs, versions and code shapes have changed.
 - **Specific:** broad enough to apply across tasks, precise enough that a future agent recognizes when to use it. Reject platitudes ("write good code") and one-off facts ("this skill has 175 tokens").
 - **Decision-changing:** a future agent does something different because of it, not just reads more text.
-- **Checked when possible:** a finding a lint or contract could enforce becomes a `rule:` row with its kind, never Backlog. Skill prose is for workflow, not for coding conventions.
+- **Checked when possible:** a finding a lint or contract could enforce becomes a `rule:` row with its kind, never Backlog. A check that fully expresses a convention stands alone. Link it from any related prose that still requires judgment.
 - **Existing rule first:** edit the related `.mdc` rather than adding a duplicate. A finding that contradicts an existing rule is a `conflict` row with both side by side; never resolve it yourself.
 - **Existing skill first:** a skill edit routes only to a skill the session used. A skill that should have fired but did not gets `tune description:`. A new skill only when no existing one is a real home and the pattern recurs.
 - **Not already covered:** read the target skill or rule first. If it already says this clearly, reject as `already-covered`; if it says it weakly or where it is easy to miss, propose a wording or placement change instead of a duplicate.
@@ -31,7 +31,7 @@ No preamble. One sentence per cell.
 
 | Problem | Proposal | Routing | Kind |
 | --- | --- | --- | --- |
-| A coding convention from the chat | Prose rule + check: the generic construct | `rule: <rules_dir>/<file>.mdc` or `new: <name>` | pattern / architecture / judgment / borderline |
+| A coding convention from the chat | Check, prose, or both for the generic convention | `rule: <path or check id>` or `new: <name>` | pattern / architecture / judgment / borderline |
 | A finding that contradicts an existing rule | `conflict:` existing rule (path:line) vs the proposed one | `rule: <path>` | kind |
 | A failure mode in a skill the session used | The change to that skill's body | Skill path and section | - |
 | A skill that existed but did not trigger | Tune its description so it fires next time | `tune description: <skill path>` | - |
