@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v8.2.0 (2026-11-29)
+
+### Features
+
+- **rules**: Import sibling modules relatively
+  ([`6d01cd8`](https://github.com/justmatias/mstack/commit/6d01cd8d815e58956ff9a43a2d035ac90925a2ce))
+
+
 ## v8.1.0 (2026-11-28)
 
 ### Bug Fixes
