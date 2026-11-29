@@ -23,4 +23,8 @@ metadata:
 Why: a consistent history is what release tooling, reviewers and agents reading `git log` rely on; a secret pushed once must be rotated; a typed branch name tells reviewers what a branch holds before they open it; direct commits and force-pushes skip review and rewrite what others built on; the author of record owns the change.
 
 ## Checks
+- enforced-by-hook: conventional-commit-msg
+- enforced-by-hook: detect-private-key
+- enforced-by-hook: gitleaks
+- enforced-by-hook: no-commit-to-branch
 - enforcement: llm-review
