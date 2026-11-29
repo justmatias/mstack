@@ -1,10 +1,3 @@
-"""Where each tool keeps its user-level files, on Linux, macOS, Windows and WSL.
-
-Every tool uses the user's home, except Cursor on WSL: Cursor runs on Windows and
-reads the Windows profile (`.cursor` under `%USERPROFILE%`), not `~/.cursor` inside WSL.
-So on WSL the two tools live in different homes, and "both" means two copies.
-"""
-
 import argparse
 import functools
 import json
@@ -86,7 +79,7 @@ def windows_profile_from_cmd() -> Path | None:
 def tool_homes(
     platform: Platform | None = None, environ: Mapping[str, str] | None = None
 ) -> dict[str, Path]:
-    """The home each tool's user folder lives in (`<home>/.claude`, `<home>/.cursor`)."""
+    """Return each tool's home. Cursor on WSL reads the Windows profile."""
     platform = platform or detect(environ=environ)
     home = Path.home()
     cursor_home = home

@@ -127,7 +127,7 @@ uv sync                          # dev dependencies
 uv run pre-commit install        # installs the pre-commit and commit-msg hooks
 uv run poe lint                  # every pre-commit hook on every file
 uv run poe lint-rules            # rulepack lint: check tests, full scan and guards
-uv run poe lint-rules-changed    # rulepack lint --changed: the scan covers only changed files and warnings fail
+uv run poe lint-rules-changed    # rulepack lint --changed: the scan covers only changed files
 uv run poe test                  # pytest
 ```
 

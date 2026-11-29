@@ -1,10 +1,3 @@
-"""What mstack ships in the checkout, and the folders each tool loads it from.
-
-With both tools, skills and agents go to ~/.claude only: Cursor also loads those
-folders, and a second copy would show every item twice. On WSL, Cursor runs on
-Windows and reads the Windows profile, so there both tools get their own copy.
-"""
-
 from pathlib import Path
 
 TOOLS = ("claude", "cursor", "codex")
@@ -30,7 +23,11 @@ def uses_codex(tool: str) -> bool:
 
 
 def copied_folders(tool: str, home: Path, cursor_home: Path, folder: str) -> list[Path]:
-    """The folders a copied kind (skills, agents) installs into."""
+    """Return install folders for copied skills or agents.
+
+    Cursor also loads Claude's folders when both tools use the same home.
+    A separate Cursor home needs its own copy.
+    """
     claude = home / ".claude" / folder
     cursor = cursor_home / ".cursor" / folder
     if not uses_cursor(tool):

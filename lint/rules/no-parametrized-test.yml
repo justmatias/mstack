@@ -1,6 +1,6 @@
 id: no-parametrized-test
 language: Python
-severity: warning
+severity: error
 message: Parametrize a fixture with @pytest.fixture(params=...) and take it in the test
 note: |
   A parametrized fixture keeps a test's signature to fixtures only, and every test

@@ -3,16 +3,12 @@ from pathlib import Path
 import pytest
 
 from mstack.render import FrontmatterError, render_rule, split_frontmatter
-from tests.conftest import REPOSITORY_ROOT
-
-RULE_FILES = sorted((REPOSITORY_ROOT / "rules").glob("*.mdc"))
 
 
-@pytest.mark.parametrize("mdc", RULE_FILES, ids=[path.stem for path in RULE_FILES])
-def test_every_repository_rule_renders_as_the_skill_describes(
-    mdc: Path, expected_rendering
+def test_rule_renders_as_documented_when_loaded_from_the_repository(
+    rule_file: Path, expected_rendering
 ):
-    text = mdc.read_text()
+    text = rule_file.read_text()
 
     rendered = render_rule(text)
 
@@ -21,19 +17,19 @@ def test_every_repository_rule_renders_as_the_skill_describes(
     assert "## Checks" not in rendered
 
 
-def test_rule_without_globs_has_no_applies_line():
+def test_render_omits_applies_line_when_globs_are_absent():
     rendered = render_rule("---\ndescription: Always\nalwaysApply: true\n---\n# Rule\n")
 
     assert rendered == "# Rule\n"
 
 
-def test_section_after_checks_is_kept():
+def test_render_keeps_section_when_it_follows_checks():
     rendered = render_rule("# Rule\n\n## Checks\n- enforced-by: x\n\n## Notes\nKeep.\n")
 
     assert rendered == "# Rule\n\n## Notes\nKeep.\n"
 
 
-def test_unclosed_frontmatter_is_rejected():
+def test_render_rejects_frontmatter_when_the_closing_delimiter_is_missing():
     with pytest.raises(FrontmatterError):
         split_frontmatter("---\ndescription: x\n# Rule\n")
 
