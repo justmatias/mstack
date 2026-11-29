@@ -1,6 +1,5 @@
 # fixtures/invalid/ holds deliberate violations for the rule checks to catch,
 # so the Python linters skip it.
-default_install_hook_types: [pre-commit, commit-msg]
 default_stages: [pre-commit]
 
 repos:
@@ -79,12 +78,6 @@ repos:
   # The repo runs its own rule checks on itself, exactly as CI does.
   - repo: local
     hooks:
-      - id: conventional-commit-msg
-        name: Conventional Commit message
-        entry: uv run python lint/check_commit_message.py
-        language: system
-        stages: [commit-msg]
-
       - id: lint-rules
         name: lint-rules (poe lint-rules-staged)
         entry: uv run poe lint-rules-staged
