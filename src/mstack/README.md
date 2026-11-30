@@ -1,6 +1,6 @@
 # mstack (package)
 
-The `mstack` command installs and checks mstack's content on this machine: `cleanup`, `doctor`, `platform`, `render-rule`, `rule-tests-check` and `skills-check`, and the `coverage` guard. The ast-grep and import-linter checks run through [rulepack](https://github.com/justmatias/rulepack). Install it on your `PATH` with `uv tool install --editable <checkout>`; inside this repo, `uv run mstack` uses the dev environment.
+The `mstack` command installs and checks mstack's content on this machine: `cleanup`, `doctor`, `platform`, `render-rule`, `rule-tests-check` and `skills-check`, and the `coverage` guard. The ast-grep checks run through [rulepack](https://github.com/justmatias/rulepack). Install it on your `PATH` with `uv tool install --editable <checkout>`; inside this repo, `uv run mstack` uses the dev environment.
 
 | Command | Module | What it does |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Reports the fix for each problem. `--tool` takes a comma-separated list of `clau
 | Group | Checks | Status when it fails |
 | --- | --- | --- |
 | `tools` | `uv` and `git` on `PATH`; `gh` (used by `correct` and `integrate`) | error; warn for `gh` |
-| `cli` | `mstack` on `PATH` reports this version (`mstack --version`); `rulepack` is on `PATH` and runs. The fix installs the tag in `[tool.mstack] rulepack` | error |
+| `cli` | `mstack` on `PATH` reports this version (`mstack --version`); `rulepack` is on `PATH` and runs. The fix installs the Git revision in `[tool.mstack] rulepack` | error |
 | `source` | the checkout exists and is a git repo; uncommitted changes | error; warn |
 | `skills` | expected folders contain every mstack skill and pass `skills-check --profile generic`. Codex uses `~/.agents/skills/`. Cursor warns when a skill appears in multiple user skill folders it loads | error; warn for duplicates |
 | `rules` | Claude Code rules exist without frontmatter. The active Codex global instructions file has exactly one managed block | error |

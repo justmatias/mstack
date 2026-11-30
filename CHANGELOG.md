@@ -2,6 +2,17 @@
 
 <!-- version list -->
 
+## v8.3.1 (2026-11-30)
+
+### Bug Fixes
+
+- **lint**: Migrate mstack to the Rulepack checks layout
+  ([`8fec6a1`](https://github.com/justmatias/mstack/commit/8fec6a134c9e19145b984a1eebeac1d9d2f1a0c8))
+
+- **lint**: Pin the published Rulepack v0.15.0 tag
+  ([`ab101e5`](https://github.com/justmatias/mstack/commit/ab101e557fa833f814b81c7b864a1ef4cf4acb82))
+
+
 ## v8.3.0 (2026-11-29)
 
 ### Bug Fixes
