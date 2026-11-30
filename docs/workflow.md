@@ -20,7 +20,7 @@ flowchart LR
 - An `.mdc` file gives agents guidance for decisions that automated checks leave open.
 - Each rule ends with a `## Checks` section that names how it is enforced: `enforced-by: <id>` (an ast-grep rule or an import-linter contract), `enforced-by-hook: <id>` (a pre-commit hook such as gitleaks), or `enforcement: llm-review` (a judgment call that only a reviewer can check).
 - A check can stand on its own. If an ast-grep check declares `metadata.source`, `mstack coverage` verifies the prose file exists and lists the check.
-- `rulepack lint` runs the checks' own tests, the scan and import-linter, and `mstack coverage` checks that prose and checks agree. In this repo, `uv run poe lint-rules` runs both, the same way locally, in pre-commit and in CI.
+- `rulepack lint` runs the checks' own tests, the scan, invalid fixture checks and pack manifest validation, and `mstack coverage` checks that prose and checks agree. In this repo, `uv run poe lint-rules` runs both, the same way locally, in pre-commit and in CI.
 
 ## 1. Set up a machine (once per machine)
 
@@ -34,7 +34,7 @@ claude "set up mstack"          # Cursor, opencode: /setup-mstack; Codex: $setup
 
 The setup skill (`.agents/skills/setup-mstack/`) runs from the checkout and is never installed. It:
 
-1. installs the `mstack` CLI (`uv tool install --editable <checkout>`) and `rulepack` at the pinned tag, which brings its own ast-grep and import-linter;
+1. installs the `mstack` CLI (`uv tool install --editable <checkout>`) and `rulepack` at the pinned Git revision, which brings ast-grep;
 2. asks which tools you use, and runs `mstack platform` to find their folders (on WSL, Cursor reads the Windows profile);
 3. compares every skill, rule, agent and setting with what you already have, and shows one plan;
 4. asks only where your own setup differs, backs up anything it replaces to `<folder>/.mstack-backups/<timestamp>/` (a rule beside its rules folder, where no tool loads it), and applies the plan;
@@ -46,7 +46,7 @@ Rules reach Claude Code as `~/.claude/rules/<name>.md`, in the form `mstack rend
 
 ## 2. Adopt rules as checks in a repo (once per repo)
 
-1. **Scaffold the layout.** `rulepack init --dry-run` shows the plan; add `--pre-commit`, `--ci github` and `--makefile` for the optional pieces. It writes `.rulepack.toml`, an ast-grep `sgconfig.yml` with empty `rules/` and `rule-tests/`, and the rules folder (default `.cursor/rules/`). It never overwrites a file.
+1. **Scaffold the layout.** `rulepack init --dry-run` shows the plan; add `--pre-commit`, `--ci github` and `--poe` for the optional pieces. It writes `.rulepack.toml`. Use `--checks-dir lint` to create empty `lint/rules/` and `lint/rule-tests/` directories. It never overwrites a file.
 2. **Turn the existing rules into checks.** Run `/sync`. It reads the repo's rules (`.cursor/rules/`, `AGENTS.md`, `CLAUDE.md`, copilot instructions), splits them into atomic statements, and sorts each one into **pattern** (ast-grep), **architecture** (import-linter) or **judgment** (`llm-review`). For each checkable rule it writes the check, its tests and a synthetic copy of a real past mistake that the check must catch. Nothing is written before you approve the plan.
 3. **Pick the severity.** A new check with no existing violations ships as `error`. A check that existing code still breaks ships as `warning`: the full scan tolerates the old instances, while the changed-files scan fails on new or touched code.
 4. **Wire it in.** With `--pre-commit`, every commit scans the staged files; with `--ci github`, every push to `main` runs the full scan, and every pull request runs both the full and the changed-files scan. Any other CI can run `uvx --from git+https://github.com/justmatias/rulepack@<tag> rulepack lint`.

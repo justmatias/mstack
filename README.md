@@ -41,7 +41,7 @@ When tools share a home, Cursor can use the skills from Claude Code or Codex and
 
 [Agent hooks](hooks/README.md) run checks after edits and at Claude Code and Codex stops, only in projects with `.rulepack.toml`. They run `rulepack hook`.
 
-**2. Use the skills in your projects.** In a repo that has no checks yet, start with `rulepack init` (`--dry-run` shows the plan): it scaffolds `.rulepack.toml`, an ast-grep `sgconfig.yml` and the rules folder, and with `--pre-commit`, `--ci github` or `--makefile` the hooks, the workflow and the Makefile targets below.
+**2. Use the skills in your projects.** In a repo that has no checks yet, start with `rulepack init` (`--dry-run` shows the plan): it scaffolds `.rulepack.toml` and can create the checks folder with `--checks-dir lint`. Use `--pre-commit`, `--ci github` or `--poe` to add hooks, a workflow or Poe tasks.
 
 Skills live in five groups, which setup flattens on install:
 
@@ -113,7 +113,7 @@ Then run `rulepack packs lock` and commit `rulepack.lock`. [`packs.toml`](packs.
 
 Every repo:
 
-- Move `sgconfig`, `importlinter`, `[scan]`, `[hooks]` and `[changed]` from `.mstack.toml` to a new `.rulepack.toml`, and delete `.mstack.toml`. A `rules_dir` or `pre_commit_config` it set becomes a `mstack coverage` flag, as above. In `.pre-commit-config.yaml`, change `repo:` to `https://github.com/justmatias/rulepack`, pin a rulepack tag and rename the hook ids rulepack still ships from `mstack-*` to `rulepack-*`, also in any `enforced-by-hook:` line of the prose rules. Remove the commit-msg hook. Replace `uses: justmatias/mstack@...` with `uses: justmatias/rulepack@...` (the `mstack-version` input becomes `rulepack-version`). Rerun the mstack setup so the agent hooks run `rulepack hook`.
+- Move `[scan]`, `[hooks]` and `[changed]` from `.mstack.toml` to a new `.rulepack.toml`, then delete `.mstack.toml`. Set `checks_dir` to the folder that holds your ast-grep checks and use `sgconfig.yml` for any custom ast-grep settings. Run import-linter through its own hook or CI step if you use it. A `rules_dir` or `pre_commit_config` it set becomes a `mstack coverage` flag, as above. In `.pre-commit-config.yaml`, change `repo:` to `https://github.com/justmatias/rulepack`, pin a rulepack tag and rename the hook ids rulepack still ships from `mstack-*` to `rulepack-*`, also in any `enforced-by-hook:` line of the prose rules. Remove the commit-msg hook. Replace `uses: justmatias/mstack@...` with `uses: justmatias/rulepack@...` (the `mstack-version` input becomes `rulepack-version`). Rerun the mstack setup so the agent hooks run `rulepack hook`.
 
 A repo that also selected packs (`packs = [...]`):
 
@@ -133,7 +133,7 @@ uv run poe test                  # pytest
 
 The tasks are in `[tool.poe.tasks]` in `pyproject.toml`; `uv run poe` lists them.
 
-The `rulepack` that lints this repo is a dev dependency, pinned in `pyproject.toml`. It brings ast-grep and import-linter.
+The `rulepack` that lints this repo is a dev dependency, pinned in `pyproject.toml`. It brings ast-grep.
 
 Prose rules use `## Checks` to declare how they are reviewed. An ast-grep check can stand alone or declare a link to a prose rule with `metadata.source`. `poe lint-rules` fails when:
 

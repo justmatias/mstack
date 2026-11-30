@@ -9,7 +9,7 @@ from mstack.doctor.model import Context, Result, install_fix
 RULEPACK_REPOSITORY = "https://github.com/justmatias/rulepack"
 RULEPACK_SETUP_FIX = (
     "rerun the mstack setup (.agents/skills/setup-mstack/SKILL.md), "
-    "which installs rulepack at the tag the checkout pins"
+    "which installs rulepack at the Git revision the checkout pins"
 )
 
 
@@ -58,7 +58,7 @@ def check_mstack_on_path(context: Context) -> Result:
 
 
 def read_rulepack_pin(checkout: Path | None) -> str | None:
-    """The tag `[tool.mstack] rulepack` pins, or None when the checkout has none."""
+    """The Git revision `[tool.mstack] rulepack` pins, or None when the checkout has none."""
     if checkout is None:
         return None
     try:

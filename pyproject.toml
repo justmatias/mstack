@@ -26,7 +26,7 @@ dev = [
     "poethepoet>=0.49.0",
     "pre-commit>=4",
     "pytest",
-    "rulepack @ git+https://github.com/justmatias/rulepack@v0.7.0",
+    "rulepack @ git+https://github.com/justmatias/rulepack@195e964be6e1ae96679ae3c78fa3fa9262fc8c7d",
     "types-pyyaml",
 ]
 
@@ -47,7 +47,7 @@ sequence = [
 
 [tool.poe.tasks.lint-rules]
 default_item_type = "cmd"
-help = "rulepack lint (check tests, full scan, import-linter) and the guards"
+help = "rulepack lint (check tests, full scan, invalid fixtures, pack manifest) and the guards"
 sequence = ["rulepack lint", { ref = "repo-guards" }]
 
 # The changed-file scan uses the pull request base in CI.
@@ -82,9 +82,9 @@ testpaths = ["tests"]
 # fixtures/ holds sample tests for the rule checks (some break them on purpose).
 norecursedirs = ["fixtures"]
 
-# The rulepack version that setup-mstack installs and doctor names in its fix.
+# The Rulepack Git revision used by setup-mstack and doctor.
 [tool.mstack]
-rulepack = "v0.7.0"
+rulepack = "195e964be6e1ae96679ae3c78fa3fa9262fc8c7d"
 
 ##################################
 # ruff configuration             #
