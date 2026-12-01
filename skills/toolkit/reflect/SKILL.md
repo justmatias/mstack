@@ -1,7 +1,6 @@
 ---
 name: reflect
-description: "Mine the active transcript for coding conventions and durable learnings, and turn each into an automated check, a prose rule for judgment, or a skill edit. Waits for approval before writing anything. Offer a separate mstack contribution for reusable checks and prose rules. Use when the user says reflect, reflect on the rules, turn my corrections into rules, or make this preference a rule."
-disable-model-invocation: true
+description: "Mine the active transcript for coding conventions and durable learnings, and turn each into an automated check, a prose rule for judgment, or a skill edit. Waits for approval before writing anything. Offer a separate mstack contribution for reusable checks and prose rules. Use when the user says reflect, reflect this, reflect on the rules, turn my corrections into rules, or make this preference a rule."
 license: MIT
 metadata:
   adapted-from: "pstack/skills/reflect in cursor/plugins (https://github.com/cursor/plugins/tree/aaeb0ea3a0584995aa8f55ce44c6c5259414b896/pstack/skills/reflect). Thanks to Lauren Tan for the original skill."
@@ -15,7 +14,7 @@ metadata:
 
 Mine this conversation for durable learnings, then route them into rules with checks, or into skill edits.
 
-Invoke when the user says "reflect" or "/reflect". Skip when the conversation is trivial, off-topic, or already covered by an existing rule or skill the parent followed correctly. One-offs are not learnings.
+Invoke when the user asks to reflect on the conversation, including "reflect this" or the explicit `/reflect` command. Skip when the conversation is trivial, off-topic, or already covered by an existing rule or skill the parent followed correctly. One-offs are not learnings.
 
 Shared references (always installed together with `sync`): [rule format](../sync/references/rule-format.md), [authoring a check](../sync/references/authoring-a-check.md), [discovery](../sync/references/discovery.md) (including the Claude Code / Cursor tool names).
 
