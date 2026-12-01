@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v8.4.0 (2026-12-01)
+
+### Features
+
+- **skills**: Enable natural-language invocation of Reflect
+  ([`1602030`](https://github.com/justmatias/mstack/commit/1602030a499b8d09bd9fb0a827c826337038df51))
+
+
 ## v8.3.1 (2026-11-30)
 
 ### Bug Fixes
