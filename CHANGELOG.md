@@ -2,6 +2,36 @@
 
 <!-- version list -->
 
+## v8.5.0 (2026-12-03)
+
+### Documentation
+
+- **rules**: Clarify review guidance for Python and tests
+  ([#95](https://github.com/justmatias/mstack/pull/95),
+  [`16fe95a`](https://github.com/justmatias/mstack/commit/16fe95a562acd1f605894cfdd93a92bd2b57d87d))
+
+- **rules**: Clarify when to use pytest fixture markers
+  ([#94](https://github.com/justmatias/mstack/pull/94),
+  [`defb314`](https://github.com/justmatias/mstack/commit/defb314435a142e81f4d1c6e472701e5f16bed61))
+
+- **rules**: Pass operation-local data explicitly
+  ([#95](https://github.com/justmatias/mstack/pull/95),
+  [`16fe95a`](https://github.com/justmatias/mstack/commit/16fe95a562acd1f605894cfdd93a92bd2b57d87d))
+
+- **rules**: Place helpers with their shared test callers
+  ([#95](https://github.com/justmatias/mstack/pull/95),
+  [`16fe95a`](https://github.com/justmatias/mstack/commit/16fe95a562acd1f605894cfdd93a92bd2b57d87d))
+
+- **rules**: Test application serialization contracts
+  ([#95](https://github.com/justmatias/mstack/pull/95),
+  [`16fe95a`](https://github.com/justmatias/mstack/commit/16fe95a562acd1f605894cfdd93a92bd2b57d87d))
+
+### Features
+
+- **rules**: Add no-type-checking-import check
+  ([`ce9d91e`](https://github.com/justmatias/mstack/commit/ce9d91eb755f46d83b25d5950d9d122448b33d8c))
+
+
 ## v8.4.0 (2026-12-01)
 
 ### Features
