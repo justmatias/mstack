@@ -12,9 +12,4 @@ rule:
   kind: subscript
   has:
     field: value
-    any:
-      - pattern: $RESPONSE.json()
-      - kind: subscript
-        has:
-          field: value
-          pattern: $RESPONSE.json()
+    pattern: $RESPONSE.json()
