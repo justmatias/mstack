@@ -1,0 +1,15 @@
+---
+description: How to read data without repeating queries
+globs: "**/*.py"
+alwaysApply: false
+---
+
+# Data access
+
+- When a check has to load a record that its caller also needs, return the record instead of querying it again.
+- Don't query once per item inside a loop. Fetch the whole set in one query.
+
+Why: every repeated read is another round trip whose cost grows with the data, and two reads of the same record can disagree.
+
+## Checks
+- enforcement: llm-review

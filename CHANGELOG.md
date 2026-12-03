@@ -2,6 +2,33 @@
 
 <!-- version list -->
 
+## v8.6.0 (2026-12-03)
+
+### Bug Fixes
+
+- **lint**: Report a chained body subscript only once
+  ([`ecabba6`](https://github.com/justmatias/mstack/commit/ecabba62c83d16a19e65cfc01ae161bfec4a615e))
+
+### Documentation
+
+- **rules**: Require state assertions around state changes
+  ([`8862e5d`](https://github.com/justmatias/mstack/commit/8862e5df866a42f9b9c0fd17310a3b1568608eab))
+
+- **rules**: State the new test assertion conventions
+  ([`120dd02`](https://github.com/justmatias/mstack/commit/120dd0295fcc14382943386ee1d062de862c0700))
+
+### Features
+
+- **rules**: Add data access guidance on repeated queries
+  ([`27bd491`](https://github.com/justmatias/mstack/commit/27bd491950f38b365ee5b0098d3fcac7b7015be6))
+
+- **rules**: Add no-bool-literal-assert check
+  ([`2d2f41d`](https://github.com/justmatias/mstack/commit/2d2f41dc2722b0e23c7d590d8a22fbba40dde644))
+
+- **rules**: Add no-json-body-indexing check
+  ([`f600c2a`](https://github.com/justmatias/mstack/commit/f600c2ac99eb805f6621cabe4bb63603a70ff3f8))
+
+
 ## v8.5.0 (2026-12-03)
 
 ### Documentation
