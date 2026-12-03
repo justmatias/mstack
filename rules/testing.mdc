@@ -24,4 +24,5 @@ Why: sleeps make tests slow and flaky; a broad `pytest.raises` passes on the wro
 - enforced-by: no-skip-without-reason
 - enforced-by: test-name-has-when-condition
 - enforced-by: no-bool-literal-assert
+- enforced-by: no-json-body-indexing
 - enforcement: llm-review

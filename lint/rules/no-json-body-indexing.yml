@@ -1,0 +1,20 @@
+id: no-json-body-indexing
+language: Python
+severity: error
+message: Validate the body with a model or TypeAdapter (Item.model_validate(response.json())) and read attributes
+note: |
+  Indexing a decoded body by string keys leaves the response shape unchecked, so
+  a renamed or missing field surfaces as a KeyError or is not noticed at all.
+files:
+  - "**/tests/**"
+  - "**/test_*.py"
+rule:
+  kind: subscript
+  has:
+    field: value
+    any:
+      - pattern: $RESPONSE.json()
+      - kind: subscript
+        has:
+          field: value
+          pattern: $RESPONSE.json()

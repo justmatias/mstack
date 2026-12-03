@@ -1,0 +1,18 @@
+id: no-json-body-indexing
+valid:
+  - |
+    item = Item.model_validate(response.json())
+  - |
+    items = TypeAdapter(list[Item]).validate_python(response.json())
+  # Near misses: indexing a plain dict, and passing the body to a call.
+  - |
+    value = payload["name"]
+  - |
+    assert len(response.json()) == 2
+invalid:
+  - |
+    assert response.json()["name"] == "pen"
+  - |
+    item_id = client.get("/items").json()["id"]
+  - |
+    first = response.json()[0]["id"]

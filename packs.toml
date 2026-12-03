@@ -18,6 +18,7 @@ checks = [
     "no-bool-literal-assert",
     "no-broad-pytest-raises",
     "no-fixture-in-test-module",
+    "no-json-body-indexing",
     "no-parametrized-test",
     "no-skip-without-reason",
     "no-sleep-in-tests",
