@@ -12,11 +12,13 @@ alwaysApply: false
 - One behavior per test, and its name says which: `test_<behavior>_when_<condition>`.
 - Test public behavior, not private helpers or internals.
 - Unit tests don't reach the network or the real clock.
+- When the action under test changes or removes state, assert the starting state before it and the resulting state after it.
+- Assert the state that proves the behavior, not only that the call returned.
 - Delete a test that cannot fail, such as one that only asserts a mock it just configured.
 - When testing serialization, assert a contract the application owns, such as field aliases, wire format, or compatibility with previously stored data.
 - Give a test module a local `conftest.py` when its setup needs a scope of its own. Keep fixtures shared by sibling modules in the parent `conftest.py`.
 
-Why: sleeps make tests slow and flaky; a broad `pytest.raises` passes on the wrong error; an unexplained skip is never revisited; tests tied to internals break on refactors and can miss regressions. Keep specialized setup near the tests that use it.
+Why: sleeps make tests slow and flaky; a broad `pytest.raises` passes on the wrong error; an unexplained skip is never revisited; a test that never checks the state passes while the behavior is broken; tests tied to internals break on refactors and can miss regressions. Keep specialized setup near the tests that use it.
 
 ## Checks
 - enforced-by: no-sleep-in-tests
