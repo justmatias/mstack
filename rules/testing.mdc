@@ -14,6 +14,8 @@ alwaysApply: false
 - Unit tests don't reach the network or the real clock.
 - When the action under test changes or removes state, assert the starting state before it and the resulting state after it.
 - Assert the state that proves the behavior, not only that the call returned.
+- Assert a boolean directly (`assert x`, `assert not x`) instead of comparing it with `True` or `False`.
+- Validate a response body with a model or `TypeAdapter` instead of subscripting `.json()`.
 - Delete a test that cannot fail, such as one that only asserts a mock it just configured.
 - When testing serialization, assert a contract the application owns, such as field aliases, wire format, or compatibility with previously stored data.
 - Give a test module a local `conftest.py` when its setup needs a scope of its own. Keep fixtures shared by sibling modules in the parent `conftest.py`.
