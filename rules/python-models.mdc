@@ -8,6 +8,7 @@ alwaysApply: false
 
 - Prefer `pydantic.BaseModel` for data models. Use a dataclass where a library requires one or validation cost matters on a hot path.
 - Prefer a type with named fields when returning related values with distinct meanings. Keep tuples for naturally positional values or when an API requires them.
+- Construct a simple model at the call site when a helper would only forward constructor arguments. Use a named method for a meaningful state transition or a factory that owns construction policy.
 
 Why: Pydantic gives models consistent validation, serialization, and errors. Named fields let callers use returned values without memorizing their positions.
 
