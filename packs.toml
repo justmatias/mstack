@@ -9,6 +9,7 @@ checks = [
     "no-module-docstring",
     "no-parent-relative-import",
     "no-swallowed-exception",
+    "no-type-checking-import",
 ]
 
 [packs.testing]
