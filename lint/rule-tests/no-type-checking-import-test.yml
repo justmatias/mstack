@@ -1,0 +1,44 @@
+id: no-type-checking-import
+valid:
+  - |
+    from typing import Any
+
+    from .foo import Foo
+  - |
+    from .settings import TYPE_CHECKING
+  - |
+    if settings.TYPE_CHECKING:
+        do_work()
+  - |
+    import typing
+
+    value: typing.Any = None
+  - |
+    from typing import Any
+
+    TYPE_CHECKING = False
+invalid:
+  - |
+    from typing import TYPE_CHECKING
+
+    if TYPE_CHECKING:
+        from .foo import Foo
+  - |
+    from typing import TYPE_CHECKING, Any
+  - |
+    from typing import (
+        Any,
+        TYPE_CHECKING as CHECKING,
+    )
+  - |
+    from typing_extensions import TYPE_CHECKING
+  - |
+    import typing
+
+    if typing.TYPE_CHECKING:
+        from .foo import Foo
+  - |
+    import typing as t
+
+    if t.TYPE_CHECKING:
+        from .foo import Foo

@@ -1,0 +1,26 @@
+id: no-type-checking-import
+language: Python
+severity: error
+message: Use a normal import instead of TYPE_CHECKING; to break a cycle, import from the defining submodule
+note: |
+  A TYPE_CHECKING import adds a second import path that exists only for type
+  checkers, so the name is missing at runtime and import cycles stay hidden.
+rule:
+  any:
+    - kind: import_from_statement
+      all:
+        - has:
+            field: module_name
+            regex: "^typing(_extensions)?$"
+        - has:
+            kind: identifier
+            regex: "^TYPE_CHECKING$"
+            stopBy: end
+    - kind: attribute
+      all:
+        - has:
+            field: object
+            regex: "^(typing|typing_extensions|t)$"
+        - has:
+            field: attribute
+            regex: "^TYPE_CHECKING$"
