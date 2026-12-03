@@ -296,7 +296,7 @@ def test_json_report_and_exit_code_when_nothing_is_installed(capsys, checkout: P
     exit_code, report = run_doctor(capsys, "--checkout", str(checkout))
 
     assert exit_code == 1
-    assert report["ok"] is False
+    assert not report["ok"]
     assert report["tool"] == "claude"
     assert {tuple(sorted(result)) for result in report["results"]} == {
         ("check", "detail", "fix", "group", "status")
@@ -315,7 +315,7 @@ def test_doctor_exits_zero_when_setup_is_complete(capsys, checkout: Path, monkey
     exit_code, report = run_doctor(capsys, "--checkout", str(checkout))
 
     assert exit_code == 0, report
-    assert report["ok"] is True
+    assert report["ok"]
 
 
 def test_doctor_picks_the_tool_when_only_its_folders_exist(

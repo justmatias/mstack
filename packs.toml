@@ -15,6 +15,7 @@ checks = [
 [packs.testing]
 checks = [
     "conftest-has-only-fixtures",
+    "no-bool-literal-assert",
     "no-broad-pytest-raises",
     "no-fixture-in-test-module",
     "no-parametrized-test",

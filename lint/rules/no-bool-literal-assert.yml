@@ -1,0 +1,20 @@
+id: no-bool-literal-assert
+language: Python
+severity: error
+message: Assert the value itself (assert x or assert not x) instead of comparing it with True or False
+note: |
+  Comparing with a boolean literal adds noise and spreads: the next test copies
+  whichever form it sees. Tell False apart from None with a separate assert.
+files:
+  - "**/tests/**"
+  - "**/test_*.py"
+rule:
+  any:
+    - pattern: assert $X is True
+    - pattern: assert $X is False
+    - pattern: assert $X == True
+    - pattern: assert $X == False
+    - pattern: assert $X is True, $MESSAGE
+    - pattern: assert $X is False, $MESSAGE
+    - pattern: assert $X == True, $MESSAGE
+    - pattern: assert $X == False, $MESSAGE

@@ -1,0 +1,22 @@
+id: no-bool-literal-assert
+valid:
+  - |
+    assert item.is_active
+  - |
+    assert not item.is_active
+  # Near misses: other literals, and a boolean passed as an argument.
+  - |
+    assert result is None
+  - |
+    assert count == 0
+  - |
+    assert do_work(strict=True)
+invalid:
+  - |
+    assert item.is_active is False
+  - |
+    assert item.is_active is True
+  - |
+    assert do_work() == True
+  - |
+    assert await item_exists() == False, "item was not removed"
