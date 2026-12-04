@@ -6,7 +6,7 @@ The `mstack` command installs and checks mstack's content on this machine: `clea
 | --- | --- | --- |
 | `mstack doctor [--tool TOOLS] [--checkout DIR] [--online] [--json]` | `doctor/` | Checks that this machine is set up (see below). |
 | `mstack cleanup [--apply] [--checkout DIR]` | `cleanup.py` | Previews old backup batches and their sizes. `--apply` deletes eligible batches. |
-| `mstack platform [--json]` | `platform.py` | Prints the detected platform (`linux`, `macos`, `windows` or `wsl`) and each tool's user folder. On WSL, Cursor's is the Windows profile's `.cursor`, found with `cmd.exe` and `wslpath`; `MSTACK_WINDOWS_HOME` overrides it and `MSTACK_PLATFORM` overrides the detection. `mstack doctor` uses the same folders, so on WSL with both tools skills and agents get a copy in each home. |
+| `mstack platform [--json]` | `platform.py` | Prints the detected platform (`linux`, `macos` or `windows`) and each tool's user folder in the user's home (`CODEX_HOME` overrides Codex's). |
 | `mstack render-rule <file.mdc>` | `render.py` | Print an `.mdc` rule converted into a Claude Code user rule (no frontmatter, an `Applies to` line from `globs`, no `## Checks`, and the upstream credit, if any, as its last lines). |
 | `mstack render-rule --combined <checkout>` | `render.py` | Print the managed Codex instructions block with the rendered rules. |
 | `mstack rule-tests-check [--sgconfig FILE] [--json]` | `guards/check_rule_tests.py` | Every ast-grep rule under the sgconfig's `ruleDirs` (default `lint/sgconfig.yml`, nested folders included) has a rule test under `testConfigs` with at least one `valid` and one `invalid` case, every rule test names a rule, and no rule id repeats. Exits 2 when the sgconfig or a rule file cannot be read. |
@@ -52,7 +52,6 @@ Reports the fix for each problem. `--tool` takes a comma-separated list of `clau
 | `skills` | expected folders contain every mstack skill and pass `skills-check --profile generic`. Codex uses `~/.agents/skills/`. Cursor warns when a skill appears in multiple user skill folders it loads | error; warn for duplicates |
 | `rules` | Claude Code rules exist without frontmatter. The active Codex global instructions file has exactly one managed block | error |
 | `drift` | skills, Claude Code and Cursor agents, and rendered Claude Code and Codex rules match the checkout. For Codex, only the text inside the managed block is compared | warn; error when the checkout's rules fail to render |
-| `platform` | on WSL with Cursor: the Windows profile was found (from `mstack.platform`), so Cursor's files are checked there | warn |
 | `version` | with `--online` only: the latest `v*` tag on the checkout's `origin` (`git ls-remote`) is not newer | warn |
 
 Each check is a function from a `Context` to a list of results, registered in `doctor/__init__.py`'s `CHECKS`. Without `--online`, doctor uses no network.

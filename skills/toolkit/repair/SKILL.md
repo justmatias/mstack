@@ -1,6 +1,6 @@
 ---
 name: repair
-description: "Close the gaps mstack doctor reports on this machine: run mstack doctor --json, map every error and warning to its fix (reinstall the CLI, install or update drifted skills, rules and agents with a backup, remove duplicate copies, set the WSL Windows home), apply the safe fixes, ask before the ones that touch the user's own edits or software, and rerun doctor until it has no errors. Use for /repair, fix mstack doctor, doctor shows warnings, doctor says ask your agent, or mstack is out of date or broken."
+description: "Close the gaps mstack doctor reports on this machine: run mstack doctor --json, map every error and warning to its fix (reinstall the CLI, install or update drifted skills, rules and agents with a backup, remove duplicate copies), apply the safe fixes, ask before the ones that touch the user's own edits or software, and rerun doctor until it has no errors. Use for /repair, fix mstack doctor, doctor shows warnings, doctor says ask your agent, or mstack is out of date or broken."
 disable-model-invocation: true
 ---
 
@@ -35,7 +35,6 @@ Group the results by `group` and `check`, and pick the fix from this table. A re
 | `drift` / `rule codex` (error) | The checkout's combined rules do not render. Report the error | No fix |
 | `rules` / `codex`, `drift` / `rule codex` (warning) | Compare the block with `mstack render-rule --combined <mstack>`. Follow step 3 and the setup skill's Codex instructions for the file named in the report | Yes, for malformed markers or user edits |
 | `skills` / `duplicates` | Use the setup skill's folder choices. Back up and remove a redundant copy only if every selected tool can still load a copy and the user has approved removal of any personal edits | Yes, for personal edits |
-| `platform` / `wsl-cursor` | Ask for the Windows profile (`/mnt/c/Users/<user>`), check that it has a `.cursor` folder, and tell the user to export `MSTACK_WINDOWS_HOME` in their shell profile. Use it for every `mstack` command in this run | Yes |
 | `version` / `latest` | If `git -C <mstack> status --porcelain` is empty and the branch tracks `origin`, `git -C <mstack> pull --ff-only`; then reinstall the CLI and run doctor again: the drift rows that appear go through step 3. With uncommitted changes or a branch that is not the default, report it and stop | Yes: it changes the checkout |
 | `drift` / `rule <name>` (error) | The checkout's rule does not render: report it, it is a bug in the checkout | No fix |
 
@@ -73,5 +72,5 @@ A short list. Leave out empty lines:
 - Doctor before and after: the error and warning counts.
 - Fixed: each result and what closed it (for example "`drift skill sync`: updated, backed up").
 - Left on purpose: each remaining warning and why.
-- Needs the user: what only they can do (install a tool, export `MSTACK_WINDOWS_HOME`, open a new session so the tools load the new skills).
+- Needs the user: what only they can do (install a tool, open a new session so the tools load the new skills).
 - Backups: `<folder>/.mstack-backups/<timestamp>/`, and for rules `<the rules folder's parent>/.mstack-backups/<timestamp>/rules/`.

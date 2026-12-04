@@ -2,7 +2,7 @@
 
 This is the end-to-end workflow: set up a machine once, adopt rules as checks in a repo, then turn recurring corrections into automated checks or guidance for review. The [README](../README.md) has the reference tables; [`src/mstack/README.md`](../src/mstack/README.md) documents every command and flag.
 
-mstack works the same on Linux, macOS, Windows and WSL, with Claude Code, Cursor or both, so you can bring it to any machine you work on.
+mstack works the same on Linux, macOS and Windows, with Claude Code, Cursor or both, so you can bring it to any machine you work on.
 
 ## The idea in one picture
 
@@ -35,7 +35,7 @@ claude "set up mstack"          # Cursor, opencode: /setup-mstack; Codex: $setup
 The setup skill (`.agents/skills/setup-mstack/`) runs from the checkout and is never installed. It:
 
 1. installs the `mstack` CLI (`uv tool install --editable <checkout>`) and `rulepack` at the pinned Git revision, which brings ast-grep;
-2. asks which tools you use, and runs `mstack platform` to find their folders (on WSL, Cursor reads the Windows profile);
+2. asks which tools you use, and runs `mstack platform` to find their folders;
 3. compares every skill, rule, agent and setting with what you already have, and shows one plan;
 4. asks only where your own setup differs, backs up anything it replaces to `<folder>/.mstack-backups/<timestamp>/` (a rule beside its rules folder, where no tool loads it), and applies the plan;
 5. runs `mstack doctor` until it reports no errors.

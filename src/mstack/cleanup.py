@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from mstack.platform import codex_folder, run_quiet, tool_homes
+from mstack.platform import run_quiet, tool_folders
 
 logger = logging.getLogger(__name__)
 BACKUP_FOLDER = ".mstack-backups"
@@ -20,15 +20,12 @@ def plain_directory(path: Path) -> bool:
 
 
 def user_folders() -> Iterator[Path]:
-    homes = tool_homes()
-    claude = homes["claude"] / ".claude"
-    cursor = homes["cursor"] / ".cursor"
-    codex = codex_folder(homes["claude"])
-    for folder in (claude, cursor, codex):
+    home = Path.home()
+    for folder in tool_folders(home).values():
         if plain_directory(folder):
             yield folder
             yield from (folder / name for name in ("agents", "skills", "rules"))
-    agents = homes["claude"] / ".agents"
+    agents = home / ".agents"
     if plain_directory(agents):
         yield agents / "skills"
     for options in ([], ["--bin"]):

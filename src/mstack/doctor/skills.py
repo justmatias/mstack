@@ -60,12 +60,12 @@ def validation_results(folder: Path) -> list[Result]:
 def duplicate_results(context: Context) -> list[Result]:
     if not uses_cursor(context.tool):
         return []
-    # Cursor reads these compatibility folders from its own home, including on WSL.
+    # Cursor reads these compatibility folders.
     # https://cursor.com/docs/skills
     folders = {
         folder: {path.parent.name for path in folder.glob("*/SKILL.md")}
         for folder in (
-            context.cursor / name / "skills"
+            context.home / name / "skills"
             for name in (".claude", ".cursor", ".agents", ".codex")
         )
     }
@@ -87,6 +87,6 @@ def duplicate_results(context: Context) -> list[Result]:
 
 def check_skills_installed(context: Context) -> list[Result]:
     results = []
-    for folder in skill_folders(context.tool, context.home, context.cursor):
+    for folder in skill_folders(context.tool, context.home):
         results += missing_results(context, folder) + validation_results(folder)
     return results + duplicate_results(context)
