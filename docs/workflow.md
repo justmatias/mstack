@@ -37,7 +37,7 @@ The setup skill (`.agents/skills/setup-mstack/`) runs from the checkout and is n
 1. installs the `mstack` CLI (`uv tool install --editable <checkout>`) and `rulepack` at the pinned Git revision, which brings ast-grep;
 2. asks which tools you use, and runs `mstack platform` to find their folders;
 3. compares every skill, rule, agent and setting with what you already have, and shows one plan;
-4. asks only where your own setup differs, backs up anything it replaces to `<folder>/.mstack-backups/<timestamp>/` (a rule beside its rules folder, where no tool loads it), and applies the plan;
+4. asks only where your own setup differs, backs up anything it replaces to `<folder>/.mstack-backups/<timestamp>/` (a rule or an agent beside its folder, where no tool loads it), and applies the plan;
 5. runs `mstack doctor` until it reports no errors.
 
 Rules reach Claude Code as `~/.claude/rules/<name>.md`, in the form `mstack render-rule` prints. Cursor keeps user rules in its settings, so for Cursor the skill prints them for you to paste.

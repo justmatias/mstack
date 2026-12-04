@@ -23,11 +23,12 @@ Group the results by `group` and `check`, and pick the fix from this table. A re
 | `tools` / `uv`, `git`, `gh` | Install it from the link in `fix`, with the package manager the machine already uses (`brew`, `apt`, `winget`) | Yes: it installs software |
 | `cli` / `mstack` | `uv tool install --editable <mstack> --reinstall`. If another `mstack` comes first on `PATH`, say which one and where | Yes, once |
 | `cli` / `rulepack` | Run the `fix` doctor printed: `uv tool install --force git+https://github.com/justmatias/rulepack@<tag>`, with the tag from `[tool.mstack] rulepack` in `<mstack>/pyproject.toml` | Yes, once |
+| `drift` / `backups agents`, `backups rules` | Move each `<timestamp>` batch to `<the folder's parent>/.mstack-backups/<timestamp>/agents/` or `.../rules/`, then delete the empty `.mstack-backups` inside | No |
 | `drift` / `settings <file>` | Back up the file, then change `mstack` to `rulepack` in each command that runs `hook post-edit` or `hook stop`, in place, leaving every other entry as it is | No |
 | `source` / `checkout` (not found) | The same reinstall, from the checkout the user points you to. Ask where it is | Yes |
 | `source` / `checkout` (not a git repository) | Report it; do not run `git init` | No fix |
 | `source` / `uncommitted` | The user's work in progress. Report it; never commit, stash or discard it | No fix |
-| `skills` / `installed`, `rules` / `installed`, `drift` / any | Step 3, for the named items only | Depends on the state |
+| `skills` / `installed`, `rules` / `installed`, `drift` / any other | Step 3, for the named items only | Depends on the state |
 | `rules` / `frontmatter` | Back up the rule, then rewrite it with `mstack render-rule <mstack>/rules/<name>.mdc > ~/.claude/rules/<name>.md` | No |
 | `skills` / `valid` | If the skill is an mstack one, step 3 reinstalls it. If it is the user's own, show the issue and the smallest edit that fixes it | Yes, for the user's own skill |
 | `drift` / `rule codex` (error) | The checkout's combined rules do not render. Report the error | No fix |
@@ -48,7 +49,7 @@ For each skill, rule or agent doctor named, compare mstack's version with the in
 
 Always:
 
-- **Back up first**, into `<folder>/.mstack-backups/<UTC timestamp>/<name>` inside the folder the item came from, with the timestamp as `YYYYMMDD-HHMMSS`, never as `<name>.bak` next to it. A rule goes beside its rules folder instead, into `<the rules folder's parent>/.mstack-backups/<UTC timestamp>/rules/<name>`: the tools load every file under a rules folder, backups included.
+- **Back up first**, into `<folder>/.mstack-backups/<UTC timestamp>/<name>` inside the folder the item came from, with the timestamp as `YYYYMMDD-HHMMSS`, never as `<name>.bak` next to it. A rule or an agent goes beside its folder instead, into `<its parent>/.mstack-backups/<UTC timestamp>/rules/<name>` or `.../agents/<name>`: the tools load every file under a rules or agents folder, backups included.
 - Install rules with `mstack render-rule`, never by hand, or doctor reports them as drift again.
 - Use the setup skill's folder choices for the selected tools.
 
@@ -71,4 +72,4 @@ A short list. Leave out empty lines:
 - Fixed: each result and what closed it (for example "`drift skill sync`: updated, backed up").
 - Left on purpose: each remaining warning and why.
 - Needs the user: what only they can do (install a tool, open a new session so the tools load the new skills).
-- Backups: `<folder>/.mstack-backups/<timestamp>/`, and for rules `<the rules folder's parent>/.mstack-backups/<timestamp>/rules/`.
+- Backups: `<folder>/.mstack-backups/<timestamp>/`, and for rules and agents `<their folder's parent>/.mstack-backups/<timestamp>/rules/` or `.../agents/`.
