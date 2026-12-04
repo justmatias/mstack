@@ -2,6 +2,40 @@
 
 <!-- version list -->
 
+## v9.0.1 (2026-12-04)
+
+### Bug Fixes
+
+- **setup**: Back up agents beside their folder, like rules
+  ([`53cca9f`](https://github.com/justmatias/mstack/commit/53cca9faa270fe90ba16099a79acf9f9958d0d76))
+
+### Features
+
+- **doctor**: Report backups inside agents and rules folders
+  ([`21a09a2`](https://github.com/justmatias/mstack/commit/21a09a2949291fa29d632e32fd14292f0800f2fa))
+
+### Refactoring
+
+- **skills**: Cut five long skills by 30% without losing steps
+  ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+- **skills**: Slim the full-send skill ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+- **skills**: Slim the integrate skill ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+- **skills**: Slim the lean-review skill ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+- **skills**: Slim the review-loop skill ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+- **skills**: Slim the setup-mstack skill ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+
 ## v9.0.0 (2026-12-04)
 
 ### Documentation
