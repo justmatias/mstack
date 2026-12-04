@@ -1,6 +1,6 @@
 ---
 name: lean
-description: "Solve the task with the fewest lines that fully work: walk a reuse ladder before writing, compare the net line cost of candidate solutions, delete what the change makes unnecessary, shrink the diff before finishing, and report the net line count. Never cuts validation at trust boundaries, data-loss handling, security or tests. Use on any coding task (writing, fixing, refactoring, choosing a dependency), for /lean, lean, minimal solution, simplest solution, less code, yagni, or when the user complains about over-engineering or bloat."
+description: "Solve the task with the fewest lines that fully work: walk a reuse ladder before writing, compare the net line cost of candidate solutions, delete what the change makes unnecessary, shrink the diff before finishing, and report the net line count. Never cuts validation at trust boundaries, data-loss handling, security or tests. Use on any coding task (writing, fixing, refactoring, choosing or vetting a dependency), for /lean, lean, minimal solution, simplest solution, less code, yagni, or when the user complains about over-engineering or bloat."
 license: MIT
 metadata:
   adapted-from: "skills/ponytail in DietrichGebert/ponytail (https://github.com/DietrichGebert/ponytail/tree/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10/skills/ponytail). Thanks to DietrichGebert for the original."
@@ -40,9 +40,14 @@ Take the first rung that fully works:
 2. **Can existing code go instead?** Look for code the change makes unnecessary: a branch it covers, a helper it replaces, a workaround it obsoletes. A diff that deletes more than it adds is the best outcome.
 3. **Is it already in the codebase?** A helper, component or pattern: use it the way the surrounding code does.
 4. **Standard library or platform?** Use it, unless the project has its own. A house component beats a native one.
-5. **An installed dependency?** Use it. Never add a dependency for a few lines.
+5. **An installed dependency?** Use it.
 6. **One line a reader gets at a glance?** One line.
-7. **Otherwise**, the minimum code that works.
+7. **A well-known open-source package?** Before hand-writing a self-contained capability, such as a parser or a protocol client, weigh one. Never add a dependency for a few lines.
+   - **Health:** adoption (GitHub stars, dependents) and maintenance. An archived or deprecated package, or one whose issues go unanswered, is unavailable.
+   - **Fit:** a compatible license, few transitive dependencies, the project's runtime versions, and the change's edge cases, probed in isolation.
+   - **Payoff:** the lines and tests you would otherwise write or could delete, against the adapter it needs.
+   - **Decide:** adopt it when all three hold. Either way, say in one line which package you weighed and why.
+8. **Otherwise**, the minimum code that works.
 
 When more than one candidate fully works, sketch each in a sentence with its estimated net lines, and take the smallest one that is correct on edge cases.
 

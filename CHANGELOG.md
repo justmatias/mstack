@@ -2,6 +2,49 @@
 
 <!-- version list -->
 
+## v9.1.0 (2026-12-04)
+
+### Bug Fixes
+
+- **setup**: Back up agents beside their folder, like rules
+  ([#105](https://github.com/justmatias/mstack/pull/105),
+  [`adeacba`](https://github.com/justmatias/mstack/commit/adeacba25d0a218a56a63f7f5a5ab4e7da74a7c8))
+
+- **setup**: Stop agent backups loading as duplicate agents
+  ([#105](https://github.com/justmatias/mstack/pull/105),
+  [`adeacba`](https://github.com/justmatias/mstack/commit/adeacba25d0a218a56a63f7f5a5ab4e7da74a7c8))
+
+### Features
+
+- **doctor**: Report backups inside agents and rules folders
+  ([#105](https://github.com/justmatias/mstack/pull/105),
+  [`adeacba`](https://github.com/justmatias/mstack/commit/adeacba25d0a218a56a63f7f5a5ab4e7da74a7c8))
+
+- **skills**: Vet open-source packages before hand-writing in lean
+  ([`ec7ea5d`](https://github.com/justmatias/mstack/commit/ec7ea5d71bc8c57d660196e40cbeb5d630dd3996))
+
+### Refactoring
+
+- **skills**: Cut five long skills by 30% without losing steps
+  ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+- **skills**: Slim the full-send skill ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+- **skills**: Slim the integrate skill ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+- **skills**: Slim the lean-review skill ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+- **skills**: Slim the review-loop skill ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+- **skills**: Slim the setup-mstack skill ([#104](https://github.com/justmatias/mstack/pull/104),
+  [`e403f5f`](https://github.com/justmatias/mstack/commit/e403f5f73bf716612846fd10e4803b9f204e32b7))
+
+
 ## v9.0.1 (2026-12-04)
 
 ### Bug Fixes
