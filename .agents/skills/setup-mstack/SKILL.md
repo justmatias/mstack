@@ -21,7 +21,7 @@ This skill runs from the mstack checkout (`<mstack>`, the folder with `skills/` 
 ## Never break
 
 - **Ask before you write.** Show one plan (step 3) and change nothing until it is approved.
-- **Back up before you replace or remove:** move the old item into `<the item's folder>/.mstack-backups/<YYYYMMDD-HHMMSS UTC>/` so `mstack cleanup` can prune it (for example `~/.claude/skills/.mstack-backups/20261120-101500/sync/`). Rules go beside their folder instead, into `<rules folder's parent>/.mstack-backups/<timestamp>/rules/`, because tools load every file under a rules folder. Never `<name>.bak`. Back up a shared file (`settings.json`, `hooks.json`, `AGENTS.md`) whole.
+- **Back up before you replace or remove:** move the old item into `<the item's folder>/.mstack-backups/<YYYYMMDD-HHMMSS UTC>/` so `mstack cleanup` can prune it (for example `~/.claude/skills/.mstack-backups/20261120-101500/sync/`). Rules and agents go beside their folder instead, into `<its parent>/.mstack-backups/<timestamp>/rules/` or `.../agents/`, because tools load every file under those folders (Codex reports a duplicate agent role). Never `<name>.bak`. Back up a shared file (`settings.json`, `hooks.json`, `AGENTS.md`) whole.
 - **Never silently overwrite the user's edits** (step 4).
 - **Never write a secret.** `${VAR}` placeholders in `settings/` stay as they are.
 - **Never hand-edit `~/.claude.json` or Cursor's settings database.**

@@ -122,6 +122,17 @@ def test_drift_ignores_files_when_they_are_backups_or_caches(context, home: Path
 
 
 @pytest.mark.usefixtures("installed_home")
+def test_drift_reports_an_error_when_a_backup_sits_inside_the_agents_folder(
+    context, home: Path
+):
+    batch = home / ".claude" / "agents" / ".mstack-backups" / "20261204-165539"
+    batch.mkdir(parents=True)
+    (batch / "helper.md").write_text("Old.\n", encoding="utf-8")
+
+    assert collect_drift_rows(check_drift(context())) == [("backups agents", "error")]
+
+
+@pytest.mark.usefixtures("installed_home")
 def test_drift_warns_when_the_installed_agent_differs(
     context, checkout: Path, home: Path
 ):
