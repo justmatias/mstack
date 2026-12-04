@@ -20,6 +20,7 @@ from mstack.render import FrontmatterError, render_combined_rules, render_rule
 
 # mstack v6 settings ran the agent hooks as `mstack hook`, which moved to rulepack.
 LEGACY_HOOK = re.compile(r"\bmstack hook (post-edit|stop)\b")
+BACKUPS = ".mstack-backups"
 
 
 def drifted(kind: str, name: str, installed: Path) -> Result:
@@ -128,21 +129,43 @@ def find_legacy_hook_settings(context: Context) -> list[Result]:
     ]
 
 
+def find_nested_backups(context: Context) -> list[Result]:
+    """Backups inside a folder the tools load, however deep, which load as duplicates."""
+    folders = copied_folders(context.tool, context.home, "agents")
+    if uses_claude(context.tool):
+        folders.append(context.home / ".claude" / "rules")
+    if uses_codex(context.tool):
+        folders.append(context.codex / "agents")
+    return [
+        Result(
+            group="drift",
+            check=f"backups {folder.name}",
+            status="error",
+            detail=f"{folder / BACKUPS} loads its old copies as duplicates",
+            fix=f"move each batch to {folder.parent / BACKUPS}/<batch>/{folder.name}/ "
+            f"and delete the empty {folder / BACKUPS}",
+        )
+        for folder in folders
+        if (folder / BACKUPS).is_dir()
+    ]
+
+
 def check_drift(context: Context) -> list[Result]:
     """Installed files that setup or /repair must rewrite.
 
-    Settings that still run the v6 hook command fail on every agent edit, so they
-    are reported even without a checkout. Other copies are compared with the
+    Settings that still run the v6 hook command fail on every agent edit, and
+    backups inside a loaded folder load as duplicates, so both are reported even
+    without a checkout. Other copies are compared with the
     checkout. Doctor does not know why a copy differs: the user may have edited
     it, or the checkout may have moved on. The repair skill reads the diff and the
     checkout's history to tell which, and asks before touching the user's edits.
     """
-    legacy_hook_settings = find_legacy_hook_settings(context)
+    always_checked = find_legacy_hook_settings(context) + find_nested_backups(context)
     checkout = context.checkout
     if checkout is None or not checkout.is_dir():
-        return legacy_hook_settings
+        return always_checked
     results = (
-        legacy_hook_settings
+        always_checked
         + find_skill_drift(context, checkout)
         + find_rule_drift(context, checkout)
         + find_codex_rule_drift(context, checkout)
