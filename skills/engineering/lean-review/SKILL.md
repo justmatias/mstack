@@ -11,8 +11,6 @@ metadata:
 
 # Lean review
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including identifiers, comments and commit messages, even when the code around it is not. (2) **Practices, not domain**: you change how code expresses its logic, never the business rules, values or names it encodes; renames describe what a thing holds, in the repo's own vocabulary. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Make working code smaller, while it keeps doing exactly what it did. The goal is fewer lines, with one limit: a new contributor must understand the result at least as fast as the original. A change that saves lines but needs decoding is reverted. To write new code the lean way from the start, use [lean](../lean/SKILL.md).
 
 This skill edits files. It does not commit unless the user asks.

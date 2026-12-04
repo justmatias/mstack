@@ -1,7 +1,5 @@
 # Authoring a check
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, even when the source is not. (2) **Practices, not domain**: extract coding practices only, never business names, rules, values, URLs or verbatim repo code. Details: [principles.md](principles.md).
-
 The recipe for turning one checkable prose rule into a check. `sync`, `reflect` and `correct` all follow it.
 
 The checks run through the `rulepack` command on `PATH`: `rulepack lint` runs the ast-grep tests and scan and import-linter, and `rulepack <command> --help` lists the options. The `coverage` guard runs through `mstack coverage`, which mstack setup installs too. It works from any repo and needs nothing installed in the repo's own environment: ast-grep and import-linter ship with it. If `rulepack` is not found, ask the user to rerun the mstack setup, which installs it; do not look for the scripts on disk. The commands read the repo's paths from `.rulepack.toml` (`sgconfig`, `importlinter`, `[scan]`) when it exists; run `rulepack config` to see them. `mstack coverage` takes the rules folder from `--rules-dir` (default `.cursor/rules/`). Paths below use older defaults: replace `lint-rules/` with the folder of the configured sgconfig (default `lint/sgconfig.yml`), and `.cursor/rules/` with the repo's rules folder. Pass paths in the work repo as absolute paths or relative to the current directory.

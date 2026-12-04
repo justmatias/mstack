@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Set up mstack
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including your replies and any combined skill or rule. (2) **Practices, not domain**: a combined skill or rule keeps coding practices only, never business names, rules, values, URLs or verbatim code taken from the user's version. Details: `skills/toolkit/sync/references/principles.md` in this checkout.
+**Practices, not domain**: a combined skill or rule keeps coding practices only, never business names, rules, values, URLs or verbatim code taken from the user's version. Details: `skills/toolkit/sync/references/principles.md` in this checkout.
 
 This skill runs from the mstack checkout (`<mstack>`, the folder with `skills/` and `rules/`), and is never installed. It lives in `.agents/skills/`, which Codex, Cursor and opencode load as project skills; Claude Code reaches it through `CLAUDE.md`, which imports `AGENTS.md`. Installing and updating are the same run: the user pulls the repo and runs it again.
 
@@ -72,7 +72,7 @@ For each **Different** or **Similar** item, and each leftover you would remove, 
 3. The parts of the diff that matter (offer the rest).
 4. Your recommendation and one line of why.
 
-The choices: **keep** theirs, **update** to mstack's (back up first), **replace** a similar item with mstack's (back up and remove theirs), **add** mstack's next to a similar one, or **combine**. To combine, draft the merged item in the scratchpad or a temp folder, outside the repo and every tool folder: start from mstack's version, bring over what only theirs has, keep the skill's `name` equal to its folder, keep the principles header and any upstream credit (`license`, `metadata.adapted-from`), and keep relative links into `../sync/references/` working. Show the diff against both versions and install it only after approval.
+The choices: **keep** theirs, **update** to mstack's (back up first), **replace** a similar item with mstack's (back up and remove theirs), **add** mstack's next to a similar one, or **combine**. To combine, draft the merged item in the scratchpad or a temp folder, outside the repo and every tool folder: start from mstack's version, bring over what only theirs has, keep the skill's `name` equal to its folder, keep any upstream credit (`license`, `metadata.adapted-from`), and keep relative links into `../sync/references/` working. Show the diff against both versions and install it only after approval.
 
 ## 5. Apply and check
 

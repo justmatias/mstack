@@ -13,8 +13,6 @@ metadata:
 
 # Open PR
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the PR body, even when the diff, the commits or the issue are not. (2) **Practices, not domain**: the body describes the change and its evidence; it never copies business rules, values, URLs or ticket contents beyond what a reviewer needs to judge this diff. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Open a pull request whose title and body let a reviewer see what changed, that it works, and how risky it is to merge, in that order. Write the text first; push the branch or run `gh pr create` only when the user asked to open the PR, otherwise stop at the text.
 
 ## Before writing

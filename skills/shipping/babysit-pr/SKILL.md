@@ -10,8 +10,6 @@ metadata:
 
 # Babysit PR
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including replies to reviewers and bots, even when the PR discussion is not. (2) **Practices, not domain**: replies cite code, checks and behavior; they never copy business rules, values, URLs or ticket contents beyond what a reply needs. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Take a pull request from "pushed" to "ready": CI is green, review feedback is handled, and the branch is current. Review bots help even when they are not always right, so treat their findings as claims to check.
 
 This skill does not merge. Whether to merge is decided by the caller (for example [full-send](../full-send/SKILL.md)) or by the user.

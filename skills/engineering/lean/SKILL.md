@@ -16,8 +16,6 @@ metadata:
 
 # Lean
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including identifiers, comments and commit messages, even when the code around it is not. (2) **Practices, not domain**: you choose how much code to write, never which business rules, values or names it encodes. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 The best code is the code never written. Solve the whole task with the fewest lines that fully work. The score is the net line change (lines added minus lines deleted); the limits are correctness, the repo's rules and the never-cut list below. Be lazy about the solution, never about the change: every caller, test and fixture the change breaks is part of it.
 
 | Invocation | Push |

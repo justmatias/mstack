@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # To issues
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the issue titles, bodies and comments, even when the spec is not. (2) **Practices, not domain**: an issue carries the spec's own text and the links a reader needs; it never adds business details, values or URLs the spec did not already contain. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Turn each spec into one GitHub issue, so planned work lives where it is tracked and the repo only describes what exists. One spec, one issue: never merge several specs into one issue, and never split one spec across several.
 
 ## 1. Find the specs

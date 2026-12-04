@@ -11,7 +11,7 @@ metadata:
 
 # Correct rules
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, even when commits, comments or reviews are not. (2) **Practices, not domain**: extract coding practices only, never business names, rules, values, URLs or verbatim repo code; cite evidence by sha or PR number. Details: [../sync/references/principles.md](../sync/references/principles.md).
+**Practices, not domain**: extract coding practices only, never business names, rules, values, URLs or verbatim repo code; cite evidence by sha or PR number. Details: [../sync/references/principles.md](../sync/references/principles.md).
 
 The operator keeps correcting agents in this repo for the same mistakes. Change the repo so the next agent can't make them.
 

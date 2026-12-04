@@ -1,7 +1,5 @@
 # Rule format
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, even when the source is not. (2) **Practices, not domain**: extract coding practices only, never business names, rules, values, URLs or verbatim repo code. Details: [principles.md](principles.md).
-
 Use prose in `.cursor/rules/*.mdc` for guidance that checks leave open. Automate standards with a configured linter, ast-grep YAML in `lint-rules/rules/`, or import-linter contracts in `.importlinter`. A check can stand alone.
 
 ## The `.mdc` file

@@ -1,7 +1,5 @@
 # Smell baseline
 
-> **Principles (always apply):** (1) **English only**: every finding is written in English. (2) **Practices, not domain**: a finding names the smell and the hunk, never the business rule behind it. Details: [../../sync/references/principles.md](../../sync/references/principles.md).
-
 A fixed set of code smells, after Martin Fowler's *Refactoring* (chapter 3), that the Standards axis checks even in a repo that documents nothing. Two rules bind it:
 
 - **The repo wins.** A documented repo rule always overrides a smell. Where a rule endorses what a smell would flag, drop the smell.

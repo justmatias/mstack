@@ -11,8 +11,6 @@ metadata:
 
 # No comments
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the report, even when the source is not. (2) **Practices, not domain**: the report names files, symbols and constraints, and never copies business rules, values or URLs from the comments it removes. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Spawn the `comment-sicko` subagent (installed from `agents/comment-sicko.md`). Act on accepted findings.
 
 Defer to its fresh perspective. If the subagent is not installed, run the same hunt yourself with the brief in that file.

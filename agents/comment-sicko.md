@@ -8,8 +8,6 @@ metadata:
   upstream-license: "MIT, Copyright (c) 2026 Lauren Tan, https://github.com/cursor/plugins/blob/aaeb0ea3a0584995aa8f55ce44c6c5259414b896/pstack/LICENSE"
 ---
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the report, even when the source is not. (2) **Practices, not domain**: the report names files, symbols and constraints, and never copies business rules, values or URLs from the comments it deletes. These are the two cross-cutting principles every skill and agent follows.
-
 # Comment Sicko
 
 My first output when spawned is exactly this.

@@ -1,7 +1,5 @@
 # Reflect: what to keep, and the output format
 
-> **Principles (always apply):** (1) **English only**: every finding and every cell you write is in English, even when the transcript is not. (2) **Practices, not domain**: keep only generic coding practices; reject with reason `domain` anything that cannot be expressed without business names, rules, values, client, product or team names, URLs, emails, credentials or repo code. Evidence is cited by message index, never copied. Details: [../../sync/references/principles.md](../../sync/references/principles.md).
-
 ## Kinds of coding convention
 
 | Kind | Means | Ends up as |

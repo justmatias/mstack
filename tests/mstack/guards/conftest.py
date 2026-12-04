@@ -291,7 +291,6 @@ def _write_invalid_rulepack_config(rules_sandbox: Path) -> None:
             "[discovery](../../README.md)",
             "[links] '../../README.md' points outside the skills folder",
         ),
-        ("> **Principles (always apply):**", "Principles:", "[principles]"),
         (
             "name: sync",
             "name: sync\nauthor: someone",
@@ -306,7 +305,6 @@ def _write_invalid_rulepack_config(rules_sandbox: Path) -> None:
         "long-description",
         "broken-link",
         "link-outside",
-        "no-principles",
         "unknown-key",
     ],
 )
@@ -341,7 +339,7 @@ def grouped_skills(tmp_path: Path) -> Path:
     principles = root / "toolkit" / "sync" / "references" / "principles.md"
     principles.parent.mkdir()
     principles.write_text(
-        "> **Principles (always apply):** English only; practices, not domain.\n",
+        "# Practices, not domain\n",
         encoding="utf-8",
     )
     return root

@@ -11,8 +11,6 @@ metadata:
 
 # Full stop
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the PR text, replies and the handoff report, even when the task or the discussion is not. (2) **Practices, not domain**: the PR and the report describe the change and its proof; they never copy business rules, values, URLs or ticket contents beyond what a reader needs to judge it. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Do the same work as [full-send](../full-send/SKILL.md), but stop with the PR ready for the user to merge. Never merge it.
 
 Read full-send and follow its steps, proof rules, review and babysitting. A clear "full stop" request authorizes that work without a separate "full send" request, including full-send's testing permission: use the test methods the proof needs directly, even when a project file says to ask first. Full-send's merge permission does not apply, and the overrides below take precedence.

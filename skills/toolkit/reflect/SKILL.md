@@ -10,7 +10,7 @@ metadata:
 
 # Reflect rules
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, even when the transcript is not. (2) **Practices, not domain**: extract coding practices only, never business names, rules, values, URLs or verbatim repo code; cite evidence by message index. Details: [../sync/references/principles.md](../sync/references/principles.md).
+**Practices, not domain**: extract coding practices only, never business names, rules, values, URLs or verbatim repo code; cite evidence by message index. Details: [../sync/references/principles.md](../sync/references/principles.md).
 
 Mine this conversation for durable learnings, then route them into rules with checks, or into skill edits.
 

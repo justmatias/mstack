@@ -11,8 +11,6 @@ metadata:
 
 # Grill me
 
-> **Principles (always apply):** (1) **English only**: every question, recommendation and summary is in English, even when the plan or the discussion is not. (2) **Practices, not domain**: questions probe the decision and its trade-offs; they never copy business rules, values or URLs beyond what the plan itself contains. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Interview the user about a plan until you both hold the same picture of it. Treat the plan as a **decision tree**: every decision has follow-up decisions that only make sense once it is settled.
 
 ## Rounds

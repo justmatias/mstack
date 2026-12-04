@@ -1,12 +1,12 @@
 ---
 name: integrate
-description: "Integrate existing agent skills or coding rules from a GitHub URL into this toolkit: skills (a repo, a folder or a SKILL.md) into a skills/ folder, and rules (.mdc files, .cursor/rules, AGENTS.md, CLAUDE.md, copilot instructions) into the rules folder. Compares each upstream item with everything that already exists first, and merges it into the skill or rule that already does its job (or rebases it on a newer upstream commit), adding a new one only when none does. Pins the upstream commit, checks the license, credits the source in the frontmatter, applies the mstack principles, gives every imported rule a check through sync, and waits for approval before writing anything. Use for /integrate, integrate this skill, integrate these rules, import skills or rules from GitHub, adopt another repo's cursor rules or AGENTS.md, or rebase a skill or rule on its upstream."
+description: "Integrate existing agent skills or coding rules from a GitHub URL into this toolkit: skills (a repo, a folder or a SKILL.md) into a skills/ folder, and rules (.mdc files, .cursor/rules, AGENTS.md, CLAUDE.md, copilot instructions) into the rules folder. Compares each upstream item with everything that already exists first, and merges it into the skill or rule that already does its job (or rebases it on a newer upstream commit), adding a new one only when none does. Pins the upstream commit, checks the license, credits the source in the frontmatter, keeps practices, not domain, gives every imported rule a check through sync, and waits for approval before writing anything. Use for /integrate, integrate this skill, integrate these rules, import skills or rules from GitHub, adopt another repo's cursor rules or AGENTS.md, or rebase a skill or rule on its upstream."
 disable-model-invocation: true
 ---
 
 # Integrate
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, even when the upstream skill or rule is not. (2) **Practices, not domain**: an integrated skill or rule keeps coding practices only, never business names, rules, values, URLs or verbatim code from the upstream repo's own project; the only upstream URLs kept are the credit in the frontmatter. Details: [../sync/references/principles.md](../sync/references/principles.md).
+**Practices, not domain**: an integrated skill or rule keeps coding practices only, never business names, rules, values, URLs or verbatim code from the upstream repo's own project; the only upstream URLs kept are the credit in the frontmatter. Details: [../sync/references/principles.md](../sync/references/principles.md).
 
 Bring skills and rules that already exist on GitHub into this toolkit without losing their credit or their license, and without breaking the conventions the rest of the toolkit follows.
 
@@ -99,7 +99,7 @@ Follow [drafting.md](references/drafting.md): the credit frontmatter, the skill 
 3. Show `diff -ru` against the upstream item and, for a merge or rebase, against the current target; for a long diff, the parts that matter.
 4. After explicit approval, move anything you would overwrite or remove to `<target>/.mstack-backups/<UTC timestamp>/<name>`, with the timestamp as `YYYYMMDD-HHMMSS` (never `<name>.bak` beside the skills or rules, or tools would load it). A rule goes beside the rules folder instead, to `<the target's parent>/.mstack-backups/<UTC timestamp>/rules/<name>`: the tools and `mstack coverage` read every file under a rules folder, however deep. Then `cp -R <tmp>/draft/<name> <target>/<name>`.
 5. **Rules:** run `sync` on the target so each written rule gets its proven check.
-6. Verify: `mstack skills-check <target>` passes (principles header also in every written reference and template, which `skills-check` does not check); for rules, `mstack coverage` passes with each credit complete. In the mstack checkout also add confirmed overlaps to `known-overlaps.json`, update the `README.md` Skills row if the set changed, and run `uv run poe test` and `uv run poe lint-rules-changed`.
+6. Verify: `mstack skills-check <target>` passes; for rules, `mstack coverage` passes with each credit complete. In the mstack checkout also add confirmed overlaps to `known-overlaps.json`, update the `README.md` Skills row if the set changed, and run `uv run poe test` and `uv run poe lint-rules-changed`.
 
 Delete the temp clone and drafts when done.
 

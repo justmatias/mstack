@@ -11,8 +11,6 @@ metadata:
 
 # How
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the explanation, even when the source is not. (2) **Practices, not domain**: the explanation describes the structure and flow of the code in front of you, with generic names for anything you quote, and never copies business rules, values or URLs beyond what the reader needs. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Explore the codebase to answer "how does X work?" questions.
 
 If the scope is ambiguous, state your interpretation and explore. The user can redirect.

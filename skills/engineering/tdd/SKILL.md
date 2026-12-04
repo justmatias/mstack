@@ -11,8 +11,6 @@ metadata:
 
 # TDD bug fix
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including test names and the report, even when the bug report is not. (2) **Practices, not domain**: the report names the test and the failure it produced; it never copies business data, values or URLs beyond what the reproduction needs. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Make the broken behavior executable before changing production code: a focused regression test that fails before the fix and passes after it. Follow the repo's testing rules (in mstack, `rules/testing.mdc`).
 
 Do not force a test when it would be impractical: when it needs broad harness setup, brittle mocks, slow end-to-end infrastructure, production-only state, vague reproduction steps, or large unrelated fixture churn. Then use the closest useful check instead (below).
