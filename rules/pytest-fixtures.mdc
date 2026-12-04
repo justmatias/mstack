@@ -7,7 +7,7 @@ alwaysApply: false
 # Pytest fixtures
 
 - Consolidate repeated setup, including identical object construction and filesystem setup, into shared fixtures. Keep case-specific setup visible in the test or in its fixture's `params`.
-- Name a value fixture for what it returns. Name an action fixture with a leading underscore and a verb phrase such as `_write_settings_file`. When both are useful, let the value fixture depend on the action fixture.
+- Name a value fixture for what it returns. Name an action fixture with a leading underscore and a verb phrase for the direct action it performs, not the result of that action: `_write_broken_settings`, not `_break_settings`. When both are useful, let the value fixture depend on the action fixture.
 - Use `@pytest.mark.usefixtures` only for action fixtures that return `None`. If a value fixture also performs setup, move that setup into an underscore-prefixed action fixture and make the value fixture depend on it.
 - Keep a factory-callable fixture when tests need different arguments. For a single reusable value, return the configured instance.
 - Keep `conftest.py` for fixtures and pytest hooks. Put reusable test helpers in `helpers.py` in the nearest test package that contains all their callers.
