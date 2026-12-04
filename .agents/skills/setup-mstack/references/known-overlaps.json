@@ -125,6 +125,24 @@
       "other": "tdd",
       "origin": "pstack",
       "reason": "mstack tdd is adapted from pstack tdd, under the same name: users who installed pstack already have a skill with this name"
+    },
+    {
+      "skill": "lean",
+      "other": "ponytail",
+      "origin": "DietrichGebert/ponytail",
+      "reason": "mstack lean is adapted from ponytail under another name: both write the smallest change that fully solves the task, walking a reuse ladder before writing new code"
+    },
+    {
+      "skill": "lean",
+      "other": "yagni",
+      "origin": "spizganed/skills",
+      "reason": "lean incorporates sizing the engineering to the cost of a wrong result from yagni"
+    },
+    {
+      "skill": "lean",
+      "other": "minimalist",
+      "origin": "alirezarezvani/claude-skills",
+      "reason": "lean incorporates hardcoding a value until it has a second use from minimalist"
     }
   ]
 }
