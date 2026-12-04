@@ -1,6 +1,6 @@
 ---
-name: declutter
-description: "Simplify code that already works without changing what it does: understand why each piece exists first, look for concrete complexity signals (deep nesting, long functions, nested ternaries, flag parameters, dead code, needless wrappers), apply one change at a time with the tests run after each, and compare before and after. The repo's own rules always win over a signal. Use for /declutter, simplify this, clean up this function, reduce the nesting, make this easier to read, or after a feature works but its code is heavier than it needs to be."
+name: lean-review
+description: "Shrink code that already works without changing what it does: understand why each piece exists first, look for concrete signals (dead code, needless wrappers, duplication, deep nesting, verbose constructs), apply one change at a time with the tests run after each, and report the net lines removed. Clarity and the repo's own rules always win over line count. Use for /lean-review, simplify this, shrink this, clean up this function, cut the bloat, or after a feature works but its code is heavier than it needs to be."
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -9,21 +9,21 @@ metadata:
   upstream-license: "MIT, Copyright (c) 2025 Addy Osmani, https://github.com/addyosmani/agent-skills/blob/8c99fa36d90068c82d547f7c12a9d67a3e95f4ee/LICENSE"
 ---
 
-# Code simplification
+# Lean review
 
 > **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including identifiers, comments and commit messages, even when the code around it is not. (2) **Practices, not domain**: you change how code expresses its logic, never the business rules, values or names it encodes; renames describe what a thing holds, in the repo's own vocabulary. Details: [../sync/references/principles.md](../sync/references/principles.md).
 
-Make working code easier to read, change and debug, while it keeps doing exactly what it did. Fewer lines is not the goal: the test for every change is whether a new contributor would understand the result faster than the original.
+Make working code smaller, while it keeps doing exactly what it did. The goal is fewer lines, with one limit: a new contributor must understand the result at least as fast as the original. A change that saves lines but needs decoding is reverted. To write new code the lean way from the start, use [lean](../lean/SKILL.md).
 
 This skill edits files. It does not commit unless the user asks.
 
 | Invocation | Scope |
 | --- | --- |
-| `declutter` | The code changed on the current branch (`git diff <merge-base>...HEAD`) plus uncommitted changes |
-| `declutter <path or symbol>` | That file, folder or function only |
-| `declutter --report` | Same scope, but only list the opportunities; change nothing |
+| `lean-review` | The code changed on the current branch (`git diff <merge-base>...HEAD`) plus uncommitted changes |
+| `lean-review <path or symbol>` | That file, folder or function only |
+| `lean-review --report` | Same scope, but only list the opportunities; change nothing |
 
-**When not to use it:** the code is already clear, you do not yet understand it, the simpler version would be measurably slower on a hot path, or the module is about to be rewritten.
+**When not to use it:** the code is already minimal and clear, you do not yet understand it, the simpler version would be measurably slower on a hot path, or the module is about to be rewritten.
 
 ## Principles of the change
 
@@ -77,7 +77,7 @@ Keep refactoring apart from feature and bug-fix work: if the user commits, simpl
 
 ## 5. Compare before and after
 
-Look at the whole diff: is it easier to understand, not just shorter; does it introduce a pattern the codebase does not use; is it reviewable with nothing unrelated mixed in? Revert any simplification that made code harder to follow.
+Look at the whole diff and its net line count (`git diff --numstat`): is it smaller, and at least as easy to understand (a split or a guard clause that adds a few lines for clarity stays); does it introduce a pattern the codebase does not use; is it reviewable with nothing unrelated mixed in? Revert any simplification that made code harder to follow.
 
 **Red flags.** Stop and reconsider when:
 
@@ -92,6 +92,7 @@ Look at the whole diff: is it easier to understand, not just shorter; does it in
 A short list. Leave out empty lines:
 
 - Scope: what was simplified (files, or the ref range).
+- Net: `+<added> −<deleted>` across the changes kept.
 - Changes: one line each, with its signal (for example "`handle`: nested checks → guard clauses").
 - Flagged, not changed: the judgment calls, and code left alone for lack of tests.
 - Checks: the test and lint commands run and their result. Confirm no test was edited, and no error handling was removed.

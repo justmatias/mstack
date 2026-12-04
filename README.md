@@ -48,7 +48,7 @@ Skills live in five groups, which setup flattens on install:
 | Group | Skills |
 | --- | --- |
 | `toolkit/` | `sync`, `reflect`, `correct`, `integrate`, `repair` |
-| `engineering/` | `diff-review`, `blast-radius`, `architect`, `tdd`, `declutter`, `no-comments`, `modernize`, `research` |
+| `engineering/` | `diff-review`, `blast-radius`, `architect`, `tdd`, `lean`, `lean-review`, `no-comments`, `modernize`, `research` |
 | `shipping/` | `open-pr`, `leave-pr-comments`, `review-loop`, `babysit-pr`, `full-send`, `full-stop`, `show-me-your-work`, `to-issues` |
 | `learning/` | `how`, `why`, `teach`, `show-me` |
 | `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff` |
@@ -69,7 +69,8 @@ Skills live in five groups, which setup flattens on install:
 | `full-stop` | The same as `full-send`, but stop with the PR ready for you to merge and never merge it. Only when you say "full stop". |
 | `show-me-your-work` | Keep an append-only decision log for unattended work, audit it against the transcript, and have another model flag what you should look at. |
 | `to-issues` | Move Markdown specs from the repo into GitHub issues, one per spec, with a permalink to the source and dependencies as issue references, then delete the files. Also splits an issue that bundles several specs. |
-| `declutter` | Simplify working code without changing what it does, one tested change at a time, following the repo's rules. |
+| `lean` | Solve a task with the fewest lines that fully work: reuse before writing, delete what the change makes unnecessary, shrink the diff, report the net line count. Loads on its own. |
+| `lean-review` | Shrink working code without changing what it does, one tested change at a time, following the repo's rules. |
 | `modernize` | Bring an old pull request up to date and say honestly whether it should stay open: check what landed on the base since, pick MODERNIZE, REWORK or CLOSE, then rebase and push with `--force-with-lease`. |
 | `architect` | Sketch types, signatures and module boundaries before code, compare two shapes, and pick the one with the clearest ownership. |
 | `tdd` | Fix a bug test-first: a regression test that fails for the right reason, then the smallest fix, with before and after evidence. |
