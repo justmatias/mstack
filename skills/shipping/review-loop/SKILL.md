@@ -32,6 +32,7 @@ Have an independent reviewer check a change in rounds, and answer each finding w
 3. The change is the base against the working tree in those paths, untracked files included. Use the same diff command every round.
 4. Write the intent and what is out of scope in one or two sentences. Run the checks that cover the change, and do not send code the change breaks. Note missing or already failing checks in the brief.
 5. Collect the requirements from the linked issue, spec or acceptance criteria, or say there are none and use the user's stated intent.
+6. Read sections 3 and 4 of [diff-review](../diff-review/SKILL.md). Collect the standards and simplification guidance for the scoped working-tree diff, and paste them with the review criteria into the brief.
 
 ## 2. Start the reviewer
 
@@ -47,15 +48,16 @@ Round 1 brief (paste everything; the reviewer has no history):
 Review only. Do not edit, commit, push, comment on PRs or start subagents.
 Repo: <absolute path>  Base: <sha>  Intent: <intent>  Out of scope: <scope>
 Requirements: <requirements or "none written">
+Standards: <applicable rules with sources and smell baseline>
+Simplification: <lean-review signals and behavior-preservation guidance>
+Review criteria: <Standards and Spec criteria from diff-review>
 Checks: <results>
 See: git diff <base> [-- <paths>]; git status --short (read untracked files).
-Read the surrounding code. Check each requirement against the diff. Find bugs,
-broken callers and mismatches with the intent. Skip style unless it hides a bug. Hold the change to
-the smallest size that works: flag code, tests or guards the intent does not
-need. Other paths, rare cases, small performance costs and extra compatibility
-are nits.
+Apply the review criteria. Read the surrounding code for bugs and broken
+callers. Flag unnecessary code, tests or guards. Other paths, rare cases,
+small performance costs and extra compatibility are nits.
 blocker = the intended case is wrong.
-should  = a real bug that callers will hit, inside the intent.
+should  = a real bug callers will hit or a clear violation of an applicable rule.
 nit     = everything else.
 Reply:
 VERDICT: APPROVE or CHANGES
@@ -66,9 +68,9 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>   (stable ids)
 
 Recheck each finding and its severity yourself; another path, a rare case or a small cost is a nit whatever its label.
 
-- **Agree:** apply the smallest fix, preferring deletion or narrowing over a new lock, cache, helper or option. Add one focused failing-first test when the intent needs it.
+- **Agree:** apply the smallest fix, preferring deletion or narrowing over a new lock, cache, helper or option. Add one focused failing-first test when the intent needs it. Verify and apply accepted behavior-preserving simplifications one at a time using section 4 of [lean-review](../lean-review/SKILL.md).
 - **Disagree:** say why with evidence (`file:line`, a test, command output).
-- **Out of scope or nit:** decline in one line and list it as a follow-up.
+- **Out of scope or declined nit:** give the reason in one line and list it as a follow-up.
 
 Update the log, rerun the checks, and compare `git diff --shortstat <base>` with the last round; if the diff grew, cut something. Never agree just to end the loop.
 

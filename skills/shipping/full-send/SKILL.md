@@ -29,9 +29,9 @@ Rules about *how* to test (the right command, fixture or check) still apply. If 
 
 ## Steps
 
-1. **Finish the change** with the smallest change that works, fixing the case that happened. Branch first if on the default branch. For a ticket reference, fetch it and state its title; ask if it is ambiguous. Run the typecheck and single test files often, the full suite at the end. If the working code is heavier than it needs to be, run [lean-review](../lean-review/SKILL.md) on it.
+1. **Finish the change** with the smallest change that works, fixing the case that happened. Branch first if on the default branch. For a ticket reference, fetch it and state its title; ask if it is ambiguous. Run the typecheck and single test files often, the full suite at the end.
 2. **Prove it** (see "Proof").
-3. **Get feedback** with [review-loop](../review-loop/SKILL.md).
+3. **Get feedback** with [review-loop](../review-loop/SKILL.md), which includes standards and simplification review.
 4. **Open the PR** with [open-pr](../open-pr/SKILL.md) after rebasing onto the latest default branch, with one line on how you proved it.
 5. **Babysit it** with [babysit-pr](../babysit-pr/SKILL.md). Prove each fix before pushing it.
 6. **Merge** when the merge gate passes.
