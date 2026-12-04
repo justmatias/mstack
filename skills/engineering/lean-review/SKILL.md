@@ -1,6 +1,6 @@
 ---
 name: lean-review
-description: "Shrink code that already works without changing what it does: understand why each piece exists first, look for concrete signals (dead code, needless wrappers, duplication, deep nesting, verbose constructs), apply one change at a time with the tests run after each, and report the net lines removed. Clarity and the repo's own rules always win over line count. Use for /lean-review, simplify this, shrink this, clean up this function, cut the bloat, or after a feature works but its code is heavier than it needs to be."
+description: "Shrink code that already works without changing what it does: understand why each piece exists, look for concrete signals (dead code, needless wrappers, duplication, deep nesting, verbose constructs), apply one tested change at a time, and report the net lines removed. Use for /lean-review, simplify this, shrink this, cut the bloat, or when working code is heavier than it needs to be."
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -11,88 +11,62 @@ metadata:
 
 # Lean review
 
-Make working code smaller, while it keeps doing exactly what it did. The goal is fewer lines, with one limit: a new contributor must understand the result at least as fast as the original. A change that saves lines but needs decoding is reverted. To write new code the lean way from the start, use [lean](../lean/SKILL.md).
+Make working code smaller without changing what it does: same outputs, errors and side effects, in the same order, with existing tests passing unedited. A new contributor must understand the result at least as fast as the original; revert any change that needs decoding. The repo's conventions win over every signal below. For new code, use [lean](../lean/SKILL.md).
 
-This skill edits files. It does not commit unless the user asks.
+This skill edits files and does not commit unless asked.
 
 | Invocation | Scope |
 | --- | --- |
-| `lean-review` | The code changed on the current branch (`git diff <merge-base>...HEAD`) plus uncommitted changes |
-| `lean-review <path or symbol>` | That file, folder or function only |
-| `lean-review --report` | Same scope, but only list the opportunities; change nothing |
+| `lean-review` | The branch's changes (`git diff <merge-base>...HEAD`) plus uncommitted ones |
+| `lean-review <path or symbol>` | That file, folder or function |
+| `lean-review --report` | Same scope; list opportunities, change nothing |
 
-**When not to use it:** the code is already minimal and clear, you do not yet understand it, the simpler version would be measurably slower on a hot path, or the module is about to be rewritten.
-
-## Principles of the change
-
-1. **Behavior stays identical:** same outputs, errors and side effects in the same order. Existing tests pass unedited. If unsure a change preserves behavior, do not make it.
-2. **The repo's conventions win** over any signal below. Simplifying means matching the codebase, not your preferences.
-3. **Clarity over cleverness, and no over-simplifying.** Do not inline a helper that names a concept, merge simple functions into a complex one, or remove an abstraction that exists for testability.
-4. **Stay in scope.** No drive-by refactors unless the user widens it.
+Skip code that is already minimal, that you do not yet understand, where the simpler version would be measurably slower on a hot path, or that is about to be rewritten. No drive-by refactors outside the scope.
 
 ## 1. Collect the conventions
 
-1. Read every `.mdc` in the repo's rules folder (default `.cursor/rules/`), plus `AGENTS.md`, `CLAUDE.md` and `.claude/rules/*.md` when they exist (see [../sync/references/discovery.md](../sync/references/discovery.md)). Keep the rules whose `globs` match a file in scope.
-2. Read the code next to the target: how it orders imports, declares functions, names things, handles errors and annotates types. Match that.
+Read the rules whose `globs` match the scope: the repo's `.mdc` rules folder (default `.cursor/rules/`), `AGENTS.md`, `CLAUDE.md` and `.claude/rules/*.md` (see [discovery.md](../sync/references/discovery.md)). Then read the neighboring code for how it orders imports, names things, handles errors and annotates types.
 
 ## 2. Understand before touching
 
-Before changing or removing anything, find out why it is there (Chesterton's fence): its job, callers and callees, edge cases and the tests that pin them, and why it may look this way (performance, a platform constraint, a past bug: `git blame` or `git log -L` often says). If you cannot answer, read more. Code with no tests around the behavior you would touch gets a test first, or is left alone and reported.
+For anything you would change or remove, find its job, callers and callees, edge cases and the tests that pin them, and why it looks this way (`git blame`, `git log -L`). Code with no tests around the behavior gets a test first, or is left alone and reported. If you are unsure a change preserves behavior, do not make it.
 
 ## 3. Find the opportunities
 
-Each signal is concrete. A repo rule that endorses the pattern wins; a linter that already enforces it makes it out of scope.
+Start from [the smell baseline](../diff-review/references/smell-baseline.md): each smell's usual fix is the change to make. Add these function-level signals. A repo rule that endorses a pattern wins, and a signal a linter already enforces is out of scope.
 
-Start from [the review smell baseline](../diff-review/references/smell-baseline.md) (duplicated code, mysterious names, middle men, speculative generality and the rest): each one is also a simplification opportunity, and its usual fix is the change to make. Then add these signals, which are about how a single function reads:
+| Signal | Usual simplification |
+| --- | --- |
+| Three or more levels of `if`/loop | Guard clauses |
+| Fifty-plus lines doing several jobs | Split into functions named for each job |
+| Nested ternary | `if`/`elif`, `match` or a lookup table |
+| Flag parameters (`do_work(foo, True, False)`) | Separate functions or keyword-only options |
+| Unreachable branches, unused names, commented-out code | Delete, after confirming nothing reaches it |
+| Redundant cast or assertion | Remove it |
+| A `get_` that mutates, an `is_` that returns a value | Rename to what it does |
+| A comment that restates the code | Delete; keep comments that explain why |
+| A list or dict built in a loop, `if c: return True else: return False` | A comprehension, `return c` |
 
-| Signal | What to look for | Usual simplification |
-| --- | --- | --- |
-| Deep nesting | Three or more levels of `if`/loop | Guard clauses that return or raise early |
-| Long function | Fifty or more lines doing several jobs | Split into functions named for each job |
-| Nested ternary | A conditional expression inside another | `if`/`elif`, a `match`, or a lookup table |
-| Flag parameter | Calls like `do_work(foo, True, False)` | Separate functions, or keyword-only named options |
-| Dead code | Unreachable branches, unused variables or imports, commented-out blocks | Delete it, after confirming nothing reaches it |
-| Redundant cast or assertion | Converting to a type the value already has | Remove it |
-| Misleading name | A `get_` that also mutates, a `is_` that returns a value | Rename to what it does |
-| Comment that restates the code | `# add one` above `count += 1` | Delete it. Keep comments that explain why |
-| Verbose construct | Building a list or dict in a loop, `if cond: return True else: return False` | The language's direct form (a comprehension, `return cond`) |
+Do not inline a helper that names a concept, merge simple functions into a complex one, or remove an abstraction that exists for testability. Flag judgment calls (state threaded through many layers, a possibly load-bearing abstraction) instead of changing them.
 
-Judgment calls (state passed through many layers, an abstraction that might be load-bearing) are flagged to the user, not refactored on your own.
-
-With `--report`, list the opportunities by file and line, with the signal and the proposed change, and stop here.
+With `--report`, list each opportunity by file and line with its signal and proposed change, and stop.
 
 ## 4. Apply one change at a time
 
-For each simplification:
-
-1. Make the one change.
-2. Run the tests that cover it (the full suite when unsure), and the repo's linters (`make lint`, `make lint-rules-changed`, or what `AGENTS.md` names).
-3. Pass: keep it and go on. Fail: revert it and reconsider; never edit a test to make a simplification pass.
-
-Never batch several untested simplifications: when something breaks, you need to know which one did it. A change that would touch hundreds of lines is a job for a codemod or an AST rewrite (ast-grep `fix:`, for example), not for hand edits.
-
-Keep refactoring apart from feature and bug-fix work: if the user commits, simplifications go in their own commits (`refactor(<scope>): ...`), never mixed into a feature commit.
+For each change: make it, run the tests that cover it (the full suite when unsure) and the repo's linters, then keep it or revert it. Never edit a test to make a simplification pass, and never batch untested changes. A change touching hundreds of lines is a codemod job (ast-grep `fix:`), not hand edits. If the user commits, simplifications go in their own `refactor(<scope>): ...` commits.
 
 ## 5. Compare before and after
 
-Look at the whole diff and its net line count (`git diff --numstat`): is it smaller, and at least as easy to understand (a split or a guard clause that adds a few lines for clarity stays); does it introduce a pattern the codebase does not use; is it reviewable with nothing unrelated mixed in? Revert any simplification that made code harder to follow.
-
-**Red flags.** Stop and reconsider when:
-
-- a test had to change for it to pass;
-- error handling was removed or weakened;
-- a rename follows your taste, not the repo's conventions;
-- you simplified code you do not fully understand;
-- you kept an abstraction only because "it might be useful later" (if nothing uses it now, it goes), or removed one without checking why it existed.
+Check the whole diff and `git diff --numstat`. Revert anything that is harder to follow or introduces a pattern the codebase does not use; a guard clause or split that adds a few lines for clarity stays. Stop and reconsider if error handling was weakened, a rename follows your taste rather than the repo's, or you kept an unused abstraction "for later".
 
 ## 6. Reply
 
-A short list. Leave out empty lines:
+A short list, empty lines left out:
 
-- Scope: what was simplified (files, or the ref range).
-- Net: `+<added> −<deleted>` across the changes kept.
-- Changes: one line each, with its signal (for example "`handle`: nested checks → guard clauses").
-- Flagged, not changed: the judgment calls, and code left alone for lack of tests.
-- Checks: the test and lint commands run and their result. Confirm no test was edited, and no error handling was removed.
+- Scope.
+- Net: `+<added> −<deleted>`.
+- Changes: one line each with its signal ("`handle`: nested checks → guard clauses").
+- Flagged, not changed: judgment calls and untested code left alone.
+- Checks: the commands run and results; confirm no test was edited.
 
-When the same signal keeps coming back across runs and a check could catch it mechanically, say so in one line and suggest [correct](../correct/SKILL.md) or [sync](../sync/SKILL.md) to turn it into a check.
+When the same signal keeps recurring and a check could catch it, suggest [correct](../correct/SKILL.md) or [sync](../sync/SKILL.md) in one line.

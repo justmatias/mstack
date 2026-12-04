@@ -14,78 +14,71 @@ metadata:
 
 # Full send
 
-If the user triggered this, they are not watching the thread, and your updates and final message go unread until long after you stop. You own the work from its current state to a merged PR.
+Only when the user clearly asked for a full send. They are not watching: you own the work from its current state to a merged PR, and your messages go unread until you stop.
 
-If the user did not clearly ask for a full send, do not assume full autonomy. If they did, everything below applies.
+## Permissions
 
-The user grants you permission to:
+The request grants you permission to:
 
 - merge the PR once the merge gate passes;
 - force-push the PR's own branch with `--force-with-lease` after a rebase;
-- delete the PR's own branch, local and remote, once the PR is merged;
-- use the test methods that the proof needs, without asking first.
+- delete the PR's own branch, local and remote, after it merges;
+- use any test method the proof needs (computer use, browser automation, simulators, devices, running the app or a dev server, screenshots) without asking, even where a project file says to ask first or leave testing to the user.
 
-## Testing permission
-
-A full send request is the permission. If a project file or other instruction says to ask before a test method, or to leave testing to the user, this request replaces that rule for this task. That covers ask-first rules for computer use, browser automation, simulators and devices, running the app or a dev server, screenshots and visual checks. Use the method that gives direct proof, and list it in the report.
-
-Rules about *how* to test still apply: follow the ones that name the correct command, fixture or check. The permission only removes the ask-first or leave-it-to-the-user step. If a preferred method cannot prove the change, use a gated one. It covers only the tests this task needs: it adds no permission for the steps under "Asking the user", and it does not bypass a harness or system approval prompt if one appears.
+Rules about *how* to test (the right command, fixture or check) still apply. If a preferred method cannot prove the change, use a gated one, and list the method in the report. The grant covers nothing listed under "Asking the user" and never bypasses a harness or system approval prompt.
 
 ## Steps
 
-1. **Finish the change.** Complete the goal with the smallest change that works, and fix the case that happened, not every case that could. If you are on the default branch, create a branch first. If the goal is a ticket reference, fetch it from the issue tracker and state its title before starting; ask when the reference is ambiguous. While working, run the typecheck regularly and single test files often, and the full suite once at the end. When the change works and its code is heavier than it needs to be, run [lean-review](../lean-review/SKILL.md) on the changed code before step 2.
-2. **Prove it.** Get proof for every change you made (see "Proof").
-3. **Get feedback.** Run [review-loop](../review-loop/SKILL.md) on the change.
-4. **Open the PR** with [open-pr](../open-pr/SKILL.md), after rebasing onto the latest default branch. Add one short line to the description saying how you proved the change.
-5. **Babysit it** with [babysit-pr](../babysit-pr/SKILL.md). Fix real findings and CI failures, and get proof for each fix before you push it.
+1. **Finish the change** with the smallest change that works, fixing the case that happened. Branch first if on the default branch. For a ticket reference, fetch it and state its title; ask if it is ambiguous. Run the typecheck and single test files often, the full suite at the end. If the working code is heavier than it needs to be, run [lean-review](../lean-review/SKILL.md) on it.
+2. **Prove it** (see "Proof").
+3. **Get feedback** with [review-loop](../review-loop/SKILL.md).
+4. **Open the PR** with [open-pr](../open-pr/SKILL.md) after rebasing onto the latest default branch, with one line on how you proved it.
+5. **Babysit it** with [babysit-pr](../babysit-pr/SKILL.md). Prove each fix before pushing it.
 6. **Merge** when the merge gate passes.
-7. **Clean up** once GitHub reports the PR as merged: delete its branch (see "Branch cleanup").
-8. **Report** in the final message: the PR link, the merge commit, your proof, and each decision you made for the user.
+7. **Clean up** the branch once GitHub reports the PR merged.
+8. **Report:** the PR link, the merge commit, your proof, and each decision you made for the user.
 
-Stay active from step 1 to step 8. If you end your turn while checks or bots are pending, the work stops, because nobody will prompt you again: wait with the watcher from `babysit-pr`, so something wakes you when the PR changes.
+Stay active from step 1 to step 8. Nobody will prompt you again, so while checks or bots are pending, wait with babysit-pr's watcher instead of ending the turn.
 
 ## Proof
 
-Proof is evidence you observed yourself in this session: command output, a reproduction, a screenshot. Use the most direct proof the change allows:
+Evidence you observed in this session, as direct as the change allows:
 
-- Reproduce the original failure, apply the fix, then watch the same reproduction pass.
-- Run the checks the repo's CI runs (typecheck, lint, tests).
-- Add one focused test that fails without the fix, when the behavior has none and the repo has a test setup.
-- For UI and runtime behavior, run the app and look at the change: green mocked tests do not prove the user experience works. Attach screenshots to the PR when they help and you have a way to upload them.
+- Reproduce the failure, apply the fix, watch the same reproduction pass.
+- Run what CI runs (typecheck, lint, tests).
+- Add one focused failing-first test when the behavior has none and the repo has a test setup.
+- For UI and runtime behavior, run the app and look; mocked tests do not prove the experience. Attach screenshots to the PR when you can.
 
-When you cannot find a way to prove a change, you do not have full confidence. Ask the user.
+If you cannot prove a change, ask the user.
 
 ## Merge gate
 
-Full confidence means all of these are true on the latest commit:
+All true on the latest commit:
 
 - Your proof covers every change in the diff.
 - Required checks are green.
 - Review bots have finished, and each finding is fixed or dismissed with a written reason.
-- No human review still requests changes.
-- The branch is up to date with the default branch, and GitHub reports it as mergeable.
+- No human review requests changes.
+- The branch is up to date with the default branch and GitHub reports it mergeable.
 
-Merge with the method the repo uses: check the allowed methods and recent merged PRs. If the repo uses a merge queue or auto-merge, stay until GitHub reports the PR as merged. Merge through branch protection as configured, and never use `--admin` or any other bypass. You may ignore an automated review that only asks for "human review" when you have high confidence in your changes.
+Merge with the method the repo uses (allowed methods, recent merged PRs). With a merge queue or auto-merge, stay until GitHub reports it merged. Never use `--admin` or any bypass. You may ignore an automated review that only asks for "human review" when you have high confidence.
 
 ## Branch cleanup
 
-Delete the branch only after GitHub reports the PR as merged, and only the PR's own branch, never the default branch or another one.
+Only after GitHub reports the PR merged, and only the PR's own branch, never the default branch:
 
-- Remote: `git push origin --delete <branch>`, unless the repo already deletes head branches on merge (check that it is gone first).
-- Local: switch to the default branch, pull it, then `git branch -D <branch>` (squash merges leave the branch looking unmerged, so `-d` refuses).
-- Keep the branch if another open PR still targets it (a stacked PR): retarget that PR first, or leave the branch and say so in the report.
-- If the PR was not merged, delete nothing.
+- Remote: `git push origin --delete <branch>`, unless the repo already deleted it (check that it is gone first).
+- Local: switch to the default branch, pull, then `git branch -D <branch>` (squash merges make `-d` refuse).
+- If another open PR targets the branch, retarget it first or keep the branch and say so.
 
 ## Asking the user
 
-A question in a normal message goes unseen, and the thread looks done. Use the harness's question tool so the thread shows it is waiting (`AskUserQuestion` in Claude Code, the question tool of the harness elsewhere). Put all the context in the question: the PR link, what blocks you, and the options with your recommendation first.
-
-Ask only when you cannot continue alone:
+A question in a normal message goes unseen. Use the question tool (`AskUserQuestion` in Claude Code) with all the context in it: the PR link, the blocker, and the options with your recommendation first. Ask only when:
 
 - you cannot prove the change;
-- the merge gate cannot pass and you cannot fix that yourself;
-- the next step is outside the grant above: deleting data, touching production, changing things outside the repo, closing a PR, or force-pushing any other branch;
+- the merge gate cannot pass and you cannot fix it;
+- the next step is outside the grant: deleting data, touching production, changing things outside the repo, closing a PR, force-pushing another branch;
 - the goal is ambiguous in a way that changes the result;
 - another PR makes this one obsolete.
 
-Decide everything else yourself with sensible defaults, and list those decisions in the report. If no question tool is available, or it returns no answer, take the safe path: leave the PR open and unmerged, and start the final message with the question.
+Decide everything else with sensible defaults and list the decisions in the report. If there is no question tool or no answer, leave the PR open and unmerged and start the final message with the question.

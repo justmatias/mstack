@@ -14,52 +14,46 @@ metadata:
 
 # Review loop
 
-Make a change more correct by having an independent reviewer check it in a loop, then answering each finding with the smallest fix that works. Make the fewest changes that satisfy the reviewer: watch for scope creep and push back when a finding asks for more than the intent needs.
-
-Use the decision mode below to challenge a proposal or test an assumption while the decision is still open. For a read-only report on two axes (the repo's rules and the spec), use [diff-review](../diff-review/SKILL.md).
+Have an independent reviewer check a change in rounds, and answer each finding with the smallest fix that works. Push back when a finding asks for more than the intent needs. For a read-only report against the repo's rules and the spec, use [diff-review](../diff-review/SKILL.md).
 
 ## Budget
 
-- Default: 3 rounds. Round 1 reviews the whole change; later rounds check only changed code and open findings.
-- Extend to 5 only for security, permissions, auth, data loss or state and concurrency, while a blocker or should finding stays open with evidence, or when the user asks.
+- 3 rounds. Extend to 5 only for security, auth, permissions, data loss or concurrency, while a blocker or should finding stays open with evidence, or when the user asks.
 - Stop early when a round returns only nits. Declined nits and comment-, doc- or format-only fixes need no new round.
-- One reviewer at a time, and the reviewer starts no subagents of its own.
-- Keep a findings log with each finding's id, severity and outcome. Record usage only if the tool returns it; never guess it.
+- One reviewer at a time; it starts no subagents.
+- Keep a findings log: id, severity, outcome. Record usage only if the tool returns it.
 
 ## 1. Scope
 
-1. Run `git status --short`. Never stash, discard or include unrelated changes. Limit the review to the change's paths when they separate cleanly; otherwise stop and ask.
-2. Run `git fetch origin`, then find the base.
-   - PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch only when `git status --short` returns nothing, and confirm `HEAD` is the PR head or ahead of it only by this change. Base: `git merge-base HEAD origin/<baseRefName>`.
-   - Local: `git merge-base HEAD origin/<default-branch>`. With no remote, use a base the user names, or `HEAD` for uncommitted changes only.
-3. The change is the base against the working tree in those paths, untracked files included. Use one diff command for every round.
-4. Write the intent and what is out of scope in one or two sentences. Run the checks that cover the change, and do not send code this change breaks. Note missing or already failing checks in the brief.
-5. **Trace the stated requirements.** Read the linked issue, spec, or acceptance criteria when the change references one. Give the reviewer the relevant requirements and ask it to check each against the diff. If no written requirements exist, state that in the brief and review the user's stated intent.
+1. `git status --short`. Never stash, discard or include unrelated changes. If the change's paths do not separate cleanly from them, stop and ask.
+2. `git fetch origin`, then find the base:
+   - PR: `gh pr view <n> --json baseRefName,headRefOid`. Check out the branch only with a clean tree, and confirm `HEAD` is the PR head or ahead only by this change. Base: `git merge-base HEAD origin/<baseRefName>`.
+   - Local: `git merge-base HEAD origin/<default-branch>`; with no remote, a base the user names, or `HEAD` for uncommitted changes.
+3. The change is the base against the working tree in those paths, untracked files included. Use the same diff command every round.
+4. Write the intent and what is out of scope in one or two sentences. Run the checks that cover the change, and do not send code the change breaks. Note missing or already failing checks in the brief.
+5. Collect the requirements from the linked issue, spec or acceptance criteria, or say there are none and use the user's stated intent.
 
 ## 2. Start the reviewer
 
-Choose the reviewer from what this machine offers, then let the user pick:
+1. **Candidates:** agent types the harness offers (`Agent` types, `ListAgents` sessions, `.claude/agents/` and `~/.claude/agents/` in Claude Code; `Task` types in Cursor) that are read-only or can be restricted to read-only, and other models' CLIs on `PATH` that have a non-interactive read-only mode (check with `command -v`; never run them to probe). Run a CLI with stdin closed (`< /dev/null`): some, such as `codex exec`, otherwise wait for input forever.
+2. **Ask** with the question tool (`AskUserQuestion` in Claude Code), recommending first a reviewer from a different model family than the author, else a fresh-context `general-purpose` subagent (`Task` with `subagent_type: generalPurpose` and `readonly: true` in Cursor). List each candidate with one line on what it is. Skip the question only if the user named a reviewer or the fresh-context subagent is the only candidate.
+3. Use exactly that reviewer, note its name and version, and never hardcode a model id.
 
-1. **Discover candidates.**
-   - Agent types the harness lists for the `Agent` tool in Claude Code (and `ListAgents` for running sessions), custom agents in `.claude/agents/` and `~/.claude/agents/`, or `Task` subagent types in Cursor. Keep read-only reviewers, or ones whose tools you can restrict to read-only.
-   - Other models' CLIs on `PATH` (check with `command -v`, never run them to probe), only when they have a non-interactive, read-only review mode.
-     Close stdin when you run one (`< /dev/null`): some, such as `codex exec`, otherwise wait for input and never reply.
-2. **Ask which to use** with the harness's question tool (`AskUserQuestion` in Claude Code), listing each candidate with one line on what it is, and put your recommendation first: a reviewer from a different model family than the author when one exists, since it catches more than the author's own model; otherwise a fresh-context `general-purpose` subagent (`Agent` in Claude Code, `Task` with `subagent_type: generalPurpose` and `readonly: true` in Cursor). Skip the question when the user already named a reviewer, or when the only candidate is the fresh-context subagent.
-3. **Record it.** Use exactly the chosen reviewer, note its name and version when it reports them, and say in the report when it is the same model family as the author.
+While a round runs, do not edit the scoped files, poll, or start a second reviewer. On timeout, error or no reply, cancel the round, confirm it stopped, and restart with the findings log.
 
-Never hardcode a model id. Do not edit the scoped files while a round runs, do not poll, and do not start a second reviewer. On timeout, error or no reply, cancel the round, confirm it stopped, and restart with the findings log.
-
-Round 1 brief (a fresh reviewer has no history, so paste everything):
+Round 1 brief (paste everything; the reviewer has no history):
 
 ```text
 Review only. Do not edit, commit, push, comment on PRs or start subagents.
 Repo: <absolute path>  Base: <sha>  Intent: <intent>  Out of scope: <scope>
+Requirements: <requirements or "none written">
 Checks: <results>
 See: git diff <base> [-- <paths>]; git status --short (read untracked files).
-Read the surrounding code. Find bugs, broken callers and mismatches with the
-intent. Skip style unless it hides a bug. Hold the change to the smallest size
-that works: flag code, tests or guards the intent does not need. Other paths,
-rare cases, small performance costs and extra compatibility are nits.
+Read the surrounding code. Check each requirement against the diff. Find bugs,
+broken callers and mismatches with the intent. Skip style unless it hides a bug. Hold the change to
+the smallest size that works: flag code, tests or guards the intent does not
+need. Other paths, rare cases, small performance costs and extra compatibility
+are nits.
 blocker = the intended case is wrong.
 should  = a real bug that callers will hit, inside the intent.
 nit     = everything else.
@@ -70,34 +64,32 @@ S1 [blocker|should|nit] <file>:<line> <claim>. Fix: <suggestion>   (stable ids)
 
 ## 3. Answer the findings
 
-Check each finding and its severity yourself. Another path, a rare case or a small cost is a nit, whatever label it came with.
+Recheck each finding and its severity yourself; another path, a rare case or a small cost is a nit whatever its label.
 
-- **Agree:** apply the smallest fix. Prefer deleting or narrowing over a new lock, cache, helper or option, and fix the case that happened. Add one focused test that fails without the fix when the intent needs it.
-- **Disagree:** say why, with evidence (`file:line`, a test, command output).
-- **Out of scope or a nit:** decline in one line and list it as a follow-up.
+- **Agree:** apply the smallest fix, preferring deletion or narrowing over a new lock, cache, helper or option. Add one focused failing-first test when the intent needs it.
+- **Disagree:** say why with evidence (`file:line`, a test, command output).
+- **Out of scope or nit:** decline in one line and list it as a follow-up.
 
-Update the findings log, re-run the checks, and compare `git diff --shortstat <base>` with the previous round. If the review grew the diff, cut something first. Never agree just to end the loop.
+Update the log, rerun the checks, and compare `git diff --shortstat <base>` with the last round; if the diff grew, cut something. Never agree just to end the loop.
 
 ## 4. Next round
 
-Start another round only when budget remains and a blocker or should finding is open, behavior code changed, or the last approval does not cover the current behavior diff. Send a fresh reviewer the round 1 brief, the findings log (`fixed:`, `disagree:`, `declined:` with evidence), the same base diff and what changed since. Tell it to look at open ids and changed code only, and to mark each old id `resolved` or `still open: <reason>`.
+Run another round only when budget remains and a blocker or should is open, behavior code changed, or the last approval does not cover the current behavior diff. Send a fresh reviewer the round 1 brief, the findings log (`fixed:`, `disagree:`, `declined:` with evidence), the same base diff and what changed, and ask it to review open ids and changed code only, marking each old id `resolved` or `still open: <reason>`.
 
 ## 5. Stop
 
-- **Agreed:** APPROVE on the current behavior diff, no blocker or should open, and no concern of your own.
-- **Stuck:** two replies leave a finding unresolved, or the budget ended. Show both sides in two or three lines each and let the user decide. The end of the budget is not approval.
+- **Agreed:** APPROVE on the current behavior diff, no blocker or should open, no concern of your own.
+- **Stuck:** a finding survives two replies, or the budget ran out. Show both sides in two or three lines each and let the user decide. Running out of budget is not approval.
 
-Do not push during the loop. Once the review is approved, push only when the user asked to push, ship or update the PR. When you push to a PR, add this line to its description: `Reviewed with review-loop: <N> rounds with <reviewer>. Verdict: approved`.
+Do not push during the loop. After approval, push only if the user asked to push, ship or update the PR. When you push to a PR, add to its description: `Reviewed with review-loop: <N> rounds with <reviewer>. Verdict: approved`.
 
-## Report
-
-Rounds, reviewer, what it changed, initial and final diff size, fixed and declined findings with reasons, usage if the tool returned it (otherwise say it did not), and whether anything was pushed.
+**Report:** rounds, reviewer (and whether it shares the author's model family), what changed, initial and final diff size, fixed and declined findings with reasons, usage if returned, and whether anything was pushed.
 
 ## Review a proposed decision
 
-Use this mode for one consequential decision, such as a change to a module boundary or an assumption about ordering that the compiler cannot check. Skip the diff setup and use the reviewer selection in step 2.
+For one consequential decision still open (a module boundary, an ordering assumption the compiler cannot check), skip the diff setup and pick the reviewer as in step 2.
 
-1. **State the claim privately.** Write what you expect to hold and what happens if it fails. Pick the smallest proposal, code excerpt or body of evidence that can be reviewed independently.
-2. **Ask the reviewer to find counterexamples.** Send the material, the requirements it must satisfy and relevant evidence, including evidence that could invalidate the claim. Withhold your conclusion and reasoning. Ask for concrete cases where a requirement fails, with evidence for each finding.
-3. **Check each finding.** Clarify requirements if the brief was incomplete. Fix real issues, record any trade-off you accept, and give evidence when dismissing a finding. For a behavioral claim, a focused executable check may resolve a finding directly.
-4. **Limit the review to three rounds.** Use a fresh reviewer when the material or its requirements have changed. Report which claims held up and which substantive findings remain open when you stop.
+1. Privately write the claim and what happens if it fails. Pick the smallest proposal, excerpt or evidence that can be reviewed alone.
+2. Send it with its requirements and any evidence that could refute it, withholding your conclusion and reasoning. Ask for concrete counterexamples with evidence.
+3. Clarify requirements if the brief was incomplete. Fix real issues, record accepted trade-offs, and give evidence when dismissing a finding. A focused executable check may settle a behavioral claim.
+4. At most three rounds, with a fresh reviewer when the material or its requirements change. Report which claims held and which findings remain open.
