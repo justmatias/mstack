@@ -7,7 +7,6 @@ import pytest
 import mstack.doctor
 from mstack.doctor.cli import RULEPACK_SETUP_FIX, check_cli
 from mstack.doctor.drift import check_drift
-from mstack.doctor.platform import check_platform
 from mstack.doctor.rules import check_rules
 from mstack.doctor.skills import check_skills_installed
 from mstack.doctor.targets import skill_sources
@@ -279,18 +278,6 @@ def test_cursor_warns_when_required_claude_and_codex_copies_overlap(context):
     assert collect_statuses(results)[("skills", "duplicates")] == "warn"
 
 
-@pytest.mark.usefixtures("codex_install")
-def test_cursor_checks_a_separate_copy_when_codex_runs_in_wsl(context, tmp_path):
-    windows = tmp_path / "windows"
-    results = check_skills_installed(
-        context(tool="cursor,codex", platform="wsl", cursor_home=windows)
-    )
-
-    installed = [result for result in results if result.check == "installed"]
-    assert [result.status for result in installed] == ["error", "ok"]
-    assert str(windows / ".cursor" / "skills") in installed[0].detail
-
-
 @pytest.mark.usefixtures("home")
 def test_json_report_and_exit_code_when_nothing_is_installed(capsys, checkout: Path):
     exit_code, report = run_doctor(capsys, "--checkout", str(checkout))
@@ -356,29 +343,6 @@ def test_version_check_uses_no_network_when_online_is_not_set(
     monkeypatch.setattr("mstack.doctor.version.subprocess.run", fail)
 
     assert not check_version(context())
-
-
-@pytest.mark.usefixtures("installed_home")
-def test_doctor_checks_each_tools_skills_when_wsl_has_both_tools(context, tmp_path):
-    windows = tmp_path / "windows"
-
-    results = check_skills_installed(
-        context(tool="both", platform="wsl", cursor_home=windows)
-    )
-
-    installed = [result for result in results if result.check == "installed"]
-    assert [result.status for result in installed] == ["ok", "error"]
-    assert str(windows / ".cursor" / "skills") in installed[1].detail
-
-
-def test_platform_check_warns_when_wsl_has_no_windows_profile(context):
-    results = check_platform(context(tool="cursor", platform="wsl"))
-
-    assert collect_statuses(results) == {("platform", "wsl-cursor"): "warn"}
-
-
-def test_platform_check_is_silent_when_not_on_wsl(context):
-    assert not check_platform(context(tool="cursor"))
 
 
 def test_drift_reports_an_error_when_settings_still_run_mstack_hook(

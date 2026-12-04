@@ -22,33 +22,24 @@ def uses_codex(tool: str) -> bool:
     return "codex" in selected_tools(tool)
 
 
-def copied_folders(tool: str, home: Path, cursor_home: Path, folder: str) -> list[Path]:
+def copied_folders(tool: str, home: Path, folder: str) -> list[Path]:
     """Return install folders for copied skills or agents.
 
-    Cursor also loads Claude's folders when both tools use the same home.
-    A separate Cursor home needs its own copy.
+    Cursor also loads Claude's folders, so it needs its own copy only without Claude.
     """
-    claude = home / ".claude" / folder
-    cursor = cursor_home / ".cursor" / folder
-    if not uses_cursor(tool):
-        return [claude] if uses_claude(tool) else []
-    if not uses_claude(tool):
-        return [cursor]
-    return [claude, cursor] if cursor_home != home else [claude]
+    if uses_claude(tool):
+        return [home / ".claude" / folder]
+    return [home / ".cursor" / folder] if uses_cursor(tool) else []
 
 
-def skill_folders(tool: str, home: Path, cursor_home: Path) -> list[Path]:
-    folders = copied_folders(tool, home, cursor_home, "skills")
+def skill_folders(tool: str, home: Path) -> list[Path]:
     if not uses_codex(tool):
-        return folders
+        return copied_folders(tool, home, "skills")
+    # Cursor also loads the folder Codex reads.
     # https://developers.openai.com/codex/skills
     # https://cursor.com/docs/skills
-    shared = home / ".agents" / "skills"
-    if cursor_home == home:
-        folders = [
-            folder for folder in folders if folder != home / ".cursor" / "skills"
-        ]
-    return [*folders, shared]
+    claude = [home / ".claude" / "skills"] if uses_claude(tool) else []
+    return [*claude, home / ".agents" / "skills"]
 
 
 def codex_instructions(folder: Path) -> Path:

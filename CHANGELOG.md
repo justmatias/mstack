@@ -2,6 +2,25 @@
 
 <!-- version list -->
 
+## v9.0.0 (2026-12-04)
+
+### Documentation
+
+- **rules**: Name action fixtures for their direct action
+  ([#100](https://github.com/justmatias/mstack/pull/100),
+  [`42da48e`](https://github.com/justmatias/mstack/commit/42da48ece3fcce35d9b57be63cdc0d698e7d6b3a))
+
+### Refactoring
+
+- **platform**: Drop WSL support
+  ([`8934f13`](https://github.com/justmatias/mstack/commit/8934f1352abe52ac5f0b0ef20fbbfdb26b823311))
+
+### Breaking Changes
+
+- **platform**: MSTACK_PLATFORM and MSTACK_WINDOWS_HOME are no longer read, doctor no longer reports
+  platform/wsl-cursor, and `mstack platform --json` prints "home" instead of the "homes" map.
+
+
 ## v8.6.0 (2026-12-03)
 
 ### Bug Fixes

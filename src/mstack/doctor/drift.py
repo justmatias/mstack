@@ -34,7 +34,7 @@ def drifted(kind: str, name: str, installed: Path) -> Result:
 
 def find_skill_drift(context: Context, checkout: Path) -> list[Result]:
     results = []
-    for folder in skill_folders(context.tool, context.home, context.cursor):
+    for folder in skill_folders(context.tool, context.home):
         for name, source in skill_sources(checkout).items():
             installed = folder / name
             if (installed / "SKILL.md").is_file() and not same_tree(source, installed):
@@ -44,7 +44,7 @@ def find_skill_drift(context: Context, checkout: Path) -> list[Result]:
 
 def find_agent_drift(context: Context, checkout: Path) -> list[Result]:
     results = []
-    for folder in copied_folders(context.tool, context.home, context.cursor, "agents"):
+    for folder in copied_folders(context.tool, context.home, "agents"):
         for name in agent_names(checkout):
             installed = folder / f"{name}.md"
             source = checkout / "agents" / f"{name}.md"
@@ -107,7 +107,7 @@ def list_settings_files(context: Context) -> list[Path]:
     if uses_claude(context.tool):
         files.append(context.home / ".claude" / "settings.json")
     if uses_cursor(context.tool):
-        files.append(context.cursor / ".cursor" / "hooks.json")
+        files.append(context.home / ".cursor" / "hooks.json")
     if uses_codex(context.tool):
         # Setup merges Codex hooks into an inline [hooks] table when one exists.
         files += [context.codex / "hooks.json", context.codex / "config.toml"]

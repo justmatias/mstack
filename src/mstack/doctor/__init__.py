@@ -10,14 +10,13 @@ from pathlib import Path
 from mstack.doctor.cli import check_cli
 from mstack.doctor.drift import check_drift
 from mstack.doctor.model import Check, Context, Result
-from mstack.doctor.platform import check_platform
 from mstack.doctor.rules import check_rules
 from mstack.doctor.skills import check_skills_installed
 from mstack.doctor.source import check_source
 from mstack.doctor.targets import TOOLS
 from mstack.doctor.tools import check_tools
 from mstack.doctor.version import check_version
-from mstack.platform import codex_folder, detect, tool_homes
+from mstack.platform import detect, tool_folders
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +27,6 @@ CHECKS: list[Check] = [
     check_skills_installed,
     check_rules,
     check_drift,
-    check_platform,
     check_version,
 ]
 SYMBOLS = {"ok": "ok", "warn": "WARN", "error": "ERROR"}
@@ -52,11 +50,9 @@ def installed_checkout() -> Path | None:
     return None
 
 
-def default_tool(home: Path, cursor_home: Path) -> str:
-    folders = (home / ".claude", cursor_home / ".cursor", codex_folder(home))
-    detected = [
-        tool for tool, folder in zip(TOOLS, folders, strict=True) if folder.is_dir()
-    ]
+def default_tool(home: Path) -> str:
+    folders = tool_folders(home)
+    detected = [tool for tool in TOOLS if folders[tool].is_dir()]
     if detected == ["claude", "cursor"]:
         return "both"
     return ",".join(detected) or "claude"
@@ -129,14 +125,10 @@ def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
 
 def main(argv: list[str] | None = None) -> int:
     arguments = parse_arguments(argv)
-    platform = detect()
-    homes = tool_homes(platform)
-    home = homes["claude"]
+    home = Path.home()
     context = Context(
         home=home,
-        cursor_home=homes["cursor"],
-        platform=platform,
-        tool=arguments.tool or default_tool(home, homes["cursor"]),
+        tool=arguments.tool or default_tool(home),
         checkout=(
             arguments.checkout.expanduser().resolve()
             if arguments.checkout
@@ -152,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
         payload = {
             "ok": errors == 0,
             "tool": context.tool,
-            "platform": context.platform,
+            "platform": detect(),
             "checkout": str(context.checkout) if context.checkout else None,
             "results": [result.model_dump() for result in results],
         }

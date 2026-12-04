@@ -44,7 +44,7 @@ git ls-files '.cursor/rules/**' .cursorrules AGENTS.md CLAUDE.md '.claude/rules/
 | `~/.claude/CLAUDE.md`, `~/.claude/rules/*.md` | Claude Code user memory |
 | `~/.codex/AGENTS.md` or the non-empty `AGENTS.override.md`. `CODEX_HOME` overrides the folder | Codex user instructions |
 
-On WSL, Cursor runs on Windows, so its user folder is the Windows profile's `.cursor` (`/mnt/c/Users/<user>/.cursor`), not `~/.cursor` inside WSL. `mstack platform` prints the folder each tool uses.
+`mstack platform` prints the folder each tool uses.
 
 User rules are personal. Read them only when asked, and never copy them into a repo without confirmation.
 

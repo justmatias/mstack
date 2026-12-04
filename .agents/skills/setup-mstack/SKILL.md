@@ -39,13 +39,11 @@ Ask which tools to configure: **Claude Code, Cursor, Codex, or any combination?*
 | Rules (`rules/<name>.mdc`) | `~/.claude/rules/<name>.md` | pasted into Cursor Settings → Rules → User Rules | a managed block in `<codex>/AGENTS.md` |
 | Settings (`settings/claude.json`, `settings/cursor.json`, `settings/codex.json`) | deep-merged into `~/.claude/settings.json` | deep-merged into `~/.cursor/hooks.json` | deep-merged into `<codex>/hooks.json` |
 
-- **Skill sharing:** Install in `~/.claude/skills/` when Claude Code is selected and in `~/.agents/skills/` when Codex is selected. If Cursor shares the home with either, it uses those skills. If all three share the home, Cursor can see both required copies. Install a separate Cursor copy when it shares the home with neither, including when it runs on Windows and the other tools run in WSL.
-- **Agent sharing:** Cursor can share Claude Code's agents if they run in the same home. Codex agents use TOML with `name` and `description` from the Markdown frontmatter and `developer_instructions` from its body. Preserve any upstream credit in TOML comments.
+- **Skill sharing:** Install in `~/.claude/skills/` when Claude Code is selected and in `~/.agents/skills/` when Codex is selected. Cursor uses those skills, so it needs its own copy in `~/.cursor/skills/` only when neither is selected. If all three are selected, Cursor can see both required copies.
+- **Agent sharing:** Cursor uses Claude Code's agents when both are selected. Codex agents use TOML with `name` and `description` from the Markdown frontmatter and `developer_instructions` from its body. Preserve any upstream credit in TOML comments.
 - **Codex instructions:** Use a non-empty `<codex>/AGENTS.override.md` if present, since Codex gives it precedence. Run `uv run mstack render-rule --combined <mstack>` for the full block. Replace one existing block or append it after the user's text, leaving the surrounding content intact. If the markers are malformed or duplicated, show the proposed repair for approval before editing.
 - **Codex hooks:** If inline `[hooks]` already exists in `<codex>/config.toml`, merge the entries there to keep one hook source for that layer. Ask the user to review and trust the installed hooks in Codex.
 The asset formats and install destinations are documented in `docs/setup/agent-assets.md`.
-
-**WSL:** Claude Code inside WSL uses the WSL home, and Cursor on Windows reads the Windows profile (`/mnt/c/Users/<user>/.cursor`). If `mstack platform` cannot find it, ask the user for it and export `MSTACK_WINDOWS_HOME=/mnt/c/Users/<user>` for every `mstack` command.
 
 ## 2. Compare what is there
 
