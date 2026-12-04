@@ -1,20 +1,4 @@
-# Cross-cutting principles
-
-Two principles: **English only**, and **Practices, not domain**.
-
-Every mstack skill, every reference and every subagent prompt follows these two principles. They take priority over any other step.
-
-## 1. English only
-
-Everything you write or generate is in English. Never Spanish, never any other language:
-
-- prose rules (`.mdc`), YAML `message` and `note` fields, test cases, code, identifiers and comments;
-- commit messages, PR descriptions, issues, `rule-exception` reasons;
-- your replies to the user while running the skill.
-
-When a source is not in English (for example a team rule written in Spanish), read it as-is, but write everything you generate from it in English. Never translate a team file without approval: propose the translation in the sync plan instead. Before you propose anything, reread what you generated and rewrite any non-English text.
-
-## 2. Practices, not domain
+# Practices, not domain
 
 These skills run in work repos. Extract coding practices only, never domain or business information.
 

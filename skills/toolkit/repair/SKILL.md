@@ -6,8 +6,6 @@ disable-model-invocation: true
 
 # Repair
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including your replies and any combined skill or rule. (2) **Practices, not domain**: a combined skill or rule keeps coding practices only, never business names, rules, values, URLs or verbatim code taken from the user's version. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 `mstack doctor` only reports. This skill acts on its report: it turns every error and warning into the fix that closes it, applies it, and checks again. It changes only what doctor flagged, never runs the full setup, and never overwrites or deletes anything without a backup.
 
 ## 1. Run doctor

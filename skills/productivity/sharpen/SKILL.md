@@ -11,8 +11,6 @@ metadata:
 
 # Sharpen
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the rewritten prompt, even when the source is not. (2) **Practices, not domain**: the rewritten prompt asks for practices and methods, and never copies business names, values or URLs from the original task. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 I want a deeper version of this task, not a bigger one. Before rewriting it, do four things:
 
 1. Say what a top professional in this field would do here that I'm not asking for.

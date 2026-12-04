@@ -11,8 +11,6 @@ metadata:
 
 # Show me
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including labels and diagram text, even when the source is not. (2) **Practices, not domain**: the visuals show the structure and flow of the topic in front of you, with generic names for anything that does not need its real name, and never copy business rules, values or URLs beyond what the reader needs. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Help the user understand the current topic of conversation visually. Skip the preamble and keep prose brief. Pick the smallest view that makes the key point clear.
 
 ## Pick the view

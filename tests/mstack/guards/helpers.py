@@ -2,7 +2,6 @@ from pathlib import Path
 
 GROUPED_SKILL = (
     '---\nname: {name}\ndescription: "Does {name}."\n---\n\n# {name}\n\n'
-    "> **Principles (always apply):** (1) **English only**. (2) **Practices, not domain**. "
     "Details: [../sync/references/principles.md](../sync/references/principles.md).\n\n{body}\n"
 )
 

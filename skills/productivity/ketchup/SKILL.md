@@ -11,8 +11,6 @@ metadata:
 
 # Ketchup
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the catch-up and its visuals, even when the chat is not. (2) **Practices, not domain**: the catch-up says what changed for the user and what waits on them; it never adds business data, values or URLs beyond what a call needs. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Catch the user up on what changed in this chat since the last message they wrote before `/ketchup`, so they understand each change and not only where it stands. Then lay out every call waiting on them so they can make it from your reply alone. Notifications and subagent results are not their messages. Assume they remember their last message and nothing after it.
 
 This is not [`handoff`](../handoff/SKILL.md), which writes a brief for another agent.

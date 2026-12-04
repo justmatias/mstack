@@ -10,8 +10,6 @@ metadata:
 
 # Leave PR comments
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the comment, even when the PR, the thread or the code is not. (2) **Practices, not domain**: a comment cites the code, behavior or check a reviewer needs to judge the point; it never copies business rules, values, URLs or private details beyond that. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Post comments that say who wrote them, lead with the answer, and can be checked. Post only when the user asked you to comment or reply; otherwise stop at the text.
 
 ## Attribution

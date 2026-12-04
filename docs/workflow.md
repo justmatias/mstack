@@ -94,10 +94,9 @@ When a check is wrong for one line, suppress it on that line only, with a reason
 
 Many exceptions to one rule mean the rule is wrong; `/correct` looks for that.
 
-### Two principles every skill follows
+### Practices, not domain
 
-- **English only:** everything generated is in English, even when the source is not.
-- **Practices, not domain:** rules and checks hold coding practices, never business names, values, URLs or copied code. Secrets are gitleaks' job: add its pre-commit hook.
+Rules and checks hold coding practices, never business names, values, URLs or copied code. Secrets are gitleaks' job: add its pre-commit hook.
 
 ## 4. Keep machines up to date
 
@@ -115,7 +114,7 @@ uv run poe test                  # pytest
 ```
 
 - **Add a rule to mstack.** Put review guidance in `rules/<name>.mdc`. Put a new automated check and its cases under `lint/`. Add a sample that breaks the check under `fixtures/invalid/`. Code in `fixtures/valid/` must stay clean.
-- **Add a skill:** a folder in a topic group, `skills/<group>/<name>/` (`toolkit`, `engineering`, `shipping`, `learning` or `productivity`), with a `SKILL.md` that starts with the principles header; `mstack skills-check` validates it. An adapted skill carries its upstream credit in the frontmatter.
+- **Add a skill:** a folder in a topic group, `skills/<group>/<name>/` (`toolkit`, `engineering`, `shipping`, `learning` or `productivity`), with a `SKILL.md`; `mstack skills-check` validates it. An adapted skill carries its upstream credit in the frontmatter.
 - **Agents and settings** go in `agents/` and `settings/`; [agent-assets.md](setup/agent-assets.md) gives the format. Secrets are always `${VAR}` placeholders.
 - **Planned work** is tracked in GitHub issues.
 - **Releases** are automatic: each pull request gets a release commit from semantic-release, based on its title's Conventional Commits type (`feat` is a minor release, `fix` and `perf` a patch, `!` a major), and merging it tags the release.

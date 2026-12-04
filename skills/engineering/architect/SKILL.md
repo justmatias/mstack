@@ -11,8 +11,6 @@ metadata:
 
 # Architect
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the sketches and their names, even when the task is not. (2) **Practices, not domain**: the sketch describes structure (types, signatures, owners, boundaries); it never copies business rules, values or URLs beyond what the design needs. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Design the shape of a change before any code exists, so the code has one obvious place to go.
 
 1. **Trace what it touches.** Read every module, type and caller the change reaches, using [`how`](../how/SKILL.md) when an area is unfamiliar. Write down where each piece of state the change reads or writes lives today.

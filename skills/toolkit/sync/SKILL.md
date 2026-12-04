@@ -5,7 +5,7 @@ description: "Sync the team's prose rules (.cursor/rules, AGENTS.md, CLAUDE.md, 
 
 # Sync rules
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, even when the source is not; propose translations of non-English rules, never apply them unasked. (2) **Practices, not domain**: extract coding practices only, never business names, rules, values, URLs or verbatim repo code. Details: [references/principles.md](references/principles.md).
+**Practices, not domain**: extract coding practices only, never business names, rules, values, URLs or verbatim repo code. Details: [references/principles.md](references/principles.md).
 
 Keep `.cursor/rules/` focused on judgment guidance. Enforce checkable standards with existing linters or checks in `lint-rules/`. Remove prose a check already enforces. Checks can stand alone. Verify any links either side declares.
 

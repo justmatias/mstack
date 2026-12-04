@@ -11,8 +11,6 @@ metadata:
 
 # Handoff
 
-> **Principles (always apply):** (1) **English only**: the handoff document is in English, even when the conversation was not. (2) **Practices, not domain**: the document records the state of the work and the decisions behind it; it never copies business rules, values, URLs or personal data beyond what the next agent needs to continue. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Write a document that summarizes this conversation so a fresh agent can continue the work without it.
 
 1. **Where it goes.** The temporary directory of the user's OS: `$TMPDIR`, else `/tmp` (`%TEMP%` on Windows). Never the current workspace, so nothing lands in the repo. Tell the user the absolute path when done.

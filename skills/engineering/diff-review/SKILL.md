@@ -11,8 +11,6 @@ metadata:
 
 # Diff review
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the findings, even when the diff, the rules or the spec are not. (2) **Practices, not domain**: findings name coding practices and cite file and line; they never restate business rules, values or ticket contents beyond the spec line a finding is about. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Review the diff between `HEAD` and a fixed point on two axes:
 
 - **Standards**: does the code follow the repo's documented rules?

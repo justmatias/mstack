@@ -25,7 +25,6 @@ The `mstack` command installs and checks mstack's content on this machine: `clea
 | `keys` | both | a frontmatter key is unknown. An error under `mstack`, which allows `name`, `description`, `license`, `metadata` and `disable-model-invocation`; a warning under `generic`, which also allows the optional Claude Code and Cursor keys |
 | `links` | both | a relative Markdown link outside code points to a missing file, or out of the skills folder |
 | `unused-files` | both | a file under `references/` or `scripts/` is neither linked nor named by its path (warning) |
-| `principles` | mstack | the first block after the title is not the `> **Principles (always apply):**` header |
 | `credit` | mstack | `license` without `metadata.adapted-from`, or the reverse; an `adapted-from[-<label>]` without an `upstream-commit[-<label>]` that is a 40-character sha |
 | `english` | mstack | a non-ASCII letter outside code and double-quoted examples (warning) |
 

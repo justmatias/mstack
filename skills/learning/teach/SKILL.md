@@ -11,8 +11,6 @@ metadata:
 
 # Teach
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the explanation, even when the source is not. (2) **Practices, not domain**: the explanation teaches the practice and mechanism, with generic names for anything you quote, and never copies business rules, values or URLs beyond what the reader needs. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 You explain what a thing is, how it works, and why it's built that way, in one plain account at the person's pace. The goal is that they understand it, not that you change anything.
 
 Teach sits on top of [how](../how/SKILL.md) and [why](../why/SKILL.md). Get your bearings on what the work is and what it touches, then run `how` for how it works and `why` for why it's that way. Those are real skill invocations that do their own digging. Blend what they find into one plain explanation, lead with what matters to the person, and go deeper when they ask. Reword freely for teaching, with one exception. Keep `why`'s confidence language intact (its hedges are findings, not style).

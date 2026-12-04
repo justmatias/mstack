@@ -11,8 +11,6 @@ metadata:
 
 # Unslop
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the rewritten text, even when the source is not. (2) **Practices, not domain**: the rewrite keeps the meaning and facts of the original, and never adds domain details, values or URLs it did not contain. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Edit text to remove AI patterns. Scan for the patterns below, then rewrite. Preserve meaning and match the intended tone.
 
 Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.

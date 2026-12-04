@@ -11,8 +11,6 @@ metadata:
 
 # Modernize
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the report and any commit message, even when the PR, its commits or its review threads are not. (2) **Practices, not domain**: the report names the change, the conflicts and the checks; it never copies business rules, values, URLs or ticket contents beyond what the user needs to decide. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Modernize the idea, not just the branch. A clean rebase does not prove that the PR still belongs in the product.
 
 ## Guardrails

@@ -5,8 +5,6 @@ from tests.conftest import REPOSITORY_ROOT
 
 from .helpers import write_grouped_skill
 
-PRINCIPLES_LINE = "> **Principles (always apply):**"
-
 
 def test_skills_check_reports_no_issues_when_checking_the_repository(run_mstack):
     completed = run_mstack("skills-check", str(REPOSITORY_ROOT / "skills"), "--json")
@@ -109,7 +107,6 @@ def test_skill_check_ignores_links_when_they_appear_in_code(
 def test_skill_check_skips_mstack_only_checks_when_profile_is_generic(
     run_mstack, skills_sandbox: Path, edit_skill
 ):
-    edit_skill("sync/SKILL.md", PRINCIPLES_LINE, "Principles:")
     edit_skill(
         "correct/SKILL.md",
         '  upstream-commit: "e58dd043600587dbaf58ba315e7f2b38373eeb43"\n',

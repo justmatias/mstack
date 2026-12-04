@@ -11,6 +11,4 @@ metadata:
 
 # Why
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the answer, even when the source is not. (2) **Practices, not domain**: the answer cites what the authors wrote about the code, and never copies business rules, values, URLs or ticket contents beyond what the reader needs. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Answer from the record, not the code: read the commits and PR discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer.

@@ -14,8 +14,6 @@ metadata:
 
 # Full send
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including the PR text, replies and the final report, even when the task or the discussion is not. (2) **Practices, not domain**: the PR and the report describe the change and its proof; they never copy business rules, values, URLs or ticket contents beyond what a reader needs to judge it. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 If the user triggered this, they are not watching the thread, and your updates and final message go unread until long after you stop. You own the work from its current state to a merged PR.
 
 If the user did not clearly ask for a full send, do not assume full autonomy. If they did, everything below applies.

@@ -140,7 +140,7 @@ Prose rules use `## Checks` to declare how they are reviewed. An ast-grep check 
 
 - a check's own valid or invalid cases fail (`ast-grep test`), or the code breaks a check (`ast-grep scan`);
 - a prose rule lacks a valid Checks section or a declared source link is invalid (`mstack coverage`);
-- a skill in `skills/` has a broken frontmatter, a name that doesn't match its folder, a broken relative link, or is missing the principles header or its upstream credit (`mstack skills-check`);
+- a skill in `skills/` has a broken frontmatter, a name that doesn't match its folder, a broken relative link, or is missing its upstream credit (`mstack skills-check`);
 - a check in `lint/rules/` has no rule test with both `valid` and `invalid` cases, a rule test names no check, or two checks share an id (`mstack rule-tests-check`). `ast-grep test` alone passes when a check has no test.
 
 `fixtures/valid/` is sample code that follows every rule; `fixtures/invalid/` breaks each one on purpose, and the tests prove every file there is still caught.

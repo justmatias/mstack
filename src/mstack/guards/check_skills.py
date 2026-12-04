@@ -22,7 +22,6 @@ CODE_SPAN = re.compile(r"(`+).+?\1")
 QUOTED = re.compile(r"\"[^\"]*\"|“[^”]*”")
 LINK = re.compile(r"\[[^\]]*\]\(\s*<?(?P<target>[^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
 EXTERNAL_LINK = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|#|/|~)")
-PRINCIPLES_HEADER = "> **Principles (always apply):**"
 AUXILIARY_FOLDERS = ("references", "scripts")
 # Keys mstack's own skills use. Any other key is an error under the mstack profile.
 MSTACK_KEYS = {"name", "description", "license", "metadata", "disable-model-invocation"}
@@ -166,30 +165,6 @@ def credit_issues(skill: Path, frontmatter: dict) -> list[dict]:
     return [issue(skill, "credit", problem) for problem in credit_problems(frontmatter)]
 
 
-def principles_issues(skill: Path, text: str) -> list[dict]:
-    try:
-        _, body = split_frontmatter(text)
-    except FrontmatterError:
-        body = text
-    lines = [line.strip() for line in body.splitlines() if line.strip()]
-    title = next(
-        (index for index, line in enumerate(lines) if line.startswith("# ")), None
-    )
-    if title is None:
-        return [issue(skill, "principles", "no '# ' title")]
-    following = lines[title + 1] if title + 1 < len(lines) else ""
-    if not following.startswith(PRINCIPLES_HEADER):
-        return [
-            issue(
-                skill,
-                "principles",
-                f"the first block after the title is not the '{PRINCIPLES_HEADER}' "
-                "header",
-            )
-        ]
-    return []
-
-
 def resolve_link(
     path: Path, skill: Path, relative: str, skills_by_name: dict[str, Path]
 ) -> Path | None:
@@ -308,7 +283,6 @@ def skill_issues(
     problems = frontmatter_issues(skill, text, profile)
     problems.extend(unused_file_issues(skill, linked, texts))
     if profile == "mstack":
-        problems.extend(principles_issues(skill, text))
         problems.extend(english_issues(skill))
     return problems
 

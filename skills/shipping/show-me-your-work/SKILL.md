@@ -11,8 +11,6 @@ metadata:
 
 # Show me your work
 
-> **Principles (always apply):** (1) **English only**: everything you write or generate is in English, including every log row, even when the task or the discussion is not. (2) **Practices, not domain**: a row says what was decided and points at its evidence (a sha, a PR, a `file:line`); it never copies business data, values, URLs or ticket contents into the log. Details: [../sync/references/principles.md](../sync/references/principles.md).
-
 Keep one log per effort, so a person who stepped away can see every call you made on their behalf and check it.
 
 ## The format
