@@ -72,7 +72,7 @@ flowchart TD
 2. **Check locally.** `rulepack lint --changed` (or `uv run poe lint-rules-changed` in this repo) scans only what you changed, and warnings fail. The pre-commit hooks do the same on staged files.
 3. **Open the pull request.** CI runs the full scan and the changed-files scan. Commit messages follow Conventional Commits.
 4. **Review.** `/diff-review <base>` reviews the diff on two separate axes: **Standards** (the repo's rules, above all the `llm-review` ones no check covers, plus a baseline of code smells) and **Spec** (does it do what the issue or spec asked?).
-5. **Simplify, if needed.** `/declutter` makes working code easier to read without changing what it does, one tested change at a time.
+5. **Simplify, if needed.** `/lean-review` makes working code smaller without changing what it does, one tested change at a time.
 
 ### When an agent gets something wrong
 
