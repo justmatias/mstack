@@ -136,6 +136,8 @@ The tasks are in `[tool.poe.tasks]` in `pyproject.toml`; `uv run poe` lists them
 
 The `rulepack` that lints this repo is a dev dependency, pinned in `pyproject.toml`. It brings ast-grep.
 
+Run `uv run ast-grep scan -c lint/advisory/sgconfig.yml .` to see advisory review warnings. This scan exits successfully when it finds only warnings. The blocking Rulepack scans use `lint/sgconfig.yml`, and the rule checks exercise the advisory examples separately.
+
 Prose rules use `## Checks` to declare how they are reviewed. An ast-grep check can stand alone or declare a link to a prose rule with `metadata.source`. `poe lint-rules` fails when:
 
 - a check's own valid or invalid cases fail (`ast-grep test`), or the code breaks a check (`ast-grep scan`);

@@ -43,6 +43,7 @@ sequence = [
     "mstack coverage --rules-dir rules",
     "mstack skills-check skills .agents/skills",
     "mstack rule-tests-check --sgconfig lint/sgconfig.yml",
+    "ast-grep test -c lint/advisory/sgconfig.yml --skip-snapshot-tests",
 ]
 
 [tool.poe.tasks.lint-rules]

@@ -1,0 +1,23 @@
+id: review-keyword-only-parameters
+valid:
+  - "def resize(width, height): pass"
+  - "def resize(*, width, height, mode): pass"
+  - "def resize(*dimensions: int, width: int, height=0, mode=None): pass"
+  - "def resize(width, height, **options: str): pass"
+  - |
+    class Canvas:
+        def resize(self, width, height): pass
+  - |
+    class Canvas:
+        def resize(self, *, width, height, mode): pass
+invalid:
+  - "def resize(width, height, mode): pass"
+  - "def resize(width, height, *, mode): pass"
+  - "def resize(width: int, /, *, height: int, mode='auto'): pass"
+  - "def resize(width, *other, height, mode): pass"
+  - |
+    class Canvas:
+        def resize(self, width, height, *, mode): pass
+  - |
+    @framework.callback
+    def on_resize(widget, width, height): pass
