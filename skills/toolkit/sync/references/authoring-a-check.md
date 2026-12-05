@@ -4,13 +4,13 @@ The recipe for turning one checkable prose rule into a check. `sync`, `reflect` 
 
 The checks run through the `rulepack` command on `PATH`: `rulepack lint` runs the ast-grep tests and scan and import-linter, and `rulepack <command> --help` lists the options. The `coverage` guard runs through `mstack coverage`, which mstack setup installs too. It works from any repo and needs nothing installed in the repo's own environment: ast-grep and import-linter ship with it. If `rulepack` is not found, ask the user to rerun the mstack setup, which installs it; do not look for the scripts on disk. The commands read the repo's paths from `.rulepack.toml` (`sgconfig`, `importlinter`, `[scan]`) when it exists; run `rulepack config` to see them. `mstack coverage` takes the rules folder from `--rules-dir` (default `.cursor/rules/`). Paths below use older defaults: replace `lint-rules/` with the folder of the configured sgconfig (default `lint/sgconfig.yml`), and `.cursor/rules/` with the repo's rules folder. Pass paths in the work repo as absolute paths or relative to the current directory.
 
-## 0. Static check or LLM review?
+## 0. Blocking check or LLM review?
 
 Run `rulepack packs list` first (a git source missing from `rulepack.lock` needs `rulepack packs lock` before it lists; it writes the lock, so ask the user first). If a pack from a declared source covers the practice, select it in `.rulepack.toml`, lock a new git source, and name its check in the rule's `enforced-by:`; copying it into the repo makes a second copy that drifts.
 
 Decide this before you pick a tool. A static check costs a YAML file, its tests, its false positives and every exception people add to dodge it, so it has to be worth that. A rule with `enforcement: llm-review` costs only its prose: the reviewer reads it on every PR.
 
-Write a **static check** only when every one of these holds:
+Write a **blocking check** only when every one of these holds:
 
 - **The bad code is a concrete construct**: a call, a decorator, an import, a statement shape. You can show it in one line and say "never this".
 - **The file alone decides it.** No intent, naming, call sites in other files or runtime data is needed to tell a violation from fine code.
@@ -18,7 +18,7 @@ Write a **static check** only when every one of these holds:
 - **Near misses are easy to tell apart.** You can write the valid near-miss cases, and the scan finds no false positive you cannot remove without narrowing the rule until it misses the real mistake.
 - **The message names one fix** ("use `Foo` instead"), not "it depends".
 
-Use **rule + `enforcement: llm-review`** when any of these holds:
+Use **rule + `enforcement: llm-review`** when any of these holds. In reflect, also consider an advisory warning if a local signal can direct that review.
 
 - It is about meaning: names, responsibilities, "a function does one thing", when to use an abstraction.
 - Expressing it needs a chain of exclusions, several rules for one idea, a Fixit codemod, or cross-file knowledge.
@@ -27,9 +27,15 @@ Use **rule + `enforcement: llm-review`** when any of these holds:
 
 **Borderline: ask the user.** When the rule fails one static criterion but not clearly, or the check needs Fixit, do not decide alone. Show both options side by side: the check you would write (tool, pattern sketch, scan count, expected exceptions) and the llm-review rule, with your recommendation. Let the user pick. The user may also override either default; record their choice in your reply.
 
+### Advisory warnings in reflect
+
+When an error cannot establish a violation, use an ast-grep check with `severity: warning` if a simple match points to a specific location that warrants a second review. State the observed construct and ask a concrete review question in the message so the prompt appears in Rulepack scan output. Use the note for context. A reviewer can clear the finding without changing the code or adding a suppression.
+
+For warnings, use steps 2 through 5 with the message and match criteria here. Keep `metadata.source` for checks that enforce a prose rule. In ast-grep's test format, `invalid` means the snippet should trigger review, including a legitimate case worth reviewing. A `valid` near miss should stay quiet. Scan existing code and inspect matches for review value. Narrow noisy checks or use prose when the signal is too broad. Verify the intended reporting command shows the warning and exits successfully when it is the only finding. Rulepack's full scan tolerates warnings, while `lint --changed` and `lint --files` fail on them. Use a warning only when it can run outside blocking scans. Otherwise, keep the convention in prose and include the review question.
+
 ## 1. Pick the tool
 
-Only for rules that passed step 0. Try them in this order and stop at the first that expresses the rule without false positives:
+For blocking checks that passed step 0, try these tools in this order and stop at the first that expresses the rule without false positives:
 
 | Tool | Use it for | Example |
 | --- | --- | --- |
@@ -90,11 +96,11 @@ It runs `ast-grep test --skip-snapshot-tests` with the configured sgconfig (defa
 rulepack lint --only scan --json
 ```
 
-The scan skips the `[scan].exclude` globs. Count the findings whose `rule` is `<id>` and look at each one: is it a real violation or a false positive? Fix false positives in the rule (back to step 2).
+The scan skips the `[scan].exclude` globs. For blocking checks, count the findings whose `rule` is `<id>` and look at each one: is it a real violation or a false positive? Fix false positives in the rule (back to step 2).
 
-## 6. Enforce as an error
+## 6. Enforce blocking checks as errors
 
-Set ast-grep checks to `severity: error`. Fix every existing violation in the same change and verify the full scan passes before shipping the check. If the migration is too large for the current change, defer the check until the code is ready.
+For a blocking ast-grep check, set `severity: error`. Fix every existing violation in the same change and verify the full scan passes before shipping the check. If the migration is too large for the current change, defer the check until the code is ready.
 
 ## 7. Update the Checks section
 
@@ -104,12 +110,14 @@ If the check declares `metadata.source`, add `- enforced-by: <id>` to that `.mdc
 
 Reread everything you generated. Rewrite any identifier of the analyzed repo, URL, host or email as a generic practice, or drop it, and confirm it is entirely in English.
 
-## 9. Run the single command
+## 9. Verify the configured scans
 
 ```bash
 rulepack lint
-rulepack lint --changed   # only the changed files
+rulepack lint --changed   # only where changed-file CI uses this strict scan
 ```
+
+For an advisory, verify the reporting command emits the warning and the repo's blocking commands still pass on the same match.
 
 A repo with `make lint-rules` targets may call them instead; they run the same command.
 
