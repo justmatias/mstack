@@ -1,0 +1,14 @@
+---
+description: Keyword-only parameters for Python functions
+globs: "**/*.py"
+alwaysApply: false
+---
+
+# Python function signatures
+
+- Make all caller-supplied parameters keyword-only on new or revised internal functions with three or more parameters. Preserve signatures required by an external API, framework, or protocol.
+
+Why: keyword arguments make each value's role visible at the call site and prevent accidental argument swaps.
+
+## Checks
+- enforcement: llm-review
