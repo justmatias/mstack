@@ -1,0 +1,47 @@
+id: review-keyword-only-parameters
+language: Python
+severity: warning
+message: "This signature has at least three named parameters and allows positional arguments. Does a caller require the positional signature, or can these parameters be keyword-only?"
+note: Keep positional signatures required by an external API, framework, or protocol.
+utils:
+  variadic:
+    any:
+      - kind: list_splat_pattern
+      - kind: dictionary_splat_pattern
+      - kind: typed_parameter
+        has:
+          any:
+            - kind: list_splat_pattern
+            - kind: dictionary_splat_pattern
+  named-parameter:
+    any:
+      - kind: identifier
+      - kind: default_parameter
+      - kind: typed_default_parameter
+      - kind: typed_parameter
+        not:
+          matches: variadic
+    not:
+      nthChild: 1
+      regex: '^(self|cls)\b'
+  keyword-boundary:
+    any:
+      - kind: keyword_separator
+      - kind: list_splat_pattern
+      - kind: typed_parameter
+        has:
+          kind: list_splat_pattern
+rule:
+  kind: parameters
+  all:
+    - has:
+        nthChild:
+          position: 3
+          ofRule:
+            matches: named-parameter
+    - has:
+        matches: named-parameter
+        not:
+          follows:
+            stopBy: end
+            matches: keyword-boundary

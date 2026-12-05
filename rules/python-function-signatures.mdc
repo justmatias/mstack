@@ -10,5 +10,7 @@ alwaysApply: false
 
 Why: keyword arguments make each value's role visible at the call site and prevent accidental argument swaps.
 
+The advisory check `review-keyword-only-parameters` identifies signatures to review. Check the caller's contract before changing a positional parameter.
+
 ## Checks
 - enforcement: llm-review
