@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v9.2.0 (2026-12-05)
+
+### Documentation
+
+- **skills**: Unify review criteria across workflows
+  ([`3903120`](https://github.com/justmatias/mstack/commit/390312013d6544832aeb7b2fc9ef761ce646d2e7))
+
+### Features
+
+- **skills**: Route reflect findings to advisory warnings
+  ([`31eaea8`](https://github.com/justmatias/mstack/commit/31eaea85ef5a7e8fb80269a4da086775937a8803))
+
+
 ## v9.1.0 (2026-12-04)
 
 ### Bug Fixes
