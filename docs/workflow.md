@@ -68,7 +68,7 @@ flowchart TD
     rules --> write
 ```
 
-1. **Write.** The agent follows the rules installed in its user folder, plus the repo's own rules: point to them from `AGENTS.md` (or `CLAUDE.md`), as this repo does, because Claude Code never reads `.mdc` files by itself.
+1. **Write.** The agent follows its installed rules. Repository-specific review guidance lives in `rules/`. Point Claude Code at the relevant files when you want it to apply them.
 2. **Check locally.** `rulepack lint --changed` (or `uv run poe lint-rules-changed` in this repo) scans only what you changed, and warnings fail. The pre-commit hooks do the same on staged files.
 3. **Open the pull request.** CI runs the full scan and the changed-files scan. Commit messages follow Conventional Commits.
 4. **Review.** `/diff-review <base>` reviews the diff on two separate axes: **Standards** (the repo's rules, above all the `llm-review` ones no check covers, plus a baseline of code smells) and **Spec** (does it do what the issue or spec asked?).
@@ -109,7 +109,7 @@ Rules and checks hold coding practices, never business names, values, URLs or co
 ```bash
 uv sync                          # dev dependencies
 uv run pre-commit install        # pre-commit hooks
-uv run poe lint-rules-changed    # what every change must pass (AGENTS.md)
+uv run poe lint-rules-changed    # checks also run on pull requests
 uv run poe test                  # pytest
 ```
 
