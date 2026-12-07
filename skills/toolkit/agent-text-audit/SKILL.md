@@ -1,6 +1,7 @@
 ---
 name: agent-text-audit
 description: "Audit repository instructions, rules, skills, and architecture or spec Markdown. Replace enforceable guidance with checks and use a blinded ablation to decide what agent-facing text to retain."
+disable-model-invocation: true
 ---
 
 # Audit agent-facing text
