@@ -26,3 +26,9 @@ checks = [
     "test-module-has-only-tests",
     "test-name-has-when-condition",
 ]
+
+[packs.python-review]
+checks = [
+    "review-keyword-only-parameters",
+    "review-package-import",
+]
