@@ -136,9 +136,9 @@ The tasks are in `[tool.poe.tasks]` in `pyproject.toml`; `uv run poe` lists them
 
 The `rulepack` that lints this repo is a dev dependency, pinned in `pyproject.toml`. It brings ast-grep.
 
-Run `uv run ast-grep scan -c lint/advisory/sgconfig.yml .` to see advisory review warnings. This scan exits successfully when it finds only warnings. The blocking Rulepack scans use `lint/sgconfig.yml`, and the rule checks exercise the advisory examples separately.
+Run `uv run ast-grep scan -c lint/advisory/sgconfig.yml .` to see advisory review warnings. This scan exits successfully when it finds only warnings. Rulepack uses `lint/sgconfig.yml` for the blocking scan and discovers its rules under `lint/rules/`. Advisory rules stay separate because the changed-file Rulepack scan treats warnings as failures. The rule checks exercise the advisory examples separately.
 
-The import advisory flags bare sibling imports such as `from . import feature` and deep relative imports such as `from .feature.implementation import Action`. Parent-relative imports already fail the blocking check. To also review absolute imports with three or more components, run `uv run python lint/advisory/review_imports.py --package app --package helpers .`. Pass each first-party top-level package with `--package`. Absolute imports from other packages are outside the advisory.
+The import advisory flags bare sibling imports such as `from . import feature` and deep relative imports such as `from .feature.implementation import Action`. Parent-relative imports already fail the blocking check. To also review absolute imports with three or more components, run `uv run python lint/advisory/rules/review_imports.py --package app --package helpers .`. Pass each first-party top-level package with `--package`. Absolute imports from other packages are outside the advisory.
 
 Prose rules use `## Checks` to declare how they are reviewed. An ast-grep check can stand alone or declare a link to a prose rule with `metadata.source`. `poe lint-rules` fails when:
 

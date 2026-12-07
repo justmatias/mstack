@@ -23,7 +23,7 @@ def test_warns_without_failing_when_package_imports_need_review(
     completed = run_command(
         [
             sys.executable,
-            str(REPOSITORY_ROOT / "lint" / "advisory" / "review_imports.py"),
+            str(REPOSITORY_ROOT / "lint/advisory/rules/review_imports.py"),
             "--package",
             "app",
             "--package",
