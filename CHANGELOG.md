@@ -2,6 +2,44 @@
 
 <!-- version list -->
 
+## v9.2.1 (2026-12-07)
+
+### Bug Fixes
+
+- **deps**: Update filelock to address security advisories
+  ([`0bb2909`](https://github.com/justmatias/mstack/commit/0bb2909068515696dcc1eaefc7f209fe9854196d))
+
+- **lint**: Reject blank pytest skip and xfail reasons
+  ([`c7c4697`](https://github.com/justmatias/mstack/commit/c7c46978a2021ed8bc2ae11fb8087b5723941912))
+
+### Documentation
+
+- **rules**: Clarify Python review conventions
+  ([#109](https://github.com/justmatias/mstack/pull/109),
+  [`52d3f1e`](https://github.com/justmatias/mstack/commit/52d3f1e593dc99999b7b6dd35df821b8cc8f1eba))
+
+- **rules**: Prefer guard clauses to flatten the main path
+  ([#109](https://github.com/justmatias/mstack/pull/109),
+  [`52d3f1e`](https://github.com/justmatias/mstack/commit/52d3f1e593dc99999b7b6dd35df821b8cc8f1eba))
+
+- **rules**: Remove guidance duplicated by checks
+  ([`9f53690`](https://github.com/justmatias/mstack/commit/9f5369057f95a2de217c1088e587ad6da5cf65ae))
+
+- **rules**: Require keyword arguments for larger signatures
+  ([#109](https://github.com/justmatias/mstack/pull/109),
+  [`52d3f1e`](https://github.com/justmatias/mstack/commit/52d3f1e593dc99999b7b6dd35df821b8cc8f1eba))
+
+- **rules**: Use enums for shared closed sets
+  ([#109](https://github.com/justmatias/mstack/pull/109),
+  [`52d3f1e`](https://github.com/justmatias/mstack/commit/52d3f1e593dc99999b7b6dd35df821b8cc8f1eba))
+
+### Features
+
+- **rules**: Add keyword-only signature advisory
+  ([#109](https://github.com/justmatias/mstack/pull/109),
+  [`52d3f1e`](https://github.com/justmatias/mstack/commit/52d3f1e593dc99999b7b6dd35df821b8cc8f1eba))
+
+
 ## v9.2.0 (2026-12-05)
 
 ### Documentation
