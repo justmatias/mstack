@@ -2,6 +2,57 @@
 
 <!-- version list -->
 
+## v9.3.0 (2026-12-07)
+
+### Bug Fixes
+
+- **deps**: Update filelock to address security advisories
+  ([#110](https://github.com/justmatias/mstack/pull/110),
+  [`c402d8c`](https://github.com/justmatias/mstack/commit/c402d8c9a0841018c00c01bb0805dcf612d1a60c))
+
+- **lint**: Reject blank pytest skip and xfail reasons
+  ([#110](https://github.com/justmatias/mstack/pull/110),
+  [`c402d8c`](https://github.com/justmatias/mstack/commit/c402d8c9a0841018c00c01bb0805dcf612d1a60c))
+
+- **lint**: Require meaningful pytest skip and xfail reasons
+  ([#110](https://github.com/justmatias/mstack/pull/110),
+  [`c402d8c`](https://github.com/justmatias/mstack/commit/c402d8c9a0841018c00c01bb0805dcf612d1a60c))
+
+- **skills**: Require explicit agent text audit invocation
+  ([`8cb2416`](https://github.com/justmatias/mstack/commit/8cb24160608ac83b2fd0abf5a6c4b71e3a720e1c))
+
+### Documentation
+
+- **rules**: Clarify Python review conventions
+  ([#109](https://github.com/justmatias/mstack/pull/109),
+  [`52d3f1e`](https://github.com/justmatias/mstack/commit/52d3f1e593dc99999b7b6dd35df821b8cc8f1eba))
+
+- **rules**: Prefer guard clauses to flatten the main path
+  ([#109](https://github.com/justmatias/mstack/pull/109),
+  [`52d3f1e`](https://github.com/justmatias/mstack/commit/52d3f1e593dc99999b7b6dd35df821b8cc8f1eba))
+
+- **rules**: Remove guidance duplicated by checks
+  ([#110](https://github.com/justmatias/mstack/pull/110),
+  [`c402d8c`](https://github.com/justmatias/mstack/commit/c402d8c9a0841018c00c01bb0805dcf612d1a60c))
+
+- **rules**: Require keyword arguments for larger signatures
+  ([#109](https://github.com/justmatias/mstack/pull/109),
+  [`52d3f1e`](https://github.com/justmatias/mstack/commit/52d3f1e593dc99999b7b6dd35df821b8cc8f1eba))
+
+- **rules**: Use enums for shared closed sets
+  ([#109](https://github.com/justmatias/mstack/pull/109),
+  [`52d3f1e`](https://github.com/justmatias/mstack/commit/52d3f1e593dc99999b7b6dd35df821b8cc8f1eba))
+
+### Features
+
+- **rules**: Add keyword-only signature advisory
+  ([#109](https://github.com/justmatias/mstack/pull/109),
+  [`52d3f1e`](https://github.com/justmatias/mstack/commit/52d3f1e593dc99999b7b6dd35df821b8cc8f1eba))
+
+- **skills**: Add blinded agent text audit workflow
+  ([`ef18adb`](https://github.com/justmatias/mstack/commit/ef18adbc631a44ab97ba6648439613dfecb4213a))
+
+
 ## v9.2.1 (2026-12-07)
 
 ### Bug Fixes
