@@ -5,6 +5,22 @@ message: Say why the test is skipped or expected to fail (reason="..."), so it c
 note: |
   An unexplained skip or xfail is never revisited, and the test it hides stops
   protecting anything.
+utils:
+  empty-reason:
+    any:
+      - pattern: None
+      - all:
+          - kind: string
+          - regex: "^(?:'[ \t]*'|\x22[ \t]*\x22)$"
+  reason-keyword:
+    kind: keyword_argument
+    has:
+      field: name
+      regex: "^reason$"
+    not:
+      has:
+        field: value
+        matches: empty-reason
 rule:
   any:
     # @pytest.mark.skip and @pytest.mark.xfail without arguments.
@@ -24,15 +40,13 @@ rule:
               kind: argument_list
               has:
                 any:
-                  - kind: keyword_argument
-                    has:
-                      field: name
-                      regex: "^reason$"
+                  - matches: reason-keyword
                   - pattern: $POSITIONAL
                     not:
                       any:
                         - kind: keyword_argument
                         - kind: comment
+                        - matches: empty-reason
     # xfail's first positional argument is the condition, so only reason= counts.
     - all:
         - pattern: pytest.mark.xfail($$$)
@@ -42,10 +56,7 @@ rule:
               has:
                 any:
                   - kind: dictionary_splat
-                  - kind: keyword_argument
-                    has:
-                      field: name
-                      regex: "^reason$"
+                  - matches: reason-keyword
 constraints:
   MARK:
     regex: "^(skip|xfail)$"

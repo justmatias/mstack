@@ -23,6 +23,8 @@ valid:
     pytest.skip(reason="optional feature is unavailable", allow_module_level=True)
   - |
     pytest.mark.xfail(**marker_options)
+  - |
+    pytest.mark.xfail(condition, reason=f"requires {feature}")
 invalid:
   - |
     @pytest.mark.skip
@@ -45,3 +47,11 @@ invalid:
     pytest.skip(allow_module_level=True)
   - |
     pytest.mark.skip(unused=True)
+  - |
+    pytest.mark.skip(reason="")
+  - |
+    pytest.mark.xfail(condition, reason="   ")
+  - |
+    pytest.skip('')
+  - |
+    pytest.xfail(reason=None)
