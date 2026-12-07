@@ -1,8 +1,8 @@
-id: review-deep-package-import
+id: review-package-import
 language: Python
 severity: warning
-message: Can this import use the owning package's public export?
-note: Check that the shorter import exists or can be added without an import cycle or unwanted initialization.
+message: Can this import name the symbol it uses through the owning package's public API?
+note: Check that the direct import exists or can be added without an import cycle or unwanted initialization.
 utils:
   first-party-root:
     kind: identifier
@@ -22,14 +22,18 @@ rule:
           - has:
               kind: import_prefix
               regex: '^\.$'
-          - has:
-              kind: dotted_name
-              has:
-                kind: identifier
-                nthChild:
-                  position: 2
-                  ofRule:
+          - any:
+              - not:
+                  has:
+                    kind: dotted_name
+              - has:
+                  kind: dotted_name
+                  has:
                     kind: identifier
+                    nthChild:
+                      position: 2
+                      ofRule:
+                        kind: identifier
       - kind: dotted_name
         all:
           - has:

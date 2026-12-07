@@ -5,7 +5,7 @@ from .conftest import REPOSITORY_ROOT
 from .helpers import run_command
 
 
-def test_warns_without_failing_when_first_party_imports_are_deep(
+def test_warns_without_failing_when_package_imports_need_review(
     tmp_path: Path,
 ) -> None:
     source = tmp_path / "sample.py"
@@ -13,8 +13,10 @@ def test_warns_without_failing_when_first_party_imports_are_deep(
         "from app.feature.implementation import Action\n"
         "from helpers . feature . detail . implementation import Action\n"
         "from .feature.implementation import Action\n"
+        "from . import feature\n"
         "from app.feature import Action\n"
-        "from email.mime.text import MIMEText\n",
+        "from ..feature.implementation import Action\n"
+        "from vendor.sdk.v2.models import Item\n",
         encoding="utf-8",
     )
 
@@ -35,5 +37,5 @@ def test_warns_without_failing_when_first_party_imports_are_deep(
     assert [
         line.split(":", 3)[1:3]
         for line in completed.stdout.splitlines()
-        if "warning[review-deep-package-import]" in line
-    ] == [["1", "1"], ["2", "1"], ["3", "1"]]
+        if "warning[review-package-import]" in line
+    ] == [["1", "1"], ["2", "1"], ["3", "1"], ["4", "1"]]

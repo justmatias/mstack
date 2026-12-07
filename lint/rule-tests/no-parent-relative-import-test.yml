@@ -4,9 +4,9 @@ valid:
     from .models import Item
   - |
     from app.core import do_work
-  - |
-    from . import models
 invalid:
+  - |
+    from ..feature.implementation import Action
   - |
     from ..models import Item
   - |

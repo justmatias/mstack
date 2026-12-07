@@ -138,7 +138,7 @@ The `rulepack` that lints this repo is a dev dependency, pinned in `pyproject.to
 
 Run `uv run ast-grep scan -c lint/advisory/sgconfig.yml .` to see advisory review warnings. This scan exits successfully when it finds only warnings. The blocking Rulepack scans use `lint/sgconfig.yml`, and the rule checks exercise the advisory examples separately.
 
-The import advisory flags same-package relative imports such as `from .feature.implementation import Action`. To include absolute imports from your own packages, run `uv run python lint/advisory/review_imports.py --package app --package helpers .`. Pass each first-party top-level package with `--package`. The advisory also flags paths deeper than three components and leaves other absolute imports alone.
+The import advisory flags bare sibling imports such as `from . import feature` and deep relative imports such as `from .feature.implementation import Action`. Parent-relative imports already fail the blocking check. To also review absolute imports with three or more components, run `uv run python lint/advisory/review_imports.py --package app --package helpers .`. Pass each first-party top-level package with `--package`. Absolute imports from other packages are outside the advisory.
 
 Prose rules use `## Checks` to declare how they are reviewed. An ast-grep check can stand alone or declare a link to a prose rule with `metadata.source`. `poe lint-rules` fails when:
 
