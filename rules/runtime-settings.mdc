@@ -1,0 +1,18 @@
+---
+description: How to resolve application-owned environment settings and define switches
+globs: "**/*.py"
+alwaysApply: false
+---
+
+# Runtime settings
+
+- Define application-owned environment settings in one `settings.py` module using Pydantic `BaseSettings`.
+- Have callers read the shared settings object directly. Use the public environment variable name as the field name unless a compatibility alias is needed.
+- Represent on/off environment settings as booleans. Use a name that describes what enabling the switch does.
+- Prefix public environment variables with the application's name to avoid collisions.
+- Default opt-in diagnostic switches to off.
+
+Why: One model owns environment parsing, and typed, namespaced switches make the setting's effect clear.
+
+## Checks
+- enforcement: llm-review
