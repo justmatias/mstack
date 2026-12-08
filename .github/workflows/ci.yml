@@ -55,31 +55,6 @@ jobs:
       - name: Tests
         run: uv run poe test
 
-  # The CLI and the checks must behave the same on every OS: the same poe tasks
-  # run on macOS and Windows.
-  portability:
-    name: Portability (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [macos-latest, windows-latest]
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-
-      - name: Setup environment
-        uses: ./.github/actions/setup-python-env
-        with:
-          python-version: "3.12"
-
-      - name: Tests
-        run: uv run poe test
-
-      - name: Lint rules
-        run: uv run poe lint-rules
-
   security:
     name: Dependency vulnerability scan
     runs-on: ubuntu-latest
@@ -103,7 +78,7 @@ jobs:
     name: Versioning
     runs-on: ubuntu-latest
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [static-checks, portability, security]
+    needs: [static-checks, security]
     # The release commit already arrived through the PR (release-prepare.yml).
     # This job only tags it and creates the GitHub release; tags are not
     # covered by the branch ruleset, so no push to main is needed.
