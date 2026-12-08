@@ -16,7 +16,7 @@ def main() -> int:
     if not all(package.isidentifier() for package in arguments.package):
         parser.error("--package must be a top-level Python package name")
 
-    rule_path = Path(__file__).with_name("review-package-import.yml")
+    rule_path = Path(__file__).parents[1] / "rules" / "review-package-import.yml"
     rule = yaml.safe_load(rule_path.read_text(encoding="utf-8"))
     packages = "|".join(re.escape(package) for package in arguments.package)
     rule["utils"]["first-party-root"]["regex"] = f"^(?:{packages})$"
