@@ -1,0 +1,46 @@
+id: review-package-import
+language: Python
+severity: warning
+message: Can this import name the symbol it uses through the owning package's public API?
+note: Check that the direct import exists or can be added without an import cycle or unwanted initialization.
+utils:
+  first-party-root:
+    kind: identifier
+    nthChild:
+      position: 1
+      ofRule:
+        kind: identifier
+    # Absolute imports are enabled only when a reviewer supplies package roots.
+    regex: '^$'
+rule:
+  kind: import_from_statement
+  has:
+    field: module_name
+    any:
+      - kind: relative_import
+        all:
+          - has:
+              kind: import_prefix
+              regex: '^\.$'
+          - any:
+              - not:
+                  has:
+                    kind: dotted_name
+              - has:
+                  kind: dotted_name
+                  has:
+                    kind: identifier
+                    nthChild:
+                      position: 2
+                      ofRule:
+                        kind: identifier
+      - kind: dotted_name
+        all:
+          - has:
+              matches: first-party-root
+          - has:
+              kind: identifier
+              nthChild:
+                position: 3
+                ofRule:
+                  kind: identifier

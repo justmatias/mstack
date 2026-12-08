@@ -8,10 +8,13 @@ alwaysApply: false
 
 - Define a private helper on the class when it implements that class's behavior and only that class uses it. Keep shared helpers and independent computations at module scope.
 - Prefer the public package re-export when a symbol is available there.
+- When a symbol becomes shared across packages, re-export it from the nearest owning package if the export preserves how the package initializes.
 - When a re-export introduces an import cycle, import directly from the defining submodule. Avoid relying on import order to mask a cycle.
 - Import a module in the same package relatively (`from .helpers import load`), and every other module by its absolute name.
 
 Why: keeping class-specific helpers with their class makes ownership clear. Package re-exports give callers a stable public API. Import order can hide a cycle until a formatter or another caller changes the order. A sibling import that spells out its own package repeats where the module lives; a relative one reads the same when the package moves.
+
+The advisory check `review-package-import` flags bare sibling imports and deep first-party imports. Check whether the caller can import the symbol it uses directly from its owning package. Keep a module import when the caller needs the module object.
 
 ## Checks
 - enforced-by: no-parent-relative-import

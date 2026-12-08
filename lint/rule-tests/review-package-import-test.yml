@@ -1,0 +1,15 @@
+id: review-package-import
+valid:
+  - "from .feature import Action"
+  - "from email.mime.text import MIMEText"
+  - "from vendor.sdk.v2.models import Item"
+  - "from app.feature.implementation import Action"
+invalid:
+  - "from . import feature"
+  - "from .feature.implementation import Action"
+  - "from .feature.detail.implementation import Action"
+  - "from .feature . implementation import Action"
+  - |
+    from .feature.implementation import (
+        Action as PublicAction,
+    )

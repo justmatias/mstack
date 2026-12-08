@@ -2,6 +2,35 @@
 
 <!-- version list -->
 
+## v9.4.0 (2026-12-08)
+
+### Bug Fixes
+
+- **rules**: Review bare sibling imports
+  ([`10b8cc9`](https://github.com/justmatias/mstack/commit/10b8cc9630be75ff9c472d4034b7fa7a4898b331))
+
+### Features
+
+- **rules**: Add advisory for deep Python package imports
+  ([`114a50b`](https://github.com/justmatias/mstack/commit/114a50b45352b52c18ccac701823e38d10be7843))
+
+### Refactoring
+
+- **rules**: Colocate the import advisory helper
+  ([`25fdde5`](https://github.com/justmatias/mstack/commit/25fdde50326bde448144c7ae7e819f857fd8d726))
+
+- **rules**: Load review warnings in standard lint
+  ([`68a2a40`](https://github.com/justmatias/mstack/commit/68a2a40a0925e4182626dab6c94f683070a1ea87))
+
+- **rules**: Move the import scanner into lint helpers
+  ([`cb47b2b`](https://github.com/justmatias/mstack/commit/cb47b2bcb99cf832255a9a61bad2336ccbac4b99))
+
+### Testing
+
+- **rules**: Remove the import helper integration test
+  ([`f671631`](https://github.com/justmatias/mstack/commit/f67163157df96b544f37a9a3e6966ab5a61890dd))
+
+
 ## v9.3.0 (2026-12-07)
 
 ### Bug Fixes

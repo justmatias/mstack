@@ -1,6 +1,6 @@
 [project]
 name = "mstack"
-version = "9.3.0"
+version = "9.4.0"
 description = "Logbook of agent skills, rules, checks and tools that guide AI coding agents."
 readme = "README.md"
 license = { text = "MIT" }
@@ -43,7 +43,6 @@ sequence = [
     "mstack coverage --rules-dir rules",
     "mstack skills-check skills .agents/skills",
     "mstack rule-tests-check --sgconfig lint/sgconfig.yml",
-    "ast-grep test -c lint/advisory/sgconfig.yml --skip-snapshot-tests",
 ]
 
 [tool.poe.tasks.lint-rules]
