@@ -1,0 +1,65 @@
+path	bytes	sha256	role	section_disposition
+.agents/skills/setup-mstack/SKILL.md	8183	4481ce97dc91f1cc3812afa4799a418001953f6143215e6f27c195228239dbd7	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+.agents/skills/setup-mstack/references/known-overlaps.json	6147	73688b1bf8b8eb51658736dc0cc0dd88192b6e67fc39633d1ce021fa76bbd1df	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+AGENTS.md	230	a01d78c41a1a238931111eaa99675b9e3270c01bcf19c9eb9456e8bb3d4c120f	root agent instructions	mixed: navigation and judgment; no code/type duplication identified
+CHANGELOG.md	58175	e944a124ce82161fea4f5029aa62cb654a3064e23589c9e28d2760da0baf80dc	public or operational documentation	independent documentation contract; not a pruning target
+CLAUDE.md	11	336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49	loader include	mechanically redundant include; loader contract retained pending ablation
+README.md	15594	3a88724b0be690e9293a407de76453d970a5c5d14a6c35aa9637cb2ade7c9763	public or operational documentation	independent documentation contract; not a pruning target
+agents/comment-sicko.md	2891	5e9dfd3aa01f3d25164c1b18dd531a085c5b335d5646ec1426e3c01a54bebd09	subagent definition	role and review judgment; section-level claim audit not completed
+docs/setup/agent-assets.md	1064	b37e7ce78b0b02543abb77e7941b42690b55a1e147562bc939c21c1c9c056283	public or operational documentation	independent documentation contract; not a pruning target
+docs/workflow.md	8967	b339e34383b1c97968e52db9e80a06760ef737ef9a9ea33de5d2e2a2f2382941	public or operational documentation	independent documentation contract; not a pruning target
+rules/data-access.mdc	469	25a8783afb2001f9fc38fc7360e1553b7dc1fe48fcc0b4f1dcb2e24b522efd23	agent rule	mechanical or judgment guidance; enforcement mapping requires per-rule audit
+rules/git-commits.mdc	1538	1231da34e4db0c939e679b7c6dee0010bceabdd8bd45219f91eefb810d200184	agent rule	mechanical or judgment guidance; enforcement mapping requires per-rule audit
+rules/naming.mdc	717	b9d30dc6a30e28446734f2883d7810ff6da6fb3f7b8d8b1a396f3bd4b0231746	agent rule	mechanical or judgment guidance; enforcement mapping requires per-rule audit
+rules/principles.mdc	3938	9e8567d39da872298a612f98e8125bed89bb96767ef54a1671ac333a01e7d112	agent rule	mechanical or judgment guidance; enforcement mapping requires per-rule audit
+rules/pytest-fixtures.mdc	1781	9ee4ae4d677e44182a5b21cb4b3820b7c417cebdacaf18bb9aef5932d270b45d	agent rule	mechanical or judgment guidance; enforcement mapping requires per-rule audit
+rules/python-function-signatures.mdc	627	ecd13a6c572bf2278ba18a1e519ac94b221656190b5284c56b4b5deadccf4cb4	agent rule	mechanical or judgment guidance; enforcement mapping requires per-rule audit
+rules/python-models.mdc	1026	ca65c7205d3a5c8ae489b54e4c5ca5d8fc27ff734f210ea45412efdb776b4ef6	agent rule	mechanical or judgment guidance; enforcement mapping requires per-rule audit
+rules/python-modules.mdc	1486	1e9ac622304e9d3561ea80a43aee4ce2c754ae30bed2793d67226dccf8d77392	agent rule	mechanical or judgment guidance; enforcement mapping requires per-rule audit
+rules/runtime-settings.mdc	800	df4fe9a54e94074b070500af23e7d5f34fc2fa21ff4988b905d5f3d34156328c	agent rule	mechanical or judgment guidance; enforcement mapping requires per-rule audit
+rules/testing.mdc	1333	6f4ed59a02aa119735819d4656401b7afb27ade9d923b6f2d575ed7d42588d89	agent rule	mechanical or judgment guidance; enforcement mapping requires per-rule audit
+settings/claude.json	287	d58afdfda629661e3daf1bc672613d36e6ab94aa019ce1c8b2727e34b7527af6	tool settings template	operational configuration contract
+settings/codex.json	290	a281e2bf3150743d5fd6bab4d81dd255ebe97cc759cc8e1c6b09b5c28aed6c94	tool settings template	operational configuration contract
+settings/cursor.json	101	4c8a521960c2affeb0562d12a295ca3f8d7c814ffb48b16f7941dfed611645b2	tool settings template	operational configuration contract
+skills/engineering/architect/SKILL.md	2121	e52493fe70391fdb2d205e6388d6c030985ff2a3808a89d1f683f5509acb6d64	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/engineering/blast-radius/SKILL.md	4279	17c0035dc2a1faaaa3a4d49f4c1ff12536b05fb87ea2cb6db2e6276077309868	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/engineering/diff-review/SKILL.md	6365	95a0afe9b862d751688abbe24c74d148fe4306d3f3c3558822e8ebf78fdc0c45	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/engineering/diff-review/references/smell-baseline.md	2152	82b9a649dc60565176ad5885dc14a7dba9df0a26d578f13c2d8c1014deee21b3	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/engineering/lean-review/SKILL.md	5255	bcd14683e1489b6ca9d1996909fff9feace2e8bcaa03aedd4f1fbd3293849a6f	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/engineering/lean/SKILL.md	7256	262a719f13bc4c235cf224bce9eb1a95c310cc8f48b534af0e5ed81196f4b694	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/engineering/modernize/SKILL.md	5352	a51e179d1c6d7fd76a0ea37e9afd65e9c76a74f188538cc5ff93c0bba7721911	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/engineering/no-comments/SKILL.md	3439	40f71216b4a41d80f031920ad007e1cfbf52ddf4390273789440849078b3d80c	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/engineering/research/SKILL.md	3187	dff7dee68ca02aadfb62e3d27572d79a14e3fd0cc356a1f6a99c51c2a123354b	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/engineering/tdd/SKILL.md	3475	03e741904b2a9ea5967ea68376cdd6c3e78933192458ced333035c8da2e98635	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/learning/how/SKILL.md	1708	c050be1a596a0d05cf684dc9fa4961c92403287f5f80f27d9310cc4f78739b02	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/learning/show-me/SKILL.md	3172	f64140ceb6c1b4d8281fd9bf0e968213036b8d6c5ea8de553f6f4f731488584e	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/learning/teach/SKILL.md	5841	63253266b5736cfd863260acfb0ed2d673e3e97dbac7ee481ec1fd124157752e	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/learning/why/SKILL.md	1096	2b4d3e45ca81ac61c6eacdb76bd1f04302a520927b4d6be759bc0bd2c630d3a4	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/productivity/bro/SKILL.md	822	5e3fb0bd4e31c08ae41760425d7fb9328cf3bc3e26486f09dc38d32725961872	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/productivity/grill-me/SKILL.md	2796	f70edf821f27e112e2fc8e360d9f90a05af6613d7218891f47170121582e77d9	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/productivity/handoff/SKILL.md	1818	4edc3fc5d21c953c321ebead7375ccafea50e16d60132740a6e4e6b9cb1c2d2a	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/productivity/ketchup/SKILL.md	5931	2ba78508912447f9606fceb2dc14ec4ba71e0ac8bb4fd3f41935c5a31de31863	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/productivity/sharpen/SKILL.md	1471	665ee75d2e3ce19216643fd62cfc267c4f14d89a95620bcd2c109f94c0994f5e	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/productivity/unslop/SKILL.md	3111	825f585c9ece7d2458617818319953c0b88bab7cf8f230c1ff7522eb7219c023	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/shipping/babysit-pr/SKILL.md	4674	5aa15d2fe4f6a87b5da88346642ce8f4078cc1bf40f5c1f65cf723f5fa7b107f	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/shipping/full-send/SKILL.md	5646	826758e4cfc19a8c6d33fd1295c8c1af2b8b837d9313f3c32591c3d7b56a13d0	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/shipping/full-stop/SKILL.md	2891	f92aefebd36cb0865778ec17907a453274256df5589b61f94334dae9325aa899	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/shipping/leave-pr-comments/SKILL.md	2973	85532e5da2306c5aa6d6345861aa7eb69c390a09f796083ee266975e3237f5ab	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/shipping/open-pr/SKILL.md	5036	3980030ab15ebcdc5e098cce9dff34f4980b80723a75832a91c7aa0e4f0f7bf7	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/shipping/review-loop/SKILL.md	8431	8e23adc3e648fed560160c94a0e6844b617db8e3765fdc77ea20f149d10c560e	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/shipping/show-me-your-work/SKILL.md	7044	03b25c4f87257533408cf57c29b54f035cdb8974e32988c1cf1b4ff55f2a2b44	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/shipping/show-me-your-work/references/decision-log-template.tsv	38	6779378006a2f5225e8c06deb84f1d913fb532041ebbb6e50d94600bfe3f4b76	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/shipping/to-issues/SKILL.md	4539	c2b25842309be2ad451d62746a92c0ef385221754d8e01a85d6a14217746d732	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/agent-text-audit/SKILL.md	4860	a77f19de93a44cdb7bbd95f4940cd875eff307fa859ab61d84034ab7de587a44	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/agent-text-audit/agents/openai.yaml	43	a1499d95abd8447558c535fe5554adcc3c9b988a0a39264a6283d430effe1e94	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/correct/SKILL.md	6260	08edec9a627ca5defea7e5dc75d462b037ddc03fddf2d414e2af0fd59c1ab7fb	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/integrate/SKILL.md	7225	6d304fa1bb991c0c24217f5b28ed494936fb86d8947ddb357b589a04778ede67	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/integrate/references/drafting.md	3500	e2f0ee5e90fbd1b22c395d07d2b1555f86ea819e1fc70ee5efada26b9523d50a	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/reflect/SKILL.md	9693	24007ea4abea603cad347abf54d8abfb7aad0952eb582da01678025ad757a267	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/reflect/references/criteria.md	3497	a17f8e5cdf2e64fac6cd066e97662c14988ea131a8144958fb24a23f6d47b400	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/repair/SKILL.md	7160	c29bd23b1baab633c6a8fae0cdbac30b0d01264b5a6a0fee821c77916a1c2b0e	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/sync/SKILL.md	6781	ef324c60b09b51258c886b42d50206c86ad20f7ec9cc148e545b7991fb4f51ed	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/sync/references/authoring-a-check.md	10872	5d387ebf1aa0c6324866dfd16bb6c1e08265c4815d9bf65c48d7078f43488e31	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/sync/references/discovery.md	3624	b08d4a2df3255baa4159047176b6bbb76127026ee5d7214919509251ccc99897	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/sync/references/principles.md	2056	556b5571d0395c231ebb5985e26876fc46bfaa7658a43ab0bf90cbff44b5e97b	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
+skills/toolkit/sync/references/rule-format.md	4566	4846765cb145f7737947408413e1edfcda915bcff8c94f465f9fc6444d63330f	agent skill or reference	workflow and tool-choice judgment; section-level claim audit not completed
