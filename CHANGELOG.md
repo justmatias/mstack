@@ -2,6 +2,32 @@
 
 <!-- version list -->
 
+## v9.5.0 (2026-12-08)
+
+### Documentation
+
+- **reflect**: Require testing a lint candidate before prose
+  ([#113](https://github.com/justmatias/mstack/pull/113),
+  [`acb0f69`](https://github.com/justmatias/mstack/commit/acb0f69abf73a938a4151d69d68c8932f628fdd4))
+
+- **rules**: Clarify runtime settings and pytest setup
+  ([#113](https://github.com/justmatias/mstack/pull/113),
+  [`acb0f69`](https://github.com/justmatias/mstack/commit/acb0f69abf73a938a4151d69d68c8932f628fdd4))
+
+- **rules**: Define runtime settings and boolean switches
+  ([#113](https://github.com/justmatias/mstack/pull/113),
+  [`acb0f69`](https://github.com/justmatias/mstack/commit/acb0f69abf73a938a4151d69d68c8932f628fdd4))
+
+- **rules**: Show environment fixtures on tests
+  ([#113](https://github.com/justmatias/mstack/pull/113),
+  [`acb0f69`](https://github.com/justmatias/mstack/commit/acb0f69abf73a938a4151d69d68c8932f628fdd4))
+
+### Features
+
+- **agents**: Add codebase audit reviewer
+  ([`6c26c0e`](https://github.com/justmatias/mstack/commit/6c26c0e4175db19bb3eeef52a69895fb66efe483))
+
+
 ## v9.4.0 (2026-12-08)
 
 ### Bug Fixes
