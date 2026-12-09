@@ -7,11 +7,11 @@ alwaysApply: false
 # Python data models
 
 - Prefer `pydantic.BaseModel` for data models. Use a dataclass where a library requires one or validation cost matters on a hot path.
+- Describe a model field with a brief `Field(description=...)` on the attribute, not a `#` comment above it.
 - Prefer a type with named fields when returning related values with distinct meanings. Keep tuples for naturally positional values or when an API requires them.
 - Construct a simple model at the call site when a helper would only forward constructor arguments. Use a named method for a meaningful state transition or a factory that owns construction policy.
-- Use an enum for a closed set of values shared across input parsing and dispatch. Refer to enum members in comparisons so changing a value only requires updating its definition.
 
-Why: Pydantic gives models consistent validation, serialization, and errors. Named fields let callers use returned values without memorizing their positions.
+Why: Pydantic gives models consistent validation, serialization, and errors. Named fields let callers use returned values without memorizing their positions. A field description stays attached to the field and shows up in the JSON schema and editor hovers; a comment above the attribute is visible only in the source.
 
 ## Checks
 - enforced-by: no-manual-init-boilerplate
