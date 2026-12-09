@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v9.6.0 (2026-12-09)
+
+### Continuous Integration
+
+- Remove portability checks ([#116](https://github.com/justmatias/mstack/pull/116),
+  [`ff34503`](https://github.com/justmatias/mstack/commit/ff345032b5727d00b205030decd499ab0f7510dc))
+
+### Features
+
+- **skills**: Add codebase architecture improvement guide
+  ([`59174af`](https://github.com/justmatias/mstack/commit/59174af66ff71a131a3cebdda08e31562a29a13c))
+
+
 ## v9.5.0 (2026-12-08)
 
 ### Documentation
