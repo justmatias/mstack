@@ -37,8 +37,8 @@ Have an independent reviewer check a change in rounds, and answer each finding w
 ## 2. Start the reviewer
 
 1. **Candidates:** agent types the harness offers (`Agent` types, `ListAgents` sessions, `.claude/agents/` and `~/.claude/agents/` in Claude Code; `Task` types in Cursor) that are read-only or can be restricted to read-only, and other models' CLIs on `PATH` that have a non-interactive read-only mode (check with `command -v`; never run them to probe). Run a CLI with stdin closed (`< /dev/null`): some, such as `codex exec`, otherwise wait for input forever.
-2. **Ask** with the question tool (`AskUserQuestion` in Claude Code), recommending first a reviewer from a different model family than the author, else a fresh-context `general-purpose` subagent (`Task` with `subagent_type: generalPurpose` and `readonly: true` in Cursor). List each candidate with one line on what it is. Skip the question only if the user named a reviewer or the fresh-context subagent is the only candidate.
-3. Use exactly that reviewer, note its name and version, and never hardcode a model id.
+2. **Pick without asking**, unless the user named a reviewer: a reviewer from a different model family than the author when one is available, else a fresh-context subagent (`general-purpose` in Claude Code; `Task` with `subagent_type: generalPurpose` and `readonly: true` in Cursor).
+3. Use exactly that reviewer and note its name and version. For a CLI, use its `--version` command; for an agent, record the model reported by the harness. Never hardcode a model id.
 
 While a round runs, do not edit the scoped files, poll, or start a second reviewer. On timeout, error or no reply, cancel the round, confirm it stopped, and restart with the findings log.
 
@@ -83,7 +83,7 @@ Run another round only when budget remains and a blocker or should is open, beha
 - **Agreed:** APPROVE on the current behavior diff, no blocker or should open, no concern of your own.
 - **Stuck:** a finding survives two replies, or the budget ran out. Show both sides in two or three lines each and let the user decide. Running out of budget is not approval.
 
-Do not push during the loop. After approval, push only if the user asked to push, ship or update the PR. When you push to a PR, add to its description: `Reviewed with review-loop: <N> rounds with <reviewer>. Verdict: approved`.
+Do not push during the loop. After approval, push only if the user asked to push, ship or update the PR. When you push to a PR, add to its description: `Reviewed with review-loop: <N> rounds with <reviewer> <version>. Verdict: approved`, so a human reviewer can see which model reviewed the change.
 
 **Report:** rounds, reviewer (and whether it shares the author's model family), what changed, initial and final diff size, fixed and declined findings with reasons, usage if returned, and whether anything was pushed.
 
