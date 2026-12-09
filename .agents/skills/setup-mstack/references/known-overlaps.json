@@ -143,6 +143,12 @@
       "other": "minimalist",
       "origin": "alirezarezvani/claude-skills",
       "reason": "lean incorporates hardcoding a value until it has a second use from minimalist"
+    },
+    {
+      "skill": "improve-codebase-architecture",
+      "other": "improve-codebase-architecture",
+      "origin": "mattpocock/skills",
+      "reason": "mstack adapts the upstream skill under the same name, so users who installed mattpocock/skills may already have it"
     }
   ]
 }
