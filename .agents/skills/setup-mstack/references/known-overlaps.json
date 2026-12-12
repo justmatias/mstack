@@ -149,6 +149,12 @@
       "other": "improve-codebase-architecture",
       "origin": "mattpocock/skills",
       "reason": "mstack adapts the upstream skill under the same name, so users who installed mattpocock/skills may already have it"
+    },
+    {
+      "skill": "takeover",
+      "other": "takeover",
+      "origin": "t3dotgg/tstack",
+      "reason": "mstack takeover is adapted from tstack takeover, under the same name: users who installed tstack already have a skill with this name"
     }
   ]
 }
