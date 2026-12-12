@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v9.7.0 (2026-12-12)
+
+### Documentation
+
+- **guidance**: Sync local agent preferences ([#118](https://github.com/justmatias/mstack/pull/118),
+  [`74eb374`](https://github.com/justmatias/mstack/commit/74eb3741ee50a05365a3520095bd7b8e0072fb34))
+
+### Features
+
+- **skills**: Add takeover skill for finishing others' PRs
+  ([`c38774e`](https://github.com/justmatias/mstack/commit/c38774eadc154d5f6b3279fd27a4252d1ae75938))
+
+
 ## v9.6.0 (2026-12-09)
 
 ### Continuous Integration
