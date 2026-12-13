@@ -1,0 +1,51 @@
+name: Hookpin autofix
+
+# Puts the pin fixes hookpin finds into the pull request itself, so a PR that
+# bumps uv.lock does not fail on stale additional_dependencies pins. Pushing
+# with GH_TOKEN starts a new CI run; a push with GITHUB_TOKEN does not.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hookpin-autofix-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  autofix:
+    name: Sync hookpin pins with uv.lock
+    runs-on: ubuntu-latest
+    # Fork PRs get a read-only token and cannot be pushed to. Dependabot PRs
+    # get a read-only token too, so they are fixed by hand.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
+
+      - name: Setup environment
+        uses: ./.github/actions/setup-python-env
+        with:
+          python-version: "3.12"
+
+      # hookpin exits 1 after rewriting a pin, which is the case this job fixes.
+      # Anything it cannot fix still fails the Static checks job.
+      - name: Rewrite stale pins
+        run: uv run pre-commit run hookpin --all-files || true
+
+      - name: Commit and push the pin fix
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if git diff --quiet; then
+            echo "The pins already match uv.lock; nothing to push."
+            exit 0
+          fi
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git commit --all --message "chore(config): sync hookpin pins with uv.lock"
+          git push origin "HEAD:refs/heads/${HEAD_REF}"
