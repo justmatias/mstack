@@ -2,6 +2,22 @@
 
 <!-- version list -->
 
+## v9.8.0 (2026-12-13)
+
+### Bug Fixes
+
+- **rules**: Match qualified custom model bases in field comments
+  ([`fa1bdbc`](https://github.com/justmatias/mstack/commit/fa1bdbc320fe0e6f9602b29e715d0e43741fa294))
+
+- **rules**: Skip directives and qualified ClassVar in field comments
+  ([`b258674`](https://github.com/justmatias/mstack/commit/b25867484c66ce15a9317fb0e0db6e00257742ec))
+
+### Features
+
+- **rules**: Add no-model-field-comment check
+  ([`5574871`](https://github.com/justmatias/mstack/commit/5574871c4feda37f5a732cde7fc2f72d1832bc05))
+
+
 ## v9.7.0 (2026-12-12)
 
 ### Documentation
