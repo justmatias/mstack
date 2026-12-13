@@ -1,0 +1,79 @@
+id: no-model-field-comment
+valid:
+  - |
+    class User(BaseModel):
+        name: str = Field(description="The display name.")
+  - |
+    class User(BaseModel):
+        name: str  # a trailing comment on the last field
+  - |
+    class User(BaseModel):
+        # Settings shared by every instance.
+        model_config = ConfigDict(extra="forbid")
+  - |
+    class User(BaseModel):
+        # Not a field: pydantic ignores ClassVar attributes.
+        registry: ClassVar[dict[str, str]] = {}
+  - |
+    class User(BaseModel):
+        # Not a field: pydantic ignores ClassVar attributes.
+        registry: typing.ClassVar[dict[str, str]] = {}
+  - |
+    class User(BaseModel):  # pylint: disable=too-few-public-methods
+        name: str
+  - |
+    class User(BaseModel):
+        user_id: Any  # type: ignore[misc]
+        name: str
+  - |
+    class User(BaseModel):
+        def label(self) -> str:
+            # Locals inside methods are not fields.
+            text: str = self.name
+            return text
+  - |
+    class Point:
+        # A plain class has no field descriptions.
+        x: int
+  - |
+    class Point(NamedTuple):
+        # Out of scope: not a pydantic model.
+        x: int
+invalid:
+  # Same code as fixtures/invalid/python-models/field_comment.py
+  - |
+    class User(BaseModel):
+        # The display name.
+        name: str
+  - |
+    class Settings(StrictModel):
+        # Where the lock file lives,
+        # next to the config file.
+        lock_file: Path = Path("rulepack.lock")
+  - |
+    class Settings(BaseSettings):
+        # The API token.
+        token: str
+  - |
+    class User(BaseModel):
+        """A user."""
+
+        # The display name.
+        name: str
+  - |
+    class User(BaseModel):
+        user_id: str
+        # The display name.
+        name: str = ""
+  - |
+    class User(BaseModel):
+        user_id: str  # trailing, but before the next field
+        name: str
+  - |
+    class User(pydantic.BaseModel):
+        # The display name.
+        name: str
+  - |
+    class User(models.StrictModel):
+        # The display name.
+        name: str

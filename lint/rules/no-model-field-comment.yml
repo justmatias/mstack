@@ -1,0 +1,51 @@
+id: no-model-field-comment
+language: Python
+severity: error
+message: Describe this model field with Field(description=...) instead of a comment
+note: |
+  A field description stays attached to the field and shows up in the
+  JSON schema and editor hovers; a comment is visible only in the source.
+  Scope: a comment directly before an annotated attribute in a class whose
+  base name ends in Model or BaseSettings. ClassVar attributes and tool
+  directives such as `# type: ignore` or `# pylint: disable=...` are skipped.
+  ast-grep cannot see line breaks, so a descriptive trailing comment right
+  before a field, on the previous field or on the class line, is reported
+  too: move it into a Field description or the class docstring.
+utils:
+  field:
+    kind: expression_statement
+    has:
+      kind: assignment
+      has:
+        field: type
+        not:
+          regex: ^(\w+\.)*ClassVar\b
+  model-class:
+    kind: class_definition
+    has:
+      field: superclasses
+      has:
+        any:
+          - kind: identifier
+          - kind: attribute
+        regex: (Model|BaseSettings)$
+rule:
+  kind: comment
+  not:
+    regex: ^#\s*(type:|noqa|pragma|pylint:|pyright:|mypy:|ruff:|nosec|fmt:|isort:|ast-grep-ignore)
+  any:
+    # A comment between two body statements belongs to the class body.
+    - inside:
+        kind: block
+        inside:
+          matches: model-class
+      precedes:
+        matches: field
+    # tree-sitter attaches a comment before the first body statement to the class.
+    - inside:
+        matches: model-class
+      precedes:
+        kind: block
+        has:
+          nthChild: 1
+          matches: field

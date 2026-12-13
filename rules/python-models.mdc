@@ -15,4 +15,5 @@ Why: Pydantic gives models consistent validation, serialization, and errors. Nam
 
 ## Checks
 - enforced-by: no-manual-init-boilerplate
+- enforced-by: no-model-field-comment
 - enforcement: llm-review
