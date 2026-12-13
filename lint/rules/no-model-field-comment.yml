@@ -6,7 +6,7 @@ note: |
   A field description stays attached to the field and shows up in the
   JSON schema and editor hovers; a comment is visible only in the source.
   Scope: a comment directly before an annotated attribute in a class whose
-  base name ends in Model or is BaseSettings. ClassVar attributes and tool
+  base name ends in Model or BaseSettings. ClassVar attributes and tool
   directives such as `# type: ignore` or `# pylint: disable=...` are skipped.
   ast-grep cannot see line breaks, so a descriptive trailing comment right
   before a field, on the previous field or on the class line, is reported
@@ -27,9 +27,8 @@ utils:
       has:
         any:
           - kind: identifier
-            regex: (Model|^BaseSettings)$
           - kind: attribute
-            regex: \.(BaseModel|BaseSettings)$
+        regex: (Model|BaseSettings)$
 rule:
   kind: comment
   not:

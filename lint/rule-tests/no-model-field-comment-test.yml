@@ -73,3 +73,7 @@ invalid:
     class User(pydantic.BaseModel):
         # The display name.
         name: str
+  - |
+    class User(models.StrictModel):
+        # The display name.
+        name: str
