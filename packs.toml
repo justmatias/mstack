@@ -6,6 +6,7 @@ checks = [
     "no-bare-except",
     "no-isort-off",
     "no-manual-init-boilerplate",
+    "no-model-field-comment",
     "no-module-docstring",
     "no-parent-relative-import",
     "no-swallowed-exception",

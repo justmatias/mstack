@@ -1,0 +1,46 @@
+id: no-model-field-comment
+language: Python
+severity: error
+message: Describe this model field with Field(description=...) instead of a comment above it
+note: |
+  A field description stays attached to the field and shows up in the
+  JSON schema and editor hovers; a comment is visible only in the source.
+  Scope: a comment directly above an annotated attribute in a class whose
+  base name ends in Model or is BaseSettings. ClassVar attributes are skipped.
+utils:
+  field:
+    kind: expression_statement
+    has:
+      kind: assignment
+      has:
+        field: type
+        not:
+          regex: ^ClassVar\b
+  model-class:
+    kind: class_definition
+    has:
+      field: superclasses
+      has:
+        any:
+          - kind: identifier
+            regex: (Model|^BaseSettings)$
+          - kind: attribute
+            regex: \.(BaseModel|BaseSettings)$
+rule:
+  kind: comment
+  any:
+    # A comment between two body statements belongs to the class body.
+    - inside:
+        kind: block
+        inside:
+          matches: model-class
+      precedes:
+        matches: field
+    # tree-sitter attaches a comment above the first body statement to the class.
+    - inside:
+        matches: model-class
+      precedes:
+        kind: block
+        has:
+          nthChild: 1
+          matches: field
