@@ -2,6 +2,26 @@
 
 <!-- version list -->
 
+## v9.9.1 (2026-12-14)
+
+### Bug Fixes
+
+- **doctor**: Register shared skills in Antigravity manifest
+  ([`6fac217`](https://github.com/justmatias/mstack/commit/6fac2171949a61e5f786e6edb3db213680641f41))
+
+### Documentation
+
+- **takeover**: Comment before closing a superseded PR
+  ([#126](https://github.com/justmatias/mstack/pull/126),
+  [`dadd412`](https://github.com/justmatias/mstack/commit/dadd412529fab9db424cf2edafb020895674456d))
+
+### Refactoring
+
+- **setup**: Remove editor hooks and rulepack installation
+  ([#125](https://github.com/justmatias/mstack/pull/125),
+  [`605d798`](https://github.com/justmatias/mstack/commit/605d798c05595aad09f1301f3540a50a7b57d7e0))
+
+
 ## v9.9.0 (2026-12-14)
 
 ### Chores
