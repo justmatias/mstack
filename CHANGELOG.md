@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v9.10.0 (2026-12-14)
+
+### Features
+
+- **hooks**: Check Gemini CLI edits and completed turns
+  ([`0de8235`](https://github.com/justmatias/mstack/commit/0de82353c338ea2487d4eca9597fd39dca7138ac))
+
+
 ## v9.9.0 (2026-12-14)
 
 ### Chores
