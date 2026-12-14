@@ -34,9 +34,9 @@ claude "set up mstack"          # Cursor, opencode: /setup-mstack; Codex: $setup
 
 The setup skill (`.agents/skills/setup-mstack/`) runs from the checkout and is never installed. It:
 
-1. installs the `mstack` CLI (`uv tool install --editable <checkout>`) and `rulepack` at the pinned Git revision, which brings ast-grep;
+1. installs the `mstack` CLI (`uv tool install --editable <checkout>`);
 2. asks which tools you use, and runs `mstack platform` to find their folders;
-3. compares every skill, rule, agent and setting with what you already have, and shows one plan;
+3. compares every skill, rule and agent with what you already have, and shows one plan;
 4. asks only where your own setup differs, backs up anything it replaces to `<folder>/.mstack-backups/<timestamp>/` (a rule or an agent beside its folder, where no tool loads it), and applies the plan;
 5. runs `mstack doctor` until it reports no errors.
 
@@ -46,10 +46,9 @@ Rules reach Claude Code as `~/.claude/rules/<name>.md`, in the form `mstack rend
 
 ## 2. Adopt rules as checks in a repo (once per repo)
 
-1. **Scaffold the layout.** `rulepack init --dry-run` shows the plan; add `--pre-commit`, `--ci github` and `--poe` for the optional pieces. It writes `.rulepack.toml`. Use `--checks-dir lint` to create empty `lint/rules/` and `lint/rule-tests/` directories. It never overwrites a file.
+1. **Install [rulepack](https://github.com/justmatias/rulepack) separately** if you want automated checks. Follow its setup guide for project configuration and CI.
 2. **Turn the existing rules into checks.** Run `/sync`. It reads the repo's rules (`.cursor/rules/`, `AGENTS.md`, `CLAUDE.md`, copilot instructions), splits them into atomic statements, and sorts each one into **pattern** (ast-grep), **architecture** (import-linter) or **judgment** (`llm-review`). For each checkable rule it writes the check, its tests and a synthetic copy of a real past mistake that the check must catch. Nothing is written before you approve the plan.
 3. **Pick the severity.** A new check with no existing violations ships as `error`. A check that existing code still breaks ships as `warning`: the full scan tolerates the old instances, while the changed-files scan fails on new or touched code.
-4. **Wire it in.** With `--pre-commit`, every commit scans the staged files; with `--ci github`, every push to `main` runs the full scan, and every pull request runs both the full and the changed-files scan. Any other CI can run `uvx --from git+https://github.com/justmatias/rulepack@<tag> rulepack lint`.
 
 Run `rulepack config` to see the check paths the repo uses, from `.rulepack.toml`. `mstack coverage` reads the prose rules from `.cursor/rules/` unless `--rules-dir` names another folder (`rules/` in this repo).
 
@@ -115,6 +114,6 @@ uv run poe test                  # pytest
 
 - **Add a rule to mstack.** Put review guidance in `rules/<name>.mdc`. Put a new automated check and its cases under `lint/`. Add a sample that breaks the check under `fixtures/invalid/`. Code in `fixtures/valid/` must stay clean.
 - **Add a skill:** a folder in a topic group, `skills/<group>/<name>/` (`toolkit`, `engineering`, `shipping`, `learning` or `productivity`), with a `SKILL.md`; `mstack skills-check` validates it. An adapted skill carries its upstream credit in the frontmatter.
-- **Agents and settings** go in `agents/` and `settings/`; [agent-assets.md](setup/agent-assets.md) gives the format. Secrets are always `${VAR}` placeholders.
+- **Agents** go in `agents/`. See [agent-assets.md](setup/agent-assets.md) for the format.
 - **Planned work** is tracked in GitHub issues.
 - **Releases** are automatic: each pull request gets a release commit from semantic-release, based on its title's Conventional Commits type (`feat` is a minor release, `fix` and `perf` a patch, `!` a major), and merging it tags the release.

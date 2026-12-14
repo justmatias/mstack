@@ -16,11 +16,9 @@ SGCONFIG = REPOSITORY_ROOT / "lint" / "sgconfig.yml"
 # The files that tell users or agents which commands to run.
 COMMAND_REFERENCE_FOLDERS = (
     "skills",
-    "settings",
     "docs",
     ".agents",
     ".github",
-    "hooks",
 )
 COMMAND_REFERENCE_FILES = sorted(
     path

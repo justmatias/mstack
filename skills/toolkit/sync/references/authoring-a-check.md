@@ -2,7 +2,7 @@
 
 The recipe for turning one checkable prose rule into a check. `sync`, `reflect` and `correct` all follow it.
 
-The checks run through the `rulepack` command on `PATH`: `rulepack lint` runs the ast-grep tests and scan and import-linter, and `rulepack <command> --help` lists the options. The `coverage` guard runs through `mstack coverage`, which mstack setup installs too. It works from any repo and needs nothing installed in the repo's own environment: ast-grep and import-linter ship with it. If `rulepack` is not found, ask the user to rerun the mstack setup, which installs it; do not look for the scripts on disk. The commands read the repo's paths from `.rulepack.toml` (`sgconfig`, `importlinter`, `[scan]`) when it exists; run `rulepack config` to see them. `mstack coverage` takes the rules folder from `--rules-dir` (default `.cursor/rules/`). Paths below use older defaults: replace `lint-rules/` with the folder of the configured sgconfig (default `lint/sgconfig.yml`), and `.cursor/rules/` with the repo's rules folder. Pass paths in the work repo as absolute paths or relative to the current directory.
+Use the project's [rulepack](https://github.com/justmatias/rulepack) installation for automated checks. If unavailable, report the missing dependency and link to its installation guide. Run `mstack coverage` separately to verify prose references. Both tools read the repo's paths from `.rulepack.toml` (`sgconfig`, `importlinter`, `[scan]`) when it exists; run `rulepack config` to see them. `mstack coverage` takes the rules folder from `--rules-dir` (default `.cursor/rules/`). Paths below use older defaults: replace `lint-rules/` with the folder of the configured sgconfig (default `lint/sgconfig.yml`), and `.cursor/rules/` with the repo's rules folder. Pass paths in the work repo as absolute paths or relative to the current directory.
 
 ## 0. Blocking check or LLM review?
 
@@ -125,4 +125,4 @@ Commit the check, its tests and any changed prose together, one commit per rule,
 
 ## Adopting in a repo with no `lint-rules/`
 
-Before the first check, scaffold the layout with `rulepack init`. Run `rulepack init --dry-run` first (add `--pre-commit`, `--ci github` or `--makefile` for the optional pieces, and `--rules-dir` or `--checks-dir` when the repo keeps them elsewhere), show the user its plan, and run it with `--yes` only after they approve. It writes `.rulepack.toml`, `lint-rules/sgconfig.yml` with empty `rules/` and `rule-tests/`, and the rules folder; it never overwrites a file, and an empty layout passes `rulepack lint`.
+Preview the layout with `rulepack init --checks-dir lint --dry-run`. Use the project's checks folder in place of `lint` if needed. Show the plan and apply it only after approval. Refer to `rulepack init --help` for the installed version's options.

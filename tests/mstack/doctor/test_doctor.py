@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 import mstack.doctor
-from mstack.doctor.cli import RULEPACK_SETUP_FIX, check_cli
+from mstack.doctor.cli import check_cli
 from mstack.doctor.drift import check_drift
 from mstack.doctor.rules import check_rules
 from mstack.doctor.skills import check_skills_installed
@@ -170,7 +170,7 @@ def test_cli_check_fails_when_mstack_is_missing_from_path(
 
     results = check_cli(context())
 
-    assert collect_statuses(results)[("cli", "mstack")] == "error"
+    assert collect_statuses(results) == {("cli", "mstack"): "error"}
     assert (results[0].fix or "").startswith("uv tool install --editable")
 
 
@@ -188,46 +188,8 @@ def test_cli_check_fails_when_mstack_on_path_has_another_version(
 
     assert collect_statuses(results) == {
         ("cli", "mstack"): "error",
-        ("cli", "rulepack"): "ok",
     }
     assert "0.0.1" in results[0].detail
-
-
-@pytest.mark.usefixtures("_hide_rulepack_from_path")
-def test_rulepack_check_fails_when_rulepack_is_missing(context):
-    results = check_cli(context())
-
-    assert collect_statuses(results)[("cli", "rulepack")] == "error"
-
-
-@pytest.mark.usefixtures("_hide_rulepack_from_path")
-def test_rulepack_check_installs_the_pinned_tag_when_the_checkout_pins_one(
-    context, checkout: Path
-):
-    (checkout / "pyproject.toml").write_text(
-        '[tool.mstack]\nrulepack = "v9.9.9"\n', encoding="utf-8"
-    )
-
-    rulepack = next(
-        result for result in check_cli(context()) if result.check == "rulepack"
-    )
-
-    assert rulepack.fix == (
-        "uv tool install --force git+https://github.com/justmatias/rulepack@v9.9.9"
-    )
-
-
-@pytest.mark.usefixtures("_hide_rulepack_from_path")
-def test_rulepack_check_points_to_setup_when_the_checkout_pins_no_tag(
-    context, checkout: Path
-):
-    (checkout / "pyproject.toml").write_text("[tool.mstack]\n", encoding="utf-8")
-
-    rulepack = next(
-        result for result in check_cli(context()) if result.check == "rulepack"
-    )
-
-    assert rulepack.fix == RULEPACK_SETUP_FIX
 
 
 def test_codex_doctor_passes_when_the_shared_skills_and_block_match(
@@ -453,43 +415,3 @@ def test_version_check_uses_no_network_when_online_is_not_set(
     monkeypatch.setattr("mstack.doctor.version.subprocess.run", fail)
 
     assert not check_version(context())
-
-
-def test_drift_reports_an_error_when_settings_still_run_mstack_hook(
-    context, write_settings_file
-):
-    write_settings_file(".claude/settings.json", "mstack hook stop")
-
-    results = check_drift(context())
-
-    assert collect_statuses(results)[("drift", "settings settings.json")] == "error"
-
-
-def test_drift_reports_stale_hook_settings_when_there_is_no_checkout(
-    context, write_settings_file
-):
-    write_settings_file(".claude/settings.json", "mstack hook stop")
-
-    results = check_drift(context(checkout=None))
-
-    assert collect_statuses(results) == {("drift", "settings settings.json"): "error"}
-
-
-def test_drift_passes_settings_when_they_run_rulepack_hook(
-    context, write_settings_file
-):
-    write_settings_file(".claude/settings.json", "rulepack hook stop")
-
-    results = check_drift(context())
-
-    assert ("drift", "settings settings.json") not in collect_statuses(results)
-
-
-def test_drift_reports_an_error_when_codex_config_still_runs_mstack_hook(
-    context, write_settings_file
-):
-    write_settings_file(".codex/config.toml", "mstack hook stop")
-
-    results = check_drift(context(tool="codex"))
-
-    assert collect_statuses(results)[("drift", "settings config.toml")] == "error"
