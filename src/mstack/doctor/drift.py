@@ -23,7 +23,7 @@ LEGACY_HOOK = re.compile(r"\bmstack hook (post-edit|stop)\b")
 BACKUPS = ".mstack-backups"
 
 
-def drifted(kind: str, name: str, installed: Path) -> Result:
+def drifted(*, kind: str, name: str, installed: Path) -> Result:
     return Result(
         group="drift",
         check=f"{kind} {name}",
@@ -39,7 +39,7 @@ def find_skill_drift(context: Context, checkout: Path) -> list[Result]:
         for name, source in skill_sources(checkout).items():
             installed = folder / name
             if (installed / "SKILL.md").is_file() and not same_tree(source, installed):
-                results.append(drifted("skill", name, installed))
+                results.append(drifted(kind="skill", name=name, installed=installed))
     return results
 
 
@@ -50,7 +50,7 @@ def find_agent_drift(context: Context, checkout: Path) -> list[Result]:
             installed = folder / f"{name}.md"
             source = checkout / "agents" / f"{name}.md"
             if installed.is_file() and file_content(installed) != file_content(source):
-                results.append(drifted("agent", name, installed))
+                results.append(drifted(kind="agent", name=name, installed=installed))
     return results
 
 
@@ -78,7 +78,7 @@ def find_rule_drift(context: Context, checkout: Path) -> list[Result]:
             )
             continue
         if file_content(installed).decode("utf-8") != expected:
-            results.append(drifted("rule", name, installed))
+            results.append(drifted(kind="rule", name=name, installed=installed))
     return results
 
 
@@ -103,7 +103,7 @@ def find_managed_rule_drift(context: Context, checkout: Path) -> list[Result]:
             for tool in installed
         ]
     return [
-        drifted("rule", tool, path)
+        drifted(kind="rule", name=tool, installed=path)
         for tool, (path, block) in installed.items()
         if block != expected
     ]

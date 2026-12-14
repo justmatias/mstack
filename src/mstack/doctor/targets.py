@@ -29,7 +29,7 @@ def uses_gemini(tool: str) -> bool:
     return "gemini" in selected_tools(tool)
 
 
-def copied_folders(tool: str, home: Path, folder: str) -> list[Path]:
+def copied_folders(*, tool: str, home: Path, folder: str) -> list[Path]:
     """Return install folders for copied skills or agents.
 
     Cursor also loads Claude's folders, so it needs its own copy only without Claude.
@@ -40,7 +40,7 @@ def copied_folders(tool: str, home: Path, folder: str) -> list[Path]:
 
 
 def agent_folders(tool: str, home: Path) -> list[Path]:
-    folders = copied_folders(tool, home, "agents")
+    folders = copied_folders(tool=tool, home=home, folder="agents")
     if uses_gemini(tool):
         # https://antigravity.google/docs/subagents
         folders.append(home / ".gemini" / "config" / "agents")
@@ -49,7 +49,7 @@ def agent_folders(tool: str, home: Path) -> list[Path]:
 
 def skill_folders(tool: str, home: Path) -> list[Path]:
     if not (uses_codex(tool) or uses_gemini(tool)):
-        return copied_folders(tool, home, "skills")
+        return copied_folders(tool=tool, home=home, folder="skills")
     # Cursor, Gemini CLI and Antigravity also load the folder Codex reads.
     # https://developers.openai.com/codex/skills
     # https://cursor.com/docs/skills

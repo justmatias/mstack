@@ -134,7 +134,7 @@ def test_drift_reports_an_error_when_a_backup_sits_inside_the_agents_folder(
 
 @pytest.mark.usefixtures("installed_home")
 def test_drift_warns_when_the_installed_agent_differs(
-    context, checkout: Path, home: Path
+    *, context, checkout: Path, home: Path
 ):
     agent = "---\nname: helper\ndescription: Helps.\n---\n\nHelp.\n"
     (checkout / "agents" / "helper.md").write_text(agent, encoding="utf-8")
@@ -176,7 +176,7 @@ def test_cli_check_fails_when_mstack_is_missing_from_path(
 
 @pytest.mark.skipif(sys.platform == "win32", reason="runs a POSIX shell script")
 def test_cli_check_fails_when_mstack_on_path_has_another_version(
-    context, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    *, context, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):
     other = tmp_path / "bin" / "mstack"
     other.parent.mkdir()
@@ -231,7 +231,7 @@ def test_rulepack_check_points_to_setup_when_the_checkout_pins_no_tag(
 
 
 def test_codex_doctor_passes_when_the_shared_skills_and_block_match(
-    codex_install, capsys, checkout, monkeypatch
+    *, codex_install, capsys, checkout, monkeypatch
 ):
     monkeypatch.setattr(
         mstack.doctor, "CHECKS", [check_skills_installed, check_rules, check_drift]
@@ -290,7 +290,7 @@ def test_cursor_warns_when_required_claude_and_codex_copies_overlap(context):
 
 
 def test_gemini_doctor_passes_when_the_shared_skills_block_and_agents_match(
-    gemini_folder, capsys, checkout, monkeypatch
+    *, gemini_folder, capsys, checkout, monkeypatch
 ):
     monkeypatch.setattr(
         mstack.doctor, "CHECKS", [check_skills_installed, check_rules, check_drift]
@@ -339,7 +339,7 @@ def test_gemini_drift_warns_when_the_antigravity_agent_differs(gemini_folder, co
 
 @pytest.mark.usefixtures("_install_for_gemini")
 def test_gemini_uses_one_skills_copy_when_another_shared_tool_is_selected(
-    context, home: Path, tools_sharing_agents_skills: str
+    *, context, home: Path, tools_sharing_agents_skills: str
 ):
     results = check_skills_installed(context(tool=tools_sharing_agents_skills))
 
@@ -389,7 +389,9 @@ def test_json_report_and_exit_code_when_nothing_is_installed(capsys, checkout: P
 
 
 @pytest.mark.usefixtures("installed_home")
-def test_doctor_exits_zero_when_setup_is_complete(capsys, checkout: Path, monkeypatch):
+def test_doctor_exits_zero_when_setup_is_complete(
+    *, capsys, checkout: Path, monkeypatch
+):
     # The CLI on PATH depends on the machine running the tests; it is tested above.
     monkeypatch.setattr(
         mstack.doctor,
@@ -404,7 +406,7 @@ def test_doctor_exits_zero_when_setup_is_complete(capsys, checkout: Path, monkey
 
 
 def test_doctor_picks_the_tool_when_only_its_folders_exist(
-    capsys, checkout: Path, home: Path
+    *, capsys, checkout: Path, home: Path
 ):
     (home / ".cursor").mkdir()
 
@@ -413,7 +415,9 @@ def test_doctor_picks_the_tool_when_only_its_folders_exist(
     assert report["tool"] == "cursor"
 
 
-def test_doctor_picks_gemini_when_its_folder_exists(capsys, checkout: Path, home: Path):
+def test_doctor_picks_gemini_when_its_folder_exists(
+    *, capsys, checkout: Path, home: Path
+):
     (home / ".gemini").mkdir()
 
     _, report = run_doctor(capsys, "--checkout", str(checkout))

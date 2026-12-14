@@ -65,7 +65,7 @@ def context(home: Path, checkout: Path):
 
 
 @pytest.fixture
-def codex_install(capsys, home, checkout, monkeypatch):
+def codex_install(*, capsys, home, checkout, monkeypatch):
     folder = home / "codex-profile"
     folder.mkdir()
     monkeypatch.setenv("CODEX_HOME", str(folder))
@@ -80,7 +80,7 @@ def codex_install(capsys, home, checkout, monkeypatch):
 
 
 @pytest.fixture
-def _install_for_gemini(capsys, home, checkout) -> None:
+def _install_for_gemini(*, capsys, home, checkout) -> None:
     """Writes what setup leaves for Gemini CLI and Antigravity, which share ~/.gemini."""
     for name, source in skill_sources(checkout).items():
         shutil.copytree(source, home / ".agents" / "skills" / name)
