@@ -1,16 +1,11 @@
 from pathlib import Path
 
 from mstack.doctor.model import REPAIR_FIX, Context, Result
-from mstack.doctor.targets import (
-    codex_instructions,
-    rule_names,
-    uses_claude,
-    uses_codex,
-)
+from mstack.doctor.targets import managed_instructions, rule_names, uses_claude
 from mstack.render import BLOCK_END, BLOCK_START
 
 
-def codex_block(path: Path) -> str | None:
+def managed_block(path: Path) -> str | None:
     if not path.is_file():
         return None
     lines = path.read_text(encoding="utf-8").splitlines()
@@ -21,25 +16,27 @@ def codex_block(path: Path) -> str | None:
     return None
 
 
-def check_codex_rules(context: Context) -> Result:
-    path = codex_instructions(context.codex)
-    if codex_block(path) is None:
+def check_managed_rules(tool: str, path: Path) -> Result:
+    if managed_block(path) is None:
         return Result(
             group="rules",
-            check="codex",
+            check=tool,
             status="error",
             detail=f"expected one mstack managed block in {path}",
             fix=REPAIR_FIX,
         )
     return Result(
-        group="rules", check="codex", status="ok", detail=f"mstack rules in {path}"
+        group="rules", check=tool, status="ok", detail=f"mstack rules in {path}"
     )
 
 
 def check_rules(context: Context) -> list[Result]:
     if context.checkout is None:
         return []
-    results = [check_codex_rules(context)] if uses_codex(context.tool) else []
+    results = [
+        check_managed_rules(tool, path)
+        for tool, path in managed_instructions(context.tool, context.home).items()
+    ]
     if uses_claude(context.tool):
         results.extend(check_claude_rules(context))
     return results

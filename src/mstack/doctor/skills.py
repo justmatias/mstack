@@ -1,8 +1,10 @@
 from itertools import combinations
 from pathlib import Path
 
-from mstack.doctor.model import REPAIR_FIX, Context, Result
-from mstack.doctor.targets import skill_folders, skill_names, uses_cursor
+from pydantic import Field
+
+from mstack.doctor.model import REPAIR_FIX, Context, Result, StrictModel
+from mstack.doctor.targets import selected_tools, skill_folders, skill_names
 from mstack.guards.check_skills import check_skills
 
 
@@ -57,32 +59,72 @@ def validation_results(folder: Path) -> list[Result]:
     ]
 
 
+class LoadedSkillFolders(StrictModel):
+    tool: str = Field(description="The doctor target that selects this surface.")
+    effect: str = Field(description="What a second copy of a skill does there.")
+    parents: tuple[str, ...] = Field(
+        description="Folders under the home whose skills/ this surface loads."
+    )
+
+
+# https://cursor.com/docs/skills
+# https://geminicli.com/docs/cli/skills/
+# https://antigravity.google/docs/skills
+LOADED_SKILL_FOLDERS = (
+    LoadedSkillFolders(
+        tool="cursor",
+        effect="Cursor shows them twice",
+        parents=(".claude", ".cursor", ".agents", ".codex"),
+    ),
+    LoadedSkillFolders(
+        tool="gemini",
+        effect="Gemini CLI uses one by folder precedence",
+        parents=(".agents", ".gemini"),
+    ),
+    LoadedSkillFolders(
+        tool="gemini",
+        effect="the Antigravity CLI uses one by folder precedence",
+        parents=(".agents", ".gemini", ".gemini/config", ".gemini/antigravity-cli"),
+    ),
+    LoadedSkillFolders(
+        tool="gemini",
+        effect="Antigravity uses one by folder precedence",
+        parents=(".agents", ".gemini/config", ".gemini/antigravity"),
+    ),
+)
+
+
 def duplicate_results(context: Context) -> list[Result]:
-    if not uses_cursor(context.tool):
-        return []
-    # Cursor reads these compatibility folders.
-    # https://cursor.com/docs/skills
-    folders = {
-        folder: {path.parent.name for path in folder.glob("*/SKILL.md")}
-        for folder in (
-            context.home / name / "skills"
-            for name in (".claude", ".cursor", ".agents", ".codex")
-        )
-    }
-    return [
-        Result(
-            group="skills",
-            check="duplicates",
-            status="warn",
-            detail=(
-                f"in both {first} and {second} (Cursor shows them twice): "
-                + ", ".join(sorted(duplicates))
-            ),
-            fix="review the copies and back up redundant ones before removing them",
-        )
-        for first, second in combinations(folders, 2)
-        if (duplicates := folders[first] & folders[second])
-    ]
+    results = []
+    reported: set[frozenset[Path]] = set()
+    for loaded in LOADED_SKILL_FOLDERS:
+        if loaded.tool not in selected_tools(context.tool):
+            continue
+        folders = {
+            folder: {path.parent.name for path in folder.glob("*/SKILL.md")}
+            for folder in (
+                context.home / parent / "skills" for parent in loaded.parents
+            )
+        }
+        for first, second in combinations(folders, 2):
+            pair = frozenset((first, second))
+            duplicates = folders[first] & folders[second]
+            if not duplicates or pair in reported:
+                continue
+            reported.add(pair)
+            results.append(
+                Result(
+                    group="skills",
+                    check="duplicates",
+                    status="warn",
+                    detail=(
+                        f"in both {first} and {second} ({loaded.effect}): "
+                        + ", ".join(sorted(duplicates))
+                    ),
+                    fix="review the copies and back up redundant ones before removing them",
+                )
+            )
+    return results
 
 
 def check_skills_installed(context: Context) -> list[Result]:

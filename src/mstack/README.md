@@ -6,9 +6,9 @@ The `mstack` command installs and checks mstack's content on this machine: `clea
 | --- | --- | --- |
 | `mstack doctor [--tool TOOLS] [--checkout DIR] [--online] [--json]` | `doctor/` | Checks that this machine is set up (see below). |
 | `mstack cleanup [--apply] [--checkout DIR]` | `cleanup.py` | Previews old backup batches and their sizes. `--apply` deletes eligible batches. |
-| `mstack platform [--json]` | `platform.py` | Prints the detected platform (`linux`, `macos` or `windows`) and each tool's user folder in the user's home (`CODEX_HOME` overrides Codex's). |
+| `mstack platform [--json]` | `platform.py` | Prints the detected platform (`linux`, `macos` or `windows`) and each tool's user folder in the user's home (`CODEX_HOME` overrides Codex's; `gemini` is the `~/.gemini` folder Gemini CLI and Antigravity share). |
 | `mstack render-rule <file.mdc>` | `render.py` | Print an `.mdc` rule converted into a Claude Code user rule (no frontmatter, an `Applies to` line from `globs`, no `## Checks`, and the upstream credit, if any, as its last lines). |
-| `mstack render-rule --combined <checkout>` | `render.py` | Print the managed Codex instructions block with the rendered rules. |
+| `mstack render-rule --combined <checkout>` | `render.py` | Print the managed instructions block with the rendered rules, for Codex and for `~/.gemini/GEMINI.md`. |
 | `mstack rule-tests-check [--sgconfig FILE] [--json]` | `guards/check_rule_tests.py` | Every ast-grep rule under the sgconfig's `ruleDirs` (default `lint/sgconfig.yml`, nested folders included) has a rule test under `testConfigs` with at least one `valid` and one `invalid` case, every rule test names a rule, and no rule id repeats. Exits 2 when the sgconfig or a rule file cannot be read. |
 | `mstack skills-check` | `guards/check_skills.py` | Every skill (a folder with a `SKILL.md`, default `skills/`, which may group skills in topic folders) passes the checks below. Errors fail the command; warnings only print. |
 | `mstack coverage [--rules-dir DIR] [--config FILE] [--importlinter FILE] [--pre-commit-config FILE] [--root DIR] [--json]` | `guards/coverage.py` | Every prose rule has a `## Checks` section whose `enforced-by:` ids exist as ast-grep rules or import-linter contracts and whose `enforced-by-hook:` ids are configured pre-commit hooks, every `metadata.source` link is valid, and rule credit is complete. |
@@ -41,16 +41,16 @@ its parent, `skills/`, and the immediate skill groups.
 
 ### `mstack doctor`
 
-Reports the fix for each problem. `--tool` takes a comma-separated list of `claude`, `cursor` and `codex`, with `both` as an alias for Claude Code and Cursor. By default, doctor checks the tools whose folders exist (`~/.claude`, `~/.cursor` and `~/.codex` or `CODEX_HOME`). The checkout defaults to the one the CLI was installed from. Any error gives exit code 1. With `--json`, the report goes to stdout and the table goes to stderr.
+Reports the fix for each problem. `--tool` takes a comma-separated list of `claude`, `cursor`, `codex` and `gemini` (Gemini CLI and Antigravity), with `both` as an alias for Claude Code and Cursor. By default, doctor checks the tools whose folders exist (`~/.claude`, `~/.cursor`, `~/.codex` or `CODEX_HOME`, and `~/.gemini`). The checkout defaults to the one the CLI was installed from. Any error gives exit code 1. With `--json`, the report goes to stdout and the table goes to stderr.
 
 | Group | Checks | Status when it fails |
 | --- | --- | --- |
 | `tools` | `uv` and `git` on `PATH`; `gh` (used by `correct` and `integrate`) | error; warn for `gh` |
 | `cli` | `mstack` on `PATH` reports this version (`mstack --version`); `rulepack` is on `PATH` and runs. The fix installs the Git revision in `[tool.mstack] rulepack` | error |
 | `source` | the checkout exists and is a git repo; uncommitted changes | error; warn |
-| `skills` | expected folders contain every mstack skill and pass `skills-check --profile generic`. Codex uses `~/.agents/skills/`. Cursor warns when a skill appears in multiple user skill folders it loads | error; warn for duplicates |
-| `rules` | Claude Code rules exist without frontmatter. The active Codex global instructions file has exactly one managed block | error |
-| `drift` | skills, Claude Code and Cursor agents, and rendered Claude Code and Codex rules match the checkout. For Codex, only the text inside the managed block is compared | warn; error when the checkout's rules fail to render |
+| `skills` | expected folders contain every mstack skill and pass `skills-check --profile generic`. Codex, Gemini CLI and Antigravity use `~/.agents/skills/`. Cursor, and Gemini CLI with Antigravity, warn when a skill appears in more than one user skill folder they load | error; warn for duplicates |
+| `rules` | Claude Code rules exist without frontmatter. The active Codex global instructions file and `~/.gemini/GEMINI.md` each have exactly one managed block | error |
+| `drift` | skills, Claude Code, Cursor and Antigravity agents, and rendered Claude Code, Codex and Gemini rules match the checkout. For Codex and Gemini, only the text inside the managed block is compared | warn; error when the checkout's rules fail to render |
 | `version` | with `--online` only: the latest `v*` tag on the checkout's `origin` (`git ls-remote`) is not newer | warn |
 
 Each check is a function from a `Context` to a list of results, registered in `doctor/__init__.py`'s `CHECKS`. Without `--online`, doctor uses no network.

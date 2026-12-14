@@ -40,6 +40,7 @@ def tool_folders(home: Path) -> dict[str, Path]:
         "claude": home / ".claude",
         "cursor": home / ".cursor",
         "codex": codex_folder(home),
+        "gemini": home / ".gemini",
     }
 
 

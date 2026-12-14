@@ -24,7 +24,10 @@ def user_folders() -> Iterator[Path]:
     for folder in tool_folders(home).values():
         if plain_directory(folder):
             yield folder
-            yield from (folder / name for name in ("agents", "skills", "rules"))
+            # Antigravity's agents sit in ~/.gemini/config/agents/, so their
+            # backups sit in ~/.gemini/config/.
+            names = ("agents", "skills", "rules", "config")
+            yield from (folder / name for name in names)
     agents = home / ".agents"
     if plain_directory(agents):
         yield agents / "skills"

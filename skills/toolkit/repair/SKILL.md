@@ -31,8 +31,8 @@ Group the results by `group` and `check`, and pick the fix from this table. A re
 | `skills` / `installed`, `rules` / `installed`, `drift` / any other | Step 3, for the named items only | Depends on the state |
 | `rules` / `frontmatter` | Back up the rule, then rewrite it with `mstack render-rule <mstack>/rules/<name>.mdc > ~/.claude/rules/<name>.md` | No |
 | `skills` / `valid` | If the skill is an mstack one, step 3 reinstalls it. If it is the user's own, show the issue and the smallest edit that fixes it | Yes, for the user's own skill |
-| `drift` / `rule codex` (error) | The checkout's combined rules do not render. Report the error | No fix |
-| `rules` / `codex`, `drift` / `rule codex` (warning) | Compare the block with `mstack render-rule --combined <mstack>`. Follow step 3 and the setup skill's Codex instructions for the file named in the report | Yes, for malformed markers or user edits |
+| `drift` / `rule codex`, `rule gemini` (error) | The checkout's combined rules do not render. Report the error | No fix |
+| `rules` / `codex`, `gemini`, `drift` / `rule codex`, `rule gemini` (warning) | Compare the block with `mstack render-rule --combined <mstack>`. Follow step 3 and the setup skill's Codex instructions for the file named in the report | Yes, for malformed markers or user edits |
 | `skills` / `duplicates` | Use the setup skill's folder choices. Back up and remove a redundant copy only if every selected tool can still load a copy and the user has approved removal of any personal edits | Yes, for personal edits |
 | `version` / `latest` | If `git -C <mstack> status --porcelain` is empty and the branch tracks `origin`, `git -C <mstack> pull --ff-only`; then reinstall the CLI and run doctor again: the drift rows that appear go through step 3. With uncommitted changes or a branch that is not the default, report it and stop | Yes: it changes the checkout |
 | `drift` / `rule <name>` (error) | The checkout's rule does not render: report it, it is a bug in the checkout | No fix |

@@ -49,6 +49,19 @@ def test_cleanup_keeps_batches_when_they_are_at_most_thirty_days_old(tmp_path):
     assert recent.is_dir()
 
 
+def test_cleanup_prunes_old_batches_when_they_sit_in_the_antigravity_config_folder(
+    tmp_path,
+):
+    folder = tmp_path / ".gemini" / "config"
+    old = create_backup_batch(folder, OLD)
+    newest = create_backup_batch(folder, NEWEST)
+
+    assert main(["--apply"], now=NOW) == 0
+
+    assert not old.exists()
+    assert newest.is_dir()
+
+
 def test_cleanup_scans_integration_backups_when_checkout_is_given(tmp_path):
     checkout = tmp_path / "checkout"
     skill_backups = checkout / "skills" / "toolkit"
