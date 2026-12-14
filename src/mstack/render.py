@@ -82,7 +82,7 @@ def render_rule(mdc_text: str) -> str:
 
 
 def render_combined_rules(checkout: Path) -> str:
-    """Render the managed block for Codex's global instructions."""
+    """Render the managed block for Codex's or Gemini's global instructions."""
     rules = [
         render_rule(rule.read_text(encoding="utf-8")).rstrip()
         for rule in sorted((checkout / "rules").glob("*.mdc"))
@@ -94,7 +94,10 @@ def render_combined_rules(checkout: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="mstack render-rule",
-        description="Render an .mdc rule or a Codex managed instructions block.",
+        description=(
+            "Render an .mdc rule, or the managed instructions block for "
+            "Codex, Gemini CLI and Antigravity."
+        ),
     )
     parser.add_argument("source", type=Path, help="An .mdc file or a checkout folder.")
     parser.add_argument(

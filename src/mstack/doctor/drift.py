@@ -2,12 +2,12 @@ import re
 from pathlib import Path
 
 from mstack.doctor.model import REPAIR_FIX, Context, Result
-from mstack.doctor.rules import codex_block
+from mstack.doctor.rules import managed_block
 from mstack.doctor.targets import (
+    agent_folders,
     agent_names,
-    codex_instructions,
-    copied_folders,
     file_content,
+    managed_instructions,
     rule_names,
     same_tree,
     skill_folders,
@@ -23,7 +23,7 @@ LEGACY_HOOK = re.compile(r"\bmstack hook (post-edit|stop)\b")
 BACKUPS = ".mstack-backups"
 
 
-def drifted(kind: str, name: str, installed: Path) -> Result:
+def drifted(*, kind: str, name: str, installed: Path) -> Result:
     return Result(
         group="drift",
         check=f"{kind} {name}",
@@ -39,18 +39,18 @@ def find_skill_drift(context: Context, checkout: Path) -> list[Result]:
         for name, source in skill_sources(checkout).items():
             installed = folder / name
             if (installed / "SKILL.md").is_file() and not same_tree(source, installed):
-                results.append(drifted("skill", name, installed))
+                results.append(drifted(kind="skill", name=name, installed=installed))
     return results
 
 
 def find_agent_drift(context: Context, checkout: Path) -> list[Result]:
     results = []
-    for folder in copied_folders(context.tool, context.home, "agents"):
+    for folder in agent_folders(context.tool, context.home):
         for name in agent_names(checkout):
             installed = folder / f"{name}.md"
             source = checkout / "agents" / f"{name}.md"
             if installed.is_file() and file_content(installed) != file_content(source):
-                results.append(drifted("agent", name, installed))
+                results.append(drifted(kind="agent", name=name, installed=installed))
     return results
 
 
@@ -78,16 +78,17 @@ def find_rule_drift(context: Context, checkout: Path) -> list[Result]:
             )
             continue
         if file_content(installed).decode("utf-8") != expected:
-            results.append(drifted("rule", name, installed))
+            results.append(drifted(kind="rule", name=name, installed=installed))
     return results
 
 
-def find_codex_rule_drift(context: Context, checkout: Path) -> list[Result]:
-    if not uses_codex(context.tool):
-        return []
-    path = codex_instructions(context.codex)
-    installed = codex_block(path)
-    if installed is None:
+def find_managed_rule_drift(context: Context, checkout: Path) -> list[Result]:
+    installed = {
+        tool: (path, block)
+        for tool, path in managed_instructions(context.tool, context.home).items()
+        if (block := managed_block(path)) is not None
+    }
+    if not installed:
         return []
     try:
         expected = render_combined_rules(checkout)
@@ -95,12 +96,17 @@ def find_codex_rule_drift(context: Context, checkout: Path) -> list[Result]:
         return [
             Result(
                 group="drift",
-                check="rule codex",
+                check=f"rule {tool}",
                 status="error",
                 detail=f"the checkout's rules cannot be rendered: {error}",
             )
+            for tool in installed
         ]
-    return [drifted("rule", "codex", path)] if installed != expected else []
+    return [
+        drifted(kind="rule", name=tool, installed=path)
+        for tool, (path, block) in installed.items()
+        if block != expected
+    ]
 
 
 def list_settings_files(context: Context) -> list[Path]:
@@ -131,7 +137,7 @@ def find_legacy_hook_settings(context: Context) -> list[Result]:
 
 def find_nested_backups(context: Context) -> list[Result]:
     """Backups inside a folder the tools load, however deep, which load as duplicates."""
-    folders = copied_folders(context.tool, context.home, "agents")
+    folders = agent_folders(context.tool, context.home)
     if uses_claude(context.tool):
         folders.append(context.home / ".claude" / "rules")
     if uses_codex(context.tool):
@@ -168,7 +174,7 @@ def check_drift(context: Context) -> list[Result]:
         always_checked
         + find_skill_drift(context, checkout)
         + find_rule_drift(context, checkout)
-        + find_codex_rule_drift(context, checkout)
+        + find_managed_rule_drift(context, checkout)
         + find_agent_drift(context, checkout)
     )
     if results:

@@ -65,7 +65,7 @@ def context(home: Path, checkout: Path):
 
 
 @pytest.fixture
-def codex_install(capsys, home, checkout, monkeypatch):
+def codex_install(*, capsys, home, checkout, monkeypatch):
     folder = home / "codex-profile"
     folder.mkdir()
     monkeypatch.setenv("CODEX_HOME", str(folder))
@@ -77,6 +77,30 @@ def codex_install(capsys, home, checkout, monkeypatch):
         f"Personal guidance.\n\n{block}", encoding="utf-8"
     )
     return folder
+
+
+@pytest.fixture
+def _install_for_gemini(*, capsys, home, checkout) -> None:
+    """Writes what setup leaves for Gemini CLI and Antigravity, which share ~/.gemini."""
+    for name, source in skill_sources(checkout).items():
+        shutil.copytree(source, home / ".agents" / "skills" / name)
+    shutil.copytree(checkout / "agents", home / ".gemini" / "config" / "agents")
+    assert render_main(["--combined", str(checkout)]) == 0
+    block = capsys.readouterr().out
+    (home / ".gemini" / "GEMINI.md").write_text(
+        f"Personal guidance.\n\n{block}", encoding="utf-8"
+    )
+
+
+@pytest.fixture(params=["codex,gemini", "cursor,gemini"])
+def tools_sharing_agents_skills(request) -> str:
+    return request.param
+
+
+# Depending on _install_for_gemini makes it write the files before tests read them.
+@pytest.fixture
+def gemini_folder(_install_for_gemini, home: Path) -> Path:  # pylint: disable=unused-argument
+    return home / ".gemini"
 
 
 @pytest.fixture

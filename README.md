@@ -19,7 +19,7 @@ Agents follow what they are told and what is checked. So every rule that can be 
 
 ## Getting started
 
-You need git, [`uv`](https://docs.astral.sh/uv/), and at least one of Claude Code, Cursor or Codex.
+You need git, [`uv`](https://docs.astral.sh/uv/), and at least one of Claude Code, Cursor, Codex, Gemini CLI or Antigravity.
 
 **1. Clone and run the setup.**
 
@@ -36,8 +36,9 @@ The setup skill lives in `.agents/skills/setup-mstack/`, the project skills fold
 | Claude Code | `~/.claude/skills/`, `~/.claude/agents/` | `~/.claude/rules/` | merged into `~/.claude/settings.json` |
 | Cursor | `~/.cursor/skills/`, `~/.cursor/agents/` | Cursor Settings → Rules (the skill prints them for you to paste) | merged into `~/.cursor/hooks.json` |
 | Codex | `~/.agents/skills/`, `~/.codex/agents/` | a managed block in `~/.codex/AGENTS.md` | merged into `~/.codex/hooks.json` |
+| Gemini CLI, Antigravity | `~/.agents/skills/`, `~/.gemini/config/agents/` (Antigravity) | a managed block in `~/.gemini/GEMINI.md` | none yet |
 
-Cursor uses the skills from Claude Code or Codex and the agents from Claude Code. If all three are set up, doctor warns about the two skill copies Cursor can see. `mstack platform` prints the tool folders, including the `CODEX_HOME` override for `~/.codex`.
+Cursor uses the skills from Claude Code or Codex and the agents from Claude Code. If all three are set up, doctor warns about the two skill copies Cursor can see. Gemini CLI and Antigravity share `~/.gemini` and are one target, `gemini`; they use the same `~/.agents/skills/` copy as Codex, and doctor warns about a skill also copied into one of their own skill folders. `mstack platform` prints the tool folders, including the `CODEX_HOME` override for `~/.codex`.
 
 [Agent hooks](hooks/README.md) run checks after edits and at Claude Code and Codex stops, only in projects with `.rulepack.toml`. They run `rulepack hook`.
 
@@ -90,7 +91,7 @@ Skills live in five groups, which setup flattens on install:
 | `no-comments` | Delete comments that should not exist with the `comment-sicko` subagent, fix the code that caused them, and offer to encode real constraints as types, tests or lints. |
 | `repair` | Close the gaps `mstack doctor` reports: reinstall the CLI, update drifted skills and rules with a backup, and rerun doctor until it is clean. |
 
-**3. Verify.** `mstack doctor` checks the tools, CLI, checkout, and installed skills and rules for the selected tools. Use `mstack doctor --tool codex` for Codex alone or a comma-separated list for a mix. It prints the fix for each problem and exits 1 on any error. Run `/repair` (`$repair` in Codex) to apply fixes. `--online` also compares with the latest release.
+**3. Verify.** `mstack doctor` checks the tools, CLI, checkout, and installed skills and rules for the selected tools. Use `mstack doctor --tool codex` for Codex alone, `--tool gemini` for Gemini CLI and Antigravity, or a comma-separated list for a mix. It prints the fix for each problem and exits 1 on any error. Run `/repair` (`$repair` in Codex) to apply fixes. `--online` also compares with the latest release.
 
 Use `mstack cleanup` to preview old backups and their sizes, and `mstack cleanup --apply` to prune them. Cleanup keeps the newest batch in each location and only prunes other batches older than 30 days.
 

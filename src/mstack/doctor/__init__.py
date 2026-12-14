@@ -103,8 +103,9 @@ def parse_arguments(argv: list[str] | None) -> argparse.Namespace:
         type=parse_tool,
         metavar="TOOLS",
         help=(
-            "Comma-separated claude, cursor and codex (default: existing folders). "
-            "'both' selects Claude Code and Cursor."
+            "Comma-separated claude, cursor, codex and gemini (default: existing "
+            "folders). gemini covers Gemini CLI and Antigravity, which share "
+            "~/.gemini. 'both' selects Claude Code and Cursor."
         ),
     )
     parser.add_argument(

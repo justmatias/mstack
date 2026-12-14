@@ -2,6 +2,37 @@
 
 <!-- version list -->
 
+## v9.9.0 (2026-12-14)
+
+### Chores
+
+- **config**: Sync hookpin pins with uv.lock ([#119](https://github.com/justmatias/mstack/pull/119),
+  [`82b0e26`](https://github.com/justmatias/mstack/commit/82b0e261d0f486383727f3c4ca38489788f44a3c))
+
+- **deps-dev**: Bump types-pyyaml ([#119](https://github.com/justmatias/mstack/pull/119),
+  [`82b0e26`](https://github.com/justmatias/mstack/commit/82b0e261d0f486383727f3c4ca38489788f44a3c))
+
+- **deps-dev**: Bump types-pyyaml from 6.0.12.20261122 to 6.0.12.20261206
+  ([#119](https://github.com/justmatias/mstack/pull/119),
+  [`82b0e26`](https://github.com/justmatias/mstack/commit/82b0e261d0f486383727f3c4ca38489788f44a3c))
+
+### Continuous Integration
+
+- **hookpin**: Autofix stale pins on pull requests
+  ([#122](https://github.com/justmatias/mstack/pull/122),
+  [`b947e23`](https://github.com/justmatias/mstack/commit/b947e2315bc6a178884544e5f127292d0a37c31a))
+
+### Features
+
+- **doctor**: Add Gemini CLI and Antigravity as the gemini target
+  ([`3544a13`](https://github.com/justmatias/mstack/commit/3544a138d27b2aed3a4c85d8c45a88c41ba012ed))
+
+### Refactoring
+
+- **doctor**: Make flagged signatures keyword-only
+  ([`9432f00`](https://github.com/justmatias/mstack/commit/9432f00e90131c289cdac623e6741e8b07b4b6df))
+
+
 ## v9.8.0 (2026-12-13)
 
 ### Bug Fixes

@@ -134,7 +134,7 @@ def test_drift_reports_an_error_when_a_backup_sits_inside_the_agents_folder(
 
 @pytest.mark.usefixtures("installed_home")
 def test_drift_warns_when_the_installed_agent_differs(
-    context, checkout: Path, home: Path
+    *, context, checkout: Path, home: Path
 ):
     agent = "---\nname: helper\ndescription: Helps.\n---\n\nHelp.\n"
     (checkout / "agents" / "helper.md").write_text(agent, encoding="utf-8")
@@ -176,7 +176,7 @@ def test_cli_check_fails_when_mstack_is_missing_from_path(
 
 @pytest.mark.skipif(sys.platform == "win32", reason="runs a POSIX shell script")
 def test_cli_check_fails_when_mstack_on_path_has_another_version(
-    context, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+    *, context, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ):
     other = tmp_path / "bin" / "mstack"
     other.parent.mkdir()
@@ -231,7 +231,7 @@ def test_rulepack_check_points_to_setup_when_the_checkout_pins_no_tag(
 
 
 def test_codex_doctor_passes_when_the_shared_skills_and_block_match(
-    codex_install, capsys, checkout, monkeypatch
+    *, codex_install, capsys, checkout, monkeypatch
 ):
     monkeypatch.setattr(
         mstack.doctor, "CHECKS", [check_skills_installed, check_rules, check_drift]
@@ -289,6 +289,93 @@ def test_cursor_warns_when_required_claude_and_codex_copies_overlap(context):
     assert collect_statuses(results)[("skills", "duplicates")] == "warn"
 
 
+def test_gemini_doctor_passes_when_the_shared_skills_block_and_agents_match(
+    *, gemini_folder, capsys, checkout, monkeypatch
+):
+    monkeypatch.setattr(
+        mstack.doctor, "CHECKS", [check_skills_installed, check_rules, check_drift]
+    )
+
+    exit_code, report = run_doctor(capsys, "--checkout", str(checkout))
+
+    assert exit_code == 0, report
+    assert report["tool"] == "gemini"
+    assert all(result["status"] == "ok" for result in report["results"])
+    details = [result["detail"] for result in report["results"]]
+    assert f"mstack rules in {gemini_folder / 'GEMINI.md'}" in details
+
+
+def test_gemini_rules_reports_an_error_when_the_managed_block_is_missing(
+    gemini_folder, context
+):
+    (gemini_folder / "GEMINI.md").write_text("Personal guidance.\n", encoding="utf-8")
+
+    results = check_rules(context(tool="gemini"))
+
+    assert collect_statuses(results) == {("rules", "gemini"): "error"}
+    assert str(gemini_folder / "GEMINI.md") in results[0].detail
+
+
+def test_gemini_drift_warns_when_the_managed_block_differs(gemini_folder, context):
+    path = gemini_folder / "GEMINI.md"
+    text = path.read_text(encoding="utf-8")
+    path.write_text(
+        text.replace("Explain recovery decisions.", "Edited guidance."),
+        encoding="utf-8",
+    )
+
+    assert collect_drift_rows(check_drift(context(tool="gemini"))) == [
+        ("rule gemini", "warn")
+    ]
+
+
+def test_gemini_drift_warns_when_the_antigravity_agent_differs(gemini_folder, context):
+    append_line(gemini_folder / "config" / "agents" / "comment-sicko.md")
+
+    assert collect_drift_rows(check_drift(context(tool="gemini"))) == [
+        ("agent comment-sicko", "warn")
+    ]
+
+
+@pytest.mark.usefixtures("_install_for_gemini")
+def test_gemini_uses_one_skills_copy_when_another_shared_tool_is_selected(
+    *, context, home: Path, tools_sharing_agents_skills: str
+):
+    results = check_skills_installed(context(tool=tools_sharing_agents_skills))
+
+    statuses = collect_statuses(results)
+    assert statuses[("skills", "installed")] == "ok"
+    assert ("skills", "duplicates") not in statuses
+    installed = next(result for result in results if result.check == "installed")
+    assert str(home / ".agents" / "skills") in installed.detail
+
+
+def test_gemini_warns_when_antigravity_loads_a_second_copy(gemini_folder, context):
+    shutil.copytree(
+        gemini_folder.parent / ".agents" / "skills" / "sync",
+        gemini_folder / "config" / "skills" / "sync",
+    )
+
+    results = check_skills_installed(context(tool="gemini"))
+
+    duplicates = [result for result in results if result.check == "duplicates"]
+    assert [result.status for result in duplicates] == ["warn"]
+    assert "Antigravity" in duplicates[0].detail
+
+
+def test_gemini_skips_duplicates_when_no_single_surface_loads_both_folders(
+    home: Path, context
+):
+    for parent in ("antigravity", "antigravity-cli"):
+        skill = home / ".gemini" / parent / "skills" / "personal"
+        skill.mkdir(parents=True)
+        (skill / "SKILL.md").write_text("---\nname: personal\n---\n", encoding="utf-8")
+
+    results = check_skills_installed(context(tool="gemini"))
+
+    assert ("skills", "duplicates") not in collect_statuses(results)
+
+
 @pytest.mark.usefixtures("home")
 def test_json_report_and_exit_code_when_nothing_is_installed(capsys, checkout: Path):
     exit_code, report = run_doctor(capsys, "--checkout", str(checkout))
@@ -302,7 +389,9 @@ def test_json_report_and_exit_code_when_nothing_is_installed(capsys, checkout: P
 
 
 @pytest.mark.usefixtures("installed_home")
-def test_doctor_exits_zero_when_setup_is_complete(capsys, checkout: Path, monkeypatch):
+def test_doctor_exits_zero_when_setup_is_complete(
+    *, capsys, checkout: Path, monkeypatch
+):
     # The CLI on PATH depends on the machine running the tests; it is tested above.
     monkeypatch.setattr(
         mstack.doctor,
@@ -317,13 +406,23 @@ def test_doctor_exits_zero_when_setup_is_complete(capsys, checkout: Path, monkey
 
 
 def test_doctor_picks_the_tool_when_only_its_folders_exist(
-    capsys, checkout: Path, home: Path
+    *, capsys, checkout: Path, home: Path
 ):
     (home / ".cursor").mkdir()
 
     _, report = run_doctor(capsys, "--checkout", str(checkout))
 
     assert report["tool"] == "cursor"
+
+
+def test_doctor_picks_gemini_when_its_folder_exists(
+    *, capsys, checkout: Path, home: Path
+):
+    (home / ".gemini").mkdir()
+
+    _, report = run_doctor(capsys, "--checkout", str(checkout))
+
+    assert report["tool"] == "gemini"
 
 
 def test_version_check_warns_when_a_newer_release_exists(context, origin_with_tag):

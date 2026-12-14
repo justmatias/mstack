@@ -1,6 +1,8 @@
 from pathlib import Path
 
-TOOLS = ("claude", "cursor", "codex")
+from mstack.platform import codex_folder
+
+TOOLS = ("claude", "cursor", "codex", "gemini")
 FOLDER_README = "README.md"
 # Names that a copy may carry and that never make it differ from the checkout.
 IGNORED_NAMES = frozenset({".DS_Store", "__pycache__", ".mstack-backups"})
@@ -22,7 +24,12 @@ def uses_codex(tool: str) -> bool:
     return "codex" in selected_tools(tool)
 
 
-def copied_folders(tool: str, home: Path, folder: str) -> list[Path]:
+def uses_gemini(tool: str) -> bool:
+    """Gemini CLI and Antigravity, which share the ~/.gemini folder."""
+    return "gemini" in selected_tools(tool)
+
+
+def copied_folders(*, tool: str, home: Path, folder: str) -> list[Path]:
     """Return install folders for copied skills or agents.
 
     Cursor also loads Claude's folders, so it needs its own copy only without Claude.
@@ -32,14 +39,37 @@ def copied_folders(tool: str, home: Path, folder: str) -> list[Path]:
     return [home / ".cursor" / folder] if uses_cursor(tool) else []
 
 
+def agent_folders(tool: str, home: Path) -> list[Path]:
+    folders = copied_folders(tool=tool, home=home, folder="agents")
+    if uses_gemini(tool):
+        # https://antigravity.google/docs/subagents
+        folders.append(home / ".gemini" / "config" / "agents")
+    return folders
+
+
 def skill_folders(tool: str, home: Path) -> list[Path]:
-    if not uses_codex(tool):
-        return copied_folders(tool, home, "skills")
-    # Cursor also loads the folder Codex reads.
+    if not (uses_codex(tool) or uses_gemini(tool)):
+        return copied_folders(tool=tool, home=home, folder="skills")
+    # Cursor, Gemini CLI and Antigravity also load the folder Codex reads.
     # https://developers.openai.com/codex/skills
     # https://cursor.com/docs/skills
+    # https://geminicli.com/docs/cli/skills/
+    # https://antigravity.google/docs/skills
     claude = [home / ".claude" / "skills"] if uses_claude(tool) else []
     return [*claude, home / ".agents" / "skills"]
+
+
+def managed_instructions(tool: str, home: Path) -> dict[str, Path]:
+    """Each selected tool's global instructions file that holds the rules block."""
+    files = {}
+    if uses_codex(tool):
+        files["codex"] = codex_instructions(codex_folder(home))
+    if uses_gemini(tool):
+        # Gemini CLI and Antigravity both read it.
+        # https://geminicli.com/docs/cli/gemini-md/
+        # https://antigravity.google/docs/rules-workflows
+        files["gemini"] = home / ".gemini" / "GEMINI.md"
+    return files
 
 
 def codex_instructions(folder: Path) -> Path:

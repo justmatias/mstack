@@ -10,7 +10,8 @@ The paths below are the defaults. A repo can put its rules and checks elsewhere:
 | --- | --- | --- |
 | `.cursor/rules/**/*.mdc` (or the repo's rules folder) | Cursor | Guidance for review. Frontmatter `description`, `globs`, `alwaysApply`. |
 | `.cursorrules` | Cursor (legacy) | One flat file. Propose moving its rules into `.mdc` files. |
-| `AGENTS.md` | Codex, Cursor, Claude Code via `CLAUDE.md` | Agent instructions. |
+| `AGENTS.md` | Codex, Cursor, Antigravity, Claude Code via `CLAUDE.md` | Agent instructions. |
+| `GEMINI.md`, `.agents/rules/*.md` | Gemini CLI (`GEMINI.md`), Antigravity | Agent instructions. |
 | `CLAUDE.md`, `.claude/rules/*.md` | Claude Code | Claude Code never reads `.mdc` files, so teams often duplicate rules here. |
 | `.github/copilot-instructions.md` | GitHub Copilot | Same idea as `AGENTS.md`. |
 
@@ -19,7 +20,7 @@ Rules found outside `.cursor/rules/` with no matching `.mdc` are proposed for mo
 Find them with:
 
 ```bash
-git ls-files '.cursor/rules/**' .cursorrules AGENTS.md CLAUDE.md '.claude/rules/**' .github/copilot-instructions.md
+git ls-files '.cursor/rules/**' .cursorrules AGENTS.md CLAUDE.md GEMINI.md '.claude/rules/**' '.agents/rules/**' .github/copilot-instructions.md
 ```
 
 ## Checks
@@ -41,6 +42,7 @@ git ls-files '.cursor/rules/**' .cursorrules AGENTS.md CLAUDE.md '.claude/rules/
 | `~/.cursor/rules/*.mdc` | Cursor user rules |
 | `~/.claude/CLAUDE.md`, `~/.claude/rules/*.md` | Claude Code user memory |
 | `~/.codex/AGENTS.md` or the non-empty `AGENTS.override.md`. `CODEX_HOME` overrides the folder | Codex user instructions |
+| `~/.gemini/GEMINI.md`; Antigravity also `~/.gemini/AGENTS.md` and `~/.gemini/config/` | Gemini CLI and Antigravity user instructions |
 
 `mstack platform` prints the folder each tool uses.
 
