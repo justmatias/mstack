@@ -493,3 +493,13 @@ def test_drift_reports_an_error_when_codex_config_still_runs_mstack_hook(
     results = check_drift(context(tool="codex"))
 
     assert collect_statuses(results)[("drift", "settings config.toml")] == "error"
+
+
+def test_drift_reports_an_error_when_gemini_settings_run_mstack_hook(
+    context, write_settings_file
+):
+    write_settings_file(".gemini/settings.json", "mstack hook post-edit")
+
+    results = check_drift(context(tool="gemini"))
+
+    assert collect_statuses(results)[("drift", "settings settings.json")] == "error"

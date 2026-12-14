@@ -15,6 +15,7 @@ from mstack.doctor.targets import (
     uses_claude,
     uses_codex,
     uses_cursor,
+    uses_gemini,
 )
 from mstack.render import FrontmatterError, render_combined_rules, render_rule
 
@@ -118,6 +119,8 @@ def list_settings_files(context: Context) -> list[Path]:
     if uses_codex(context.tool):
         # Setup merges Codex hooks into an inline [hooks] table when one exists.
         files += [context.codex / "hooks.json", context.codex / "config.toml"]
+    if uses_gemini(context.tool):
+        files.append(context.home / ".gemini" / "settings.json")
     return files
 
 

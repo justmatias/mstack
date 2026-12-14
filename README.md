@@ -14,7 +14,7 @@ Agents follow what they are told and what is checked. So every rule that can be 
 | `lint/` | The checks that enforce those rules (ast-grep). |
 | `skills/` | Agent skills, grouped by topic (`skills/<group>/<name>/`). Installed flat, one folder per skill. |
 | `agents/` | Optional subagent definitions ([format and install behavior](docs/setup/agent-assets.md)). |
-| `settings/` | Hook settings for Claude Code, Cursor and Codex ([format and install behavior](docs/setup/agent-assets.md)). |
+| `settings/` | Hook settings for Claude Code, Cursor, Codex and Gemini CLI ([format and install behavior](docs/setup/agent-assets.md)). |
 | `src/mstack/` | The `mstack` CLI, which installs this content and checks the machine: `doctor`, `platform`, `cleanup`, `render-rule`, `skills-check` and `rule-tests-check`. The checks run through [rulepack](https://github.com/justmatias/rulepack), which setup installs next to it. |
 
 ## Getting started
@@ -36,11 +36,11 @@ The setup skill lives in `.agents/skills/setup-mstack/`, the project skills fold
 | Claude Code | `~/.claude/skills/`, `~/.claude/agents/` | `~/.claude/rules/` | merged into `~/.claude/settings.json` |
 | Cursor | `~/.cursor/skills/`, `~/.cursor/agents/` | Cursor Settings → Rules (the skill prints them for you to paste) | merged into `~/.cursor/hooks.json` |
 | Codex | `~/.agents/skills/`, `~/.codex/agents/` | a managed block in `~/.codex/AGENTS.md` | merged into `~/.codex/hooks.json` |
-| Gemini CLI, Antigravity | `~/.agents/skills/`, `~/.gemini/config/agents/` (Antigravity) | a managed block in `~/.gemini/GEMINI.md` | none yet |
+| Gemini CLI, Antigravity | `~/.agents/skills/`, `~/.gemini/config/agents/` (Antigravity) | a managed block in `~/.gemini/GEMINI.md` | merged into `~/.gemini/settings.json` (Gemini CLI only) |
 
 Cursor uses the skills from Claude Code or Codex and the agents from Claude Code. If all three are set up, doctor warns about the two skill copies Cursor can see. Gemini CLI and Antigravity share `~/.gemini` and are one target, `gemini`; they use the same `~/.agents/skills/` copy as Codex, and doctor warns about a skill also copied into one of their own skill folders. `mstack platform` prints the tool folders, including the `CODEX_HOME` override for `~/.codex`.
 
-[Agent hooks](hooks/README.md) run checks after edits and at Claude Code and Codex stops, only in projects with `.rulepack.toml`. They run `rulepack hook`.
+[Agent hooks](hooks/README.md) run checks after edits and when Claude Code, Codex or Gemini CLI finishes a turn, only in projects with `.rulepack.toml`. They run `rulepack hook`.
 
 **2. Use the skills in your projects.** In a repo that has no checks yet, start with `rulepack init` (`--dry-run` shows the plan): it scaffolds `.rulepack.toml` and can create the checks folder with `--checks-dir lint`. Use `--pre-commit`, `--ci github` or `--poe` to add hooks, a workflow or Poe tasks.
 

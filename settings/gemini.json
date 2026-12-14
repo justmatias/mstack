@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "AfterTool": [
+      {
+        "matcher": "^(write_file|replace)$",
+        "hooks": [{ "type": "command", "command": "rulepack hook post-edit" }]
+      }
+    ],
+    "AfterAgent": [
+      {
+        "hooks": [{ "type": "command", "command": "rulepack hook stop" }]
+      }
+    ]
+  }
+}

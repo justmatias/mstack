@@ -1,7 +1,7 @@
 # Agent hooks
 
 Setup merges the fragments under [settings/](../settings/) into
-`~/.claude/settings.json`, `~/.cursor/hooks.json` or `$CODEX_HOME/hooks.json`
+`~/.claude/settings.json`, `~/.cursor/hooks.json`, `$CODEX_HOME/hooks.json` or `~/.gemini/settings.json`
 for the selected editors.
 Keep `rulepack` on the editor's PATH. The hooks run only in projects with
 `.rulepack.toml`.
@@ -17,6 +17,11 @@ Keep `rulepack` on the editor's PATH. The hooks run only in projects with
   which also catches changes made through shell commands. Review and trust the
   installed hooks through `/hooks` in the CLI or Settings → Hooks in the app.
   [Codex hooks reference](https://learn.chatgpt.com/docs/hooks)
+- Gemini CLI's `AfterTool` checks files edited by `write_file` or `replace`.
+  Findings replace the tool result sent to the model. `AfterAgent` scans changed
+  files and asks Gemini to retry with new findings. Unchanged findings do not
+  trigger another retry in the same session. [Gemini CLI hook reference](https://geminicli.com/docs/hooks/reference/)
+  Antigravity uses a separate hook format and does not load this fragment.
 
 Edit hooks skip files outside `[scan].extensions` or matching `[scan].exclude`.
 Each run has a 10-second budget. Set `[hooks].timeout` in `.rulepack.toml` to a
