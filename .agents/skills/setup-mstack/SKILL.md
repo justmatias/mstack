@@ -33,11 +33,13 @@ Ask which tools to configure: Claude Code, Cursor, Codex, Gemini CLI or Antigrav
 | Item | Claude Code | Cursor | Codex | Gemini CLI and Antigravity |
 | --- | --- | --- | --- | --- |
 | Skills (`skills/<group>/<name>/`, installed flat) | `~/.claude/skills/` | `~/.cursor/skills/`, see sharing | `~/.agents/skills/` in the home where Codex runs | `~/.agents/skills/` |
+| Antigravity skill discovery | — | — | — | `~/.gemini/config/skills.json` registers `~/.agents/skills/` |
 | Agents (`agents/<name>.md`) | `~/.claude/agents/` | `~/.cursor/agents/`, see sharing | `<codex>/agents/<name>.toml` | `~/.gemini/config/agents/` (Antigravity) |
 | Rules (`rules/<name>.mdc`) | `~/.claude/rules/<name>.md` | pasted into Cursor Settings → Rules → User Rules | a managed block in `<codex>/AGENTS.md` | a managed block in `~/.gemini/GEMINI.md` |
 
 - **Sharing:** Cursor loads the skills in `~/.claude/skills/` and `~/.agents/skills/`, so it gets its own copy only when none of Claude Code, Codex, Gemini CLI or Antigravity is selected. It uses Claude Code's agents when both are selected. Gemini CLI and Antigravity load `~/.agents/skills/` too, so they share Codex's copy. Doctor reports a duplicate a selected tool can see, including copies in `~/.gemini/skills/`, `~/.gemini/config/skills/`, `~/.gemini/antigravity/skills/` and `~/.gemini/antigravity-cli/skills/`, which can shadow the shared one.
 - **Gemini CLI and Antigravity:** the same rules block as Codex goes in `~/.gemini/GEMINI.md`, which both read ([Gemini CLI](https://geminicli.com/docs/cli/gemini-md/), [Antigravity](https://antigravity.google/docs/rules-workflows)). Agents install unchanged into Antigravity's `~/.gemini/config/agents/` ([subagents](https://antigravity.google/docs/subagents)); Gemini CLI's `~/.gemini/agents/` is not a target.
+- **Antigravity skill discovery:** register the shared `~/.agents/skills/` folder in `~/.gemini/config/skills.json` with an `entries` item whose path is `~/.agents/skills`. Antigravity reads this manifest in addition to its standard folders. If the manifest already exists, preserve its other entries and back it up before changing it; ask first if it contains user-specific edits.
 - **Codex agents:** TOML with `name` and `description` from the Markdown frontmatter and `developer_instructions` from its body; keep any upstream credit as TOML comments.
 - **Codex instructions:** use a non-empty `<codex>/AGENTS.override.md` if present, since Codex prefers it. `uv run mstack render-rule --combined <mstack>` prints the block, for Codex and for `~/.gemini/GEMINI.md`. Replace the existing block or append it after the user's text. Show malformed or duplicated markers and the proposed repair for approval first.
 
@@ -45,7 +47,7 @@ Formats and destinations: `docs/setup/agent-assets.md`.
 
 ## 2. Compare what is there
 
-Compare each item with the installed one (`diff -ru` for folders, `diff -u` for files; ignore `.DS_Store`, `__pycache__`, `.mstack-backups`). Compare rules in installed form: `uv run mstack render-rule <mstack>/rules/<name>.mdc`. Always install that output, never a hand conversion, so doctor can detect drift.
+Compare each item with the installed one (`diff -ru` for folders, `diff -u` for files; ignore `.DS_Store`, `__pycache__`, `.mstack-backups`). For Antigravity, check whether `~/.gemini/config/skills.json` has an `entries` item for `~/.agents/skills`; keep every other entry. Compare rules in installed form: `uv run mstack render-rule <mstack>/rules/<name>.mdc`. Always install that output, never a hand conversion, so doctor can detect drift.
 
 - **Missing:** install it.
 - **Same:** nothing to do.
@@ -69,6 +71,7 @@ Choices: **keep** theirs, **update** to mstack's, **replace** a similar item wit
 
 1. **CLI first.** If `mstack --version` does not match, run `uv tool install --editable <mstack> --reinstall`. If `uv` is missing, give the install command from <https://docs.astral.sh/uv/>.
 2. Apply what was approved, backing up first.
+   For Antigravity skill discovery, create `~/.gemini/config/skills.json` with `{"entries": [{"path": "~/.agents/skills"}]}` when it is missing. When it exists, merge the entry into its `entries` array without removing other paths.
 3. **Cursor rules:** print the approved rules as one plain-text block (each `description` as a heading, then the rendered text) for the user to paste into Cursor Settings → Rules → User Rules.
 4. Run `mstack doctor --tool <names,comma-separated>`. Fix every error and rerun. Mention warnings, including drift on items the user kept. Then verify the installed skills, rules and agents for each selected tool.
 

@@ -1,3 +1,4 @@
+import json
 from itertools import combinations
 from pathlib import Path
 
@@ -57,6 +58,70 @@ def validation_results(folder: Path) -> list[Result]:
         )
         for issue in errors
     ]
+
+
+def discovery_results(context: Context) -> list[Result]:
+    if "gemini" not in selected_tools(context.tool):
+        return []
+
+    manifest = context.home / ".gemini" / "config" / "skills.json"
+    shared_skills = context.home / ".agents" / "skills"
+    if manifest.is_file():
+        try:
+            configuration = json.loads(manifest.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return [
+                Result(
+                    group="skills",
+                    check="discovery",
+                    status="error",
+                    detail=f"could not read Antigravity skill manifest {manifest}",
+                    fix="review the manifest and add ~/.agents/skills to its entries",
+                )
+            ]
+        entries = (
+            configuration.get("entries", []) if isinstance(configuration, dict) else []
+        )
+        if isinstance(entries, list) and any(
+            isinstance(entry, dict)
+            and isinstance(entry.get("path"), str)
+            and resolve_manifest_path(
+                path=entry["path"],
+                home=context.home,
+                manifest_folder=manifest.parent,
+            )
+            == shared_skills.resolve()
+            for entry in entries
+        ):
+            return [
+                Result(
+                    group="skills",
+                    check="discovery",
+                    status="ok",
+                    detail=f"Antigravity discovers shared skills through {manifest}",
+                )
+            ]
+
+    return [
+        Result(
+            group="skills",
+            check="discovery",
+            status="error",
+            detail=f"{shared_skills} is not registered in {manifest}",
+            fix=REPAIR_FIX,
+        )
+    ]
+
+
+def resolve_manifest_path(*, path: str, home: Path, manifest_folder: Path) -> Path:
+    if path == "~":
+        return home.resolve()
+    if path.startswith(("~/", "~\\")):
+        return (home / path[2:]).resolve()
+    resolved = Path(path)
+    if not resolved.is_absolute():
+        resolved = manifest_folder / resolved
+    return resolved.resolve()
 
 
 class LoadedSkillFolders(StrictModel):
@@ -131,4 +196,4 @@ def check_skills_installed(context: Context) -> list[Result]:
     results = []
     for folder in skill_folders(context.tool, context.home):
         results += missing_results(context, folder) + validation_results(folder)
-    return results + duplicate_results(context)
+    return results + discovery_results(context) + duplicate_results(context)

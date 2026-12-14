@@ -7,3 +7,17 @@
 Put one Markdown file per agent in `agents/<name>.md`. Include frontmatter with `name` matching the filename and a `description` that tells the main agent when to use it. Optional Claude Code fields include `tools` and `model`.
 
 The setup skill installs agents for Claude Code, Cursor or Antigravity (`~/.gemini/config/agents/`, unchanged). Cursor can use Claude Code's agents when both tools share a home. Codex agents use TOML and are converted during setup.
+
+## Skills
+
+Gemini CLI and Antigravity share the skills in `~/.agents/skills/` with Codex. To make that shared folder discoverable to Antigravity through its global customization manifest, `setup-mstack` registers it in `~/.gemini/config/skills.json`:
+
+```json
+{
+  "entries": [
+    { "path": "~/.agents/skills" }
+  ]
+}
+```
+
+When the manifest already exists, setup preserves its other entries and backs it up before adding this path.

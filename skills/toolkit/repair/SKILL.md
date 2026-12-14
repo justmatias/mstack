@@ -32,6 +32,7 @@ Group the results by `group` and `check`, and pick the fix from this table. A re
 | `drift` / `rule codex`, `rule gemini` (error) | The checkout's combined rules do not render. Report the error | No fix |
 | `rules` / `codex`, `gemini`, `drift` / `rule codex`, `rule gemini` (warning) | Compare the block with `mstack render-rule --combined <mstack>`. Follow step 3 and the setup skill's Codex instructions for the file named in the report | Yes, for malformed markers or user edits |
 | `skills` / `duplicates` | Use the setup skill's folder choices. Back up and remove a redundant copy only if every selected tool can still load a copy and the user has approved removal of any personal edits | Yes, for personal edits |
+| `skills` / `discovery` | Ensure `~/.gemini/config/skills.json` has an `entries` item for `~/.agents/skills`; preserve existing entries and back up before editing | Yes, if the manifest already exists and needs a change |
 | `version` / `latest` | If `git -C <mstack> status --porcelain` is empty and the branch tracks `origin`, `git -C <mstack> pull --ff-only`; then reinstall the CLI and run doctor again: the drift rows that appear go through step 3. With uncommitted changes or a branch that is not the default, report it and stop | Yes: it changes the checkout |
 | `drift` / `rule <name>` (error) | The checkout's rule does not render: report it, it is a bug in the checkout | No fix |
 
@@ -48,6 +49,7 @@ For each skill, rule or agent doctor named, compare mstack's version with the in
 Always:
 
 - **Back up first**, into `<folder>/.mstack-backups/<UTC timestamp>/<name>` inside the folder the item came from, with the timestamp as `YYYYMMDD-HHMMSS`, never as `<name>.bak` next to it. A rule or an agent goes beside its folder instead, into `<its parent>/.mstack-backups/<UTC timestamp>/rules/<name>` or `.../agents/<name>`: the tools load every file under a rules or agents folder, backups included.
+- For `skills` / `discovery`, if `~/.gemini/config/skills.json` is missing, create it with the shared skills path. If it exists, preserve all other entries; ask before changing a user-edited manifest.
 - Install rules with `mstack render-rule`, never by hand, or doctor reports them as drift again.
 - Use the setup skill's folder choices for the selected tools.
 

@@ -33,9 +33,9 @@ The setup skill lives in `.agents/skills/setup-mstack/`, the project skills fold
 | Claude Code | `~/.claude/skills/`, `~/.claude/agents/` | `~/.claude/rules/` |
 | Cursor | `~/.cursor/skills/`, `~/.cursor/agents/` | Cursor Settings → Rules (the skill prints them for you to paste) |
 | Codex | `~/.agents/skills/`, `~/.codex/agents/` | a managed block in `~/.codex/AGENTS.md` |
-| Gemini CLI, Antigravity | `~/.agents/skills/`, `~/.gemini/config/agents/` (Antigravity) | a managed block in `~/.gemini/GEMINI.md` |
+| Gemini CLI, Antigravity | `~/.agents/skills/` (registered in `~/.gemini/config/skills.json` for Antigravity), `~/.gemini/config/agents/` (Antigravity) | a managed block in `~/.gemini/GEMINI.md` |
 
-Cursor uses the skills from Claude Code or Codex and the agents from Claude Code. If all three are set up, doctor warns about the two skill copies Cursor can see. Gemini CLI and Antigravity share `~/.gemini` and are one target, `gemini`; they use the same `~/.agents/skills/` copy as Codex, and doctor warns about a skill also copied into one of their own skill folders. `mstack platform` prints the tool folders, including the `CODEX_HOME` override for `~/.codex`.
+Cursor uses the skills from Claude Code or Codex and the agents from Claude Code. If all three are set up, doctor warns about the two skill copies Cursor can see. Gemini CLI and Antigravity share `~/.gemini` and are one target, `gemini`; they use the same `~/.agents/skills/` copy as Codex (with `~/.gemini/config/skills.json` registering it for Antigravity), and doctor warns about a skill also copied into one of their own skill folders. `mstack platform` prints the tool folders, including the `CODEX_HOME` override for `~/.codex`.
 
 **2. Use the skills in your projects.** Setup leaves existing editor hooks untouched. For automated checks, install [rulepack](https://github.com/justmatias/rulepack) separately.
 
