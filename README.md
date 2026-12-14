@@ -1,8 +1,6 @@
 # mstack
 
-My stack for guiding AI coding agents: the skills, rules and checks I use to steer them while they write code, kept in one place, tested and versioned like any other code.
-
-Agents follow what they are told and what is checked. So every rule that can be verified becomes an automated check (**rules as checks**), and conventions are enforced instead of re-flagged in code review.
+Skills, rules and agents for AI coding tools. Setup installs them on your machine. Doctor checks for missing, duplicate or outdated copies.
 
 **New here?** [`docs/workflow.md`](docs/workflow.md) walks through the whole workflow: setting up a machine, adopting rules as checks in a repo, and the daily loop.
 
@@ -14,8 +12,7 @@ Agents follow what they are told and what is checked. So every rule that can be 
 | `lint/` | The checks that enforce those rules (ast-grep). |
 | `skills/` | Agent skills, grouped by topic (`skills/<group>/<name>/`). Installed flat, one folder per skill. |
 | `agents/` | Optional subagent definitions ([format and install behavior](docs/setup/agent-assets.md)). |
-| `settings/` | Hook settings for Claude Code, Cursor and Codex ([format and install behavior](docs/setup/agent-assets.md)). |
-| `src/mstack/` | The `mstack` CLI, which installs this content and checks the machine: `doctor`, `platform`, `cleanup`, `render-rule`, `skills-check` and `rule-tests-check`. The checks run through [rulepack](https://github.com/justmatias/rulepack), which setup installs next to it. |
+| `src/mstack/` | [CLI reference](src/mstack/README.md) for setup, diagnostics and rule checks. |
 
 ## Getting started
 
@@ -29,20 +26,18 @@ cd mstack
 claude "set up mstack"
 ```
 
-The setup skill lives in `.agents/skills/setup-mstack/`, the project skills folder Codex, Cursor and opencode load: there, run `/setup-mstack` (`$setup-mstack` in Codex). Claude Code only loads `.claude/skills/`, so it finds the skill through `CLAUDE.md`, which imports `AGENTS.md`; ask it to *"set up mstack"*. Any other agent that reads `AGENTS.md` works the same way. The agent installs the `mstack` and `rulepack` CLIs, asks which tools you use, compares every skill, rule and setting with what you already have, shows one plan, and asks only where your own setup differs. Anything it replaces is backed up to `<folder>/.mstack-backups/<timestamp>/`, and a rule beside its rules folder, where no tool loads it.
+The setup skill lives in `.agents/skills/setup-mstack/`, the project skills folder Codex, Cursor and opencode load: there, run `/setup-mstack` (`$setup-mstack` in Codex). Claude Code only loads `.claude/skills/`, so it finds the skill through `CLAUDE.md`, which imports `AGENTS.md`; ask it to *"set up mstack"*. Any other agent that reads `AGENTS.md` works the same way. The agent installs the `mstack` CLI, asks which tools you use, compares every skill, rule and agent with what you already have, shows one plan, and asks only where your own setup differs. Anything it replaces is backed up to `<folder>/.mstack-backups/<timestamp>/`, and a rule beside its rules folder, where no tool loads it.
 
-| You use | Skills and agents go to | Rules go to | Settings |
-| --- | --- | --- | --- |
-| Claude Code | `~/.claude/skills/`, `~/.claude/agents/` | `~/.claude/rules/` | merged into `~/.claude/settings.json` |
-| Cursor | `~/.cursor/skills/`, `~/.cursor/agents/` | Cursor Settings → Rules (the skill prints them for you to paste) | merged into `~/.cursor/hooks.json` |
-| Codex | `~/.agents/skills/`, `~/.codex/agents/` | a managed block in `~/.codex/AGENTS.md` | merged into `~/.codex/hooks.json` |
-| Gemini CLI, Antigravity | `~/.agents/skills/`, `~/.gemini/config/agents/` (Antigravity) | a managed block in `~/.gemini/GEMINI.md` | none yet |
+| You use | Skills and agents go to | Rules go to |
+| --- | --- | --- |
+| Claude Code | `~/.claude/skills/`, `~/.claude/agents/` | `~/.claude/rules/` |
+| Cursor | `~/.cursor/skills/`, `~/.cursor/agents/` | Cursor Settings → Rules (the skill prints them for you to paste) |
+| Codex | `~/.agents/skills/`, `~/.codex/agents/` | a managed block in `~/.codex/AGENTS.md` |
+| Gemini CLI, Antigravity | `~/.agents/skills/`, `~/.gemini/config/agents/` (Antigravity) | a managed block in `~/.gemini/GEMINI.md` |
 
 Cursor uses the skills from Claude Code or Codex and the agents from Claude Code. If all three are set up, doctor warns about the two skill copies Cursor can see. Gemini CLI and Antigravity share `~/.gemini` and are one target, `gemini`; they use the same `~/.agents/skills/` copy as Codex, and doctor warns about a skill also copied into one of their own skill folders. `mstack platform` prints the tool folders, including the `CODEX_HOME` override for `~/.codex`.
 
-[Agent hooks](hooks/README.md) run checks after edits and at Claude Code and Codex stops, only in projects with `.rulepack.toml`. They run `rulepack hook`.
-
-**2. Use the skills in your projects.** In a repo that has no checks yet, start with `rulepack init` (`--dry-run` shows the plan): it scaffolds `.rulepack.toml` and can create the checks folder with `--checks-dir lint`. Use `--pre-commit`, `--ci github` or `--poe` to add hooks, a workflow or Poe tasks.
+**2. Use the skills in your projects.** Setup leaves existing editor hooks untouched. For automated checks, install [rulepack](https://github.com/justmatias/rulepack) separately.
 
 Skills live in five groups, which setup flattens on install:
 
@@ -99,7 +94,7 @@ Use `mstack cleanup` to preview old backups and their sizes, and `mstack cleanup
 
 ## Use the checks in another repo
 
-Linting moved to [rulepack](https://github.com/justmatias/rulepack): `rulepack lint`, its pre-commit hooks and its GitHub Action run a repo's own checks, configured in `.rulepack.toml`. Its README documents them. To run mstack's checks, declare this repo as a source, pinned to a release tag, select its packs, and lock it:
+To run mstack's checks, declare this repo as a source, pinned to a release tag, select its packs, and lock it:
 
 ```toml
 packs = ["mstack/python-core", "mstack/testing"]
@@ -110,19 +105,6 @@ ref = "vX.Y.Z"
 ```
 
 Then run `rulepack packs lock` and commit `rulepack.lock`. [`packs.toml`](packs.toml) lists each pack's checks.
-
-**Moving to rulepack `v0.7.0`:** it no longer accepts `rules_dir`, `pre_commit_config`, `[domain_check]` or `[commits]` in `.rulepack.toml`, and the agent hooks stop with a config error until they are gone. Delete them. The coverage guard moved to mstack, and `rulepack lint`, its hooks and its GitHub Action no longer run it: call `mstack coverage` in your own CI step or Makefile target, with `--rules-dir` and `--pre-commit-config` when those files are not at `.cursor/rules/` and `.pre-commit-config.yaml`. The `exceptions`, `domain-check` and `commit-msg` guards are gone, so remove any CI step that runs them and the `rulepack-commit-msg` hook.
-
-**Migrating from mstack `v6.x`:**
-
-Every repo:
-
-- Move `[scan]`, `[hooks]` and `[changed]` from `.mstack.toml` to a new `.rulepack.toml`, then delete `.mstack.toml`. Set `checks_dir` to the folder that holds your ast-grep checks and use `sgconfig.yml` for any custom ast-grep settings. Run import-linter through its own hook or CI step if you use it. A `rules_dir` or `pre_commit_config` it set becomes a `mstack coverage` flag, as above. In `.pre-commit-config.yaml`, change `repo:` to `https://github.com/justmatias/rulepack`, pin a rulepack tag and rename the hook ids rulepack still ships from `mstack-*` to `rulepack-*`, also in any `enforced-by-hook:` line of the prose rules. Remove the commit-msg hook. Replace `uses: justmatias/mstack@...` with `uses: justmatias/rulepack@...` (the `mstack-version` input becomes `rulepack-version`). Rerun the mstack setup so the agent hooks run `rulepack hook`.
-
-A repo that also selected packs (`packs = [...]`):
-
-- Change `python-core` and `testing` to `mstack/python-core` and `mstack/testing`, and drop `git`, which had no checks and is gone.
-- Add the `[sources.mstack]` block above, run `rulepack packs lock`, and commit `rulepack.lock`.
 
 ## Working on mstack
 

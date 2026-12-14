@@ -11,7 +11,7 @@ Keep `.cursor/rules/` focused on judgment guidance. Enforce checkable standards 
 
 The paths here are the defaults; a repo may move them. Run `rulepack config` to see the configured `sgconfig` (default `lint/sgconfig.yml`), and find the rules folder (default `.cursor/rules/`). Use those, and pass a non-default rules folder to `mstack coverage --rules-dir`.
 
-References: [rule format](references/rule-format.md), [authoring a check](references/authoring-a-check.md), [discovery](references/discovery.md). The guards run as `rulepack <command>` (see the authoring reference).
+References: [rule format](references/rule-format.md), [authoring a check](references/authoring-a-check.md), [discovery](references/discovery.md). Use the project's rulepack installation for linting and `mstack coverage` for prose references.
 
 ## Modes
 
@@ -72,7 +72,7 @@ Show one table, then wait for explicit approval. The user may approve a subset.
 | Rule (file:line) | Category | Action | Files |
 | --- | --- | --- | --- |
 
-In `--check` mode, print the table, write nothing, and fail if any row is not `ok`. In CI, `rulepack lint` (its `coverage` step) is the mechanical gate.
+In `--check` mode, print the table, write nothing, and fail if any row is not `ok`. Run `mstack coverage` separately from `rulepack lint` to check prose references.
 
 ## 6. Apply what was approved
 

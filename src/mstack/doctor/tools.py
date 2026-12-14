@@ -12,12 +12,12 @@ class ExternalTool(StrictModel):
 TOOLS = {
     "uv": ExternalTool(
         required=True,
-        used_by="mstack and rulepack",
+        used_by="mstack",
         link="https://docs.astral.sh/uv/",
     ),
     "git": ExternalTool(
         required=True,
-        used_by="mstack and rulepack",
+        used_by="mstack",
         link="https://git-scm.com/downloads",
     ),
     "gh": ExternalTool(
@@ -40,7 +40,7 @@ def check_tools(_context: Context) -> list[Result]:
                 group="tools",
                 check=name,
                 status="error" if tool.required else "warn",
-                detail=f"'{name}' is not on PATH ({tool.used_by} need it)",
+                detail=f"'{name}' is not on PATH (used by {tool.used_by})",
                 fix=f"install it: {tool.link}",
             )
         )
