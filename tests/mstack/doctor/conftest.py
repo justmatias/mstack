@@ -85,6 +85,11 @@ def _install_for_gemini(*, capsys, home, checkout) -> None:
     for name, source in skill_sources(checkout).items():
         shutil.copytree(source, home / ".agents" / "skills" / name)
     shutil.copytree(checkout / "agents", home / ".gemini" / "config" / "agents")
+    manifest = home / ".gemini" / "config" / "skills.json"
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text(
+        '{"entries": [{"path": "~/.agents/skills"}]}\n', encoding="utf-8"
+    )
     assert render_main(["--combined", str(checkout)]) == 0
     block = capsys.readouterr().out
     (home / ".gemini" / "GEMINI.md").write_text(

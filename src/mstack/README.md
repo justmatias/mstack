@@ -48,7 +48,7 @@ Reports the fix for each problem. `--tool` takes a comma-separated list of `clau
 | `tools` | `uv` and `git` on `PATH`; `gh` (used by `correct` and `integrate`) | error; warn for `gh` |
 | `cli` | `mstack` on `PATH` reports this version (`mstack --version`) | error |
 | `source` | the checkout exists and is a git repo; uncommitted changes | error; warn |
-| `skills` | expected folders contain every mstack skill and pass `skills-check --profile generic`. Codex, Gemini CLI and Antigravity use `~/.agents/skills/`. Cursor, and Gemini CLI with Antigravity, warn when a skill appears in more than one user skill folder they load | error; warn for duplicates |
+| `skills` | expected folders contain every mstack skill and pass `skills-check --profile generic`. Codex, Gemini CLI and Antigravity use `~/.agents/skills/`; Gemini also checks that `~/.gemini/config/skills.json` registers that shared folder for Antigravity. Cursor, and Gemini CLI with Antigravity, warn when a skill appears in more than one user skill folder they load | error; warn for duplicates |
 | `rules` | Claude Code rules exist without frontmatter. The active Codex global instructions file and `~/.gemini/GEMINI.md` each have exactly one managed block | error |
 | `drift` | skills, Claude Code, Cursor and Antigravity agents, and rendered Claude Code, Codex and Gemini rules match the checkout. For Codex and Gemini, only the text inside the managed block is compared | warn; error when the checkout's rules fail to render |
 | `version` | with `--online` only: the latest `v*` tag on the checkout's `origin` (`git ls-remote`) is not newer | warn |

@@ -325,6 +325,46 @@ def test_gemini_warns_when_antigravity_loads_a_second_copy(gemini_folder, contex
     assert "Antigravity" in duplicates[0].detail
 
 
+def test_gemini_errors_when_shared_skills_are_not_registered(gemini_folder, context):
+    manifest = gemini_folder / "config" / "skills.json"
+    assert manifest.is_file()
+    manifest.unlink()
+    assert not manifest.exists()
+
+    results = check_skills_installed(context(tool="gemini"))
+
+    discovery = [result for result in results if result.check == "discovery"]
+    assert [result.status for result in discovery] == ["error"]
+    assert str(manifest) in discovery[0].detail
+
+
+def test_gemini_discovery_passes_when_manifest_uses_home_relative_path(
+    gemini_folder, context
+):
+    manifest = gemini_folder / "config" / "skills.json"
+    manifest.write_text(
+        '{"entries": [{"path": "~/other"}, {"path": "~/.agents/skills"}]}\n',
+        encoding="utf-8",
+    )
+
+    results = check_skills_installed(context(tool="gemini"))
+
+    discovery = [result for result in results if result.check == "discovery"]
+    assert [result.status for result in discovery] == ["ok"]
+
+
+def test_gemini_errors_when_skill_manifest_is_invalid_json(gemini_folder, context):
+    manifest = gemini_folder / "config" / "skills.json"
+    assert manifest.is_file()
+    manifest.write_text("{not-json\n", encoding="utf-8")
+
+    results = check_skills_installed(context(tool="gemini"))
+
+    discovery = [result for result in results if result.check == "discovery"]
+    assert [result.status for result in discovery] == ["error"]
+    assert "could not read" in discovery[0].detail
+
+
 def test_gemini_skips_duplicates_when_no_single_surface_loads_both_folders(
     home: Path, context
 ):
