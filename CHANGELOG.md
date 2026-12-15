@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v9.10.0 (2026-12-15)
+
+### Features
+
+- **testing**: Enforce fixture-based environment patches and fake clocks
+  ([`12a288d`](https://github.com/justmatias/mstack/commit/12a288dd3277fa00c62934516d24ebfb152e0942))
+
+
 ## v9.9.1 (2026-12-14)
 
 ### Bug Fixes
