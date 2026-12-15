@@ -13,12 +13,13 @@ from tests.mstack.helpers import git, init_git_repository
 
 
 @pytest.fixture
-def home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+def home(
+    *, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, _unset_codex_home: None
+) -> Path:
     home = tmp_path / "home"
     home.mkdir()
     monkeypatch.setenv("HOME", str(home))
     monkeypatch.setenv("USERPROFILE", str(home))
-    monkeypatch.delenv("CODEX_HOME", raising=False)
     return home
 
 
