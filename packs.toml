@@ -21,9 +21,11 @@ checks = [
     "no-fixture-in-test-module",
     "no-json-body-indexing",
     "no-parametrized-test",
+    "no-real-clock-in-tests",
     "no-skip-without-reason",
     "no-sleep-in-tests",
     "no-underscore-fixture-parameter",
+    "patch-environment-in-fixtures",
     "test-module-has-only-tests",
     "test-name-has-when-condition",
 ]

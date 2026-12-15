@@ -20,4 +20,5 @@ Why: explicit dependencies show setup order. Names tell the reader what a fixtur
 - enforced-by: conftest-has-only-fixtures
 - enforced-by: no-parametrized-test
 - enforced-by: no-underscore-fixture-parameter
+- enforced-by: patch-environment-in-fixtures
 - enforcement: llm-review

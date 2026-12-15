@@ -1,0 +1,19 @@
+id: patch-environment-in-fixtures
+valid:
+  - |
+    @pytest.fixture
+    def _set_mode(monkeypatch):
+        monkeypatch.setenv("MODE", "fast")
+  - |
+    def test_item(monkeypatch):
+        monkeypatch.setattr(item, "enabled", True)
+invalid:
+  - |
+    def test_lookup(tmp_path, monkeypatch):
+        monkeypatch.setenv("PATH", str(tmp_path))
+  - |
+    def test_encoding(monkeypatch):
+        monkeypatch.setenv("PYTHONIOENCODING", "ascii")
+  - |
+    def test_default(monkeypatch):
+        monkeypatch.delenv("MODE", raising=False)

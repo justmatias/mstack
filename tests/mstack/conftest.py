@@ -11,6 +11,11 @@ RULE_FILES = sorted((REPOSITORY_ROOT / "rules").glob("*.mdc"))
 
 
 @pytest.fixture
+def _unset_codex_home(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("CODEX_HOME", raising=False)
+
+
+@pytest.fixture
 def run_mstack():
     def run(command: str, *arguments: str, working_directory: Path = REPOSITORY_ROOT):
         return run_command(

@@ -1,0 +1,17 @@
+id: patch-environment-in-fixtures
+language: python
+severity: error
+message: Move the environment patch to an action fixture in conftest.py and apply it with @pytest.mark.usefixtures.
+note: |
+  Keeping environment setup in a fixture lets tests share it and makes
+  the process settings each test requires visible above the test.
+files:
+  - "**/test_*.py"
+rule:
+  any:
+    - pattern: monkeypatch.setenv($$$)
+    - pattern: monkeypatch.delenv($$$)
+  inside:
+    kind: function_definition
+    has: {field: name, regex: "^test_"}
+    stopBy: end
