@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v9.11.0 (2026-12-16)
+
+### Features
+
+- **skills**: Simplify work items against their requirements in lean
+  ([`0a5dbd2`](https://github.com/justmatias/mstack/commit/0a5dbd24cfb3e039dcd9a66d3ef37ac336be1c89))
+
+
 ## v9.10.0 (2026-12-15)
 
 ### Features
