@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v9.13.0 (2026-12-16)
+
+### Documentation
+
+- **skills**: Tighten open-pr lead wording
+  ([`34b221c`](https://github.com/justmatias/mstack/commit/34b221c28e59ec6fc171931741b4b3a5fe8cfb42))
+
+### Features
+
+- **skills**: Lead open-pr descriptions with a plain summary
+  ([`cd5646d`](https://github.com/justmatias/mstack/commit/cd5646d06972747bb76a3147fd89a46a86958435))
+
+
 ## v9.12.0 (2026-12-16)
 
 ### Features
