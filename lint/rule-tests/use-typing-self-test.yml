@@ -1,0 +1,62 @@
+id: use-typing-self
+valid:
+  - |
+    from typing import Self
+
+    class Item:
+        def same(self) -> Self:
+            return self
+  - |
+    class Item:
+        def other(self) -> "Widget":
+            return None
+  - |
+    class Item:
+        def unioned(self) -> "Item | None":
+            return None
+  - |
+    class Item:
+        def eq(self, other: "Item") -> bool:
+            return True
+  - |
+    class Item:
+        def nested_fn(self) -> int:
+            def inner() -> "Item":
+                return self
+            return 1
+  - |
+    class Outer:
+        class Inner:
+            def parent(self) -> "Outer":
+                return None
+  - |
+    def top(value: "Item") -> "Item":
+        return value
+  - |
+    class Meta(type):
+        def create(cls) -> "Meta":
+            return cls()
+  - |
+    class AbcMeta(abc.ABCMeta):
+        def create(cls) -> "AbcMeta":
+            return cls()
+invalid:
+  # Same code as fixtures/invalid/python-signatures/enclosing_class_return.py
+  - |
+    class Item:
+        @classmethod
+        def make(cls, *, count: int) -> "Item":
+            return cls()
+  - |
+    class Item:
+        def same(self) -> "Item":
+            return self
+  - |
+    class Outer:
+        class Inner:
+            def nested(self) -> "Inner":
+                return self
+  - |
+    class Item:
+        def bare(self) -> Item:
+            return self

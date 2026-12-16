@@ -1,5 +1,5 @@
 ---
-description: Keyword-only parameters for Python functions
+description: Keyword-only parameters and Self returns for Python functions
 globs: "**/*.py"
 alwaysApply: false
 ---
@@ -7,10 +7,12 @@ alwaysApply: false
 # Python function signatures
 
 - Make all caller-supplied parameters keyword-only on new or revised internal functions with three or more parameters. Preserve signatures required by an external API, framework, or protocol.
+- When a method's return annotation names the enclosing class, use `Self`. Import it from `typing` on Python 3.11 or newer, and from `typing_extensions` before that.
 
-Why: keyword arguments make each value's role visible at the call site and prevent accidental argument swaps.
+Why: keyword arguments make each value's role visible at the call site and prevent accidental argument swaps. A return annotation that names the enclosing class types a subclass as the base; `Self` follows the subclass.
 
 The advisory check `review-keyword-only-parameters` identifies signatures to review. Check the caller's contract before changing a positional parameter.
 
 ## Checks
+- enforced-by: use-typing-self
 - enforcement: llm-review
