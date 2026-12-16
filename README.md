@@ -47,7 +47,7 @@ Skills live in five groups, which setup flattens on install:
 | `engineering/` | `diff-review`, `blast-radius`, `architect`, `improve-codebase-architecture`, `tdd`, `lean`, `lean-review`, `no-comments`, `modernize`, `research` |
 | `shipping/` | `open-pr`, `leave-pr-comments`, `review-loop`, `babysit-pr`, `full-send`, `full-stop`, `takeover`, `show-me-your-work`, `to-issues` |
 | `learning/` | `how`, `why`, `teach`, `show-me` |
-| `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff` |
+| `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff`, `rework-prompt` |
 
 | Skill | Use it to |
 | --- | --- |
@@ -83,6 +83,7 @@ Skills live in five groups, which setup flattens on install:
 | `ketchup` | Catch you up on what changed in this chat since your last message, and list every call waiting on you with a recommended pick. |
 | `grill-me` | Interview you about a plan in rounds, with a recommended answer for each question, until every decision is settled. |
 | `handoff` | Write a handoff document in the temp directory so a fresh agent can continue the work, with suggested skills and secrets redacted. |
+| `rework-prompt` | Write a self-contained prompt that tells an agent how to rework a PR against its issue: simplify it, verify it and deliver it. Targets the open PR, or a follow-up PR for a merged one. |
 | `no-comments` | Delete comments that should not exist with the `comment-sicko` subagent, fix the code that caused them, and offer to encode real constraints as types, tests or lints. |
 | `repair` | Close the gaps `mstack doctor` reports: reinstall the CLI, update drifted skills and rules with a backup, and rerun doctor until it is clean. |
 
