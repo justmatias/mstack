@@ -67,7 +67,7 @@ Skills live in five groups, which setup flattens on install:
 | `takeover` | Finish someone else's PR, branch or agent thread toward its original goal: import their commits, modernize them, verify the result, and keep their credit. |
 | `show-me-your-work` | Keep an append-only decision log for unattended work, audit it against the transcript, and have another model flag what you should look at. |
 | `to-issues` | Move Markdown specs from the repo into GitHub issues, one per spec, with a permalink to the source and dependencies as issue references, then delete the files. Also splits an issue that bundles several specs. |
-| `lean` | Solve a task with the fewest lines that fully work: reuse before writing, delete what the change makes unnecessary, shrink the diff, report the net line count. Loads on its own. |
+| `lean` | Build or simplify a change against its requirements. Reuse first, verify each cut and compare the resulting diff. Loads on its own. |
 | `lean-review` | Shrink working code without changing what it does, one tested change at a time, following the repo's rules. |
 | `modernize` | Bring an old pull request up to date and say honestly whether it should stay open: check what landed on the base since, pick MODERNIZE, REWORK or CLOSE, then rebase and push with `--force-with-lease`. |
 | `architect` | Sketch types, signatures and module boundaries before code, compare two shapes, and pick the one with the clearest ownership. |
