@@ -31,6 +31,8 @@ Open the body with one or two plain sentences on the problem, from the user's or
 ## Template
 
 ```markdown
+<one or two plain sentences: the problem, then the fix>
+
 ## Summary
 
 <diagram, diff-sketch, or tree>
@@ -51,7 +53,7 @@ Open the body with one or two plain sentences on the problem, from the user's or
 <optional: potential ramifications of merge>
 ```
 
-Skip preambles and keep prose brief. The lead sits above the template. Use the repo's own domain terms, from its glossary or docs if it has one.
+Skip preambles and keep prose brief. The lead is the first thing in the body, above `## Summary`, and has no heading of its own. It is the first thing a reviewer reads, so it states the purpose of the PR. Use the repo's own domain terms, from its glossary or docs if it has one.
 
 ## Summary
 
