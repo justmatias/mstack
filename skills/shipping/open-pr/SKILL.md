@@ -26,11 +26,13 @@ PR titles usually become commit messages, so follow the repo's title convention 
 
 ## Lead
 
-Open the body with one or two plain sentences on the problem, from the user's original request, then the solution in a line. Never lead with an inventory of what was removed or renamed. For example: "My default worktree was ignored when starting a thread on an existing worktree. Now the configured defaults always apply."
+Open the body, above `## Summary` and with no heading, with one or two plain sentences: the problem, from the user's original request, then the fix. Never lead with an inventory of what was removed or renamed. For example: "Retries ignored the configured timeout. Now the timeout always applies."
 
 ## Template
 
 ```markdown
+<one or two plain sentences: the problem, then the fix>
+
 ## Summary
 
 <diagram, diff-sketch, or tree>
@@ -51,7 +53,7 @@ Open the body with one or two plain sentences on the problem, from the user's or
 <optional: potential ramifications of merge>
 ```
 
-Skip preambles and keep prose brief. The lead sits above the template. Use the repo's own domain terms, from its glossary or docs if it has one.
+Skip filler preambles and keep prose brief. The lead is the first thing a reviewer reads, so it states the purpose of the PR. Use the repo's own domain terms, from its glossary or docs if it has one.
 
 ## Summary
 
