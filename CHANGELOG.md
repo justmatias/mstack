@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v9.14.0 (2026-12-16)
+
+### Features
+
+- **rules**: Add use-typing-self check
+  ([`70ab5d2`](https://github.com/justmatias/mstack/commit/70ab5d268d78b8a62018c36e11373b6468bf1fd5))
+
+
 ## v9.13.0 (2026-12-16)
 
 ### Documentation
