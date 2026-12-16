@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v9.12.0 (2026-12-16)
+
+### Features
+
+- **skills**: Add rework-prompt for PR rework prompts
+  ([`6e5ea15`](https://github.com/justmatias/mstack/commit/6e5ea153dbd8033b0ef6f663442a40f8b3534510))
+
+
 ## v9.11.0 (2026-12-16)
 
 ### Features
