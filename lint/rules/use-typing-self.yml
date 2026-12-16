@@ -1,0 +1,45 @@
+id: use-typing-self
+language: Python
+severity: error
+message: Use Self instead of the enclosing class name
+note: |
+  A return annotation that names the enclosing class types a subclass as the
+  base. Self follows the subclass. Import it from typing on Python 3.11 or
+  newer, and from typing_extensions before that. Self is invalid on a metaclass.
+metadata:
+  source: rules/python-function-signatures.mdc
+rule:
+  kind: function_definition
+  not:
+    inside:
+      kind: function_definition
+      stopBy:
+        kind: class_definition
+  inside:
+    stopBy:
+      kind: class_definition
+    kind: class_definition
+    has:
+      field: name
+      pattern: $NAME
+    not:
+      has:
+        field: superclasses
+        any:
+          - has:
+              kind: identifier
+              regex: "^type$"
+          - has:
+              kind: attribute
+              regex: "ABCMeta$"
+  has:
+    field: return_type
+    any:
+      - has:
+          kind: string
+          has:
+            kind: string_content
+            pattern: $NAME
+      - has:
+          kind: identifier
+          pattern: $NAME

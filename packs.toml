@@ -11,6 +11,7 @@ checks = [
     "no-parent-relative-import",
     "no-swallowed-exception",
     "no-type-checking-import",
+    "use-typing-self",
 ]
 
 [packs.testing]
