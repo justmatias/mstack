@@ -1,0 +1,16 @@
+id: no-dynamic-import
+language: Python
+severity: error
+message: Import the module with an import statement instead of __import__ or importlib.import_module
+note: |
+  Import-boundary checkers such as Import Linter read import statements, so a
+  dynamic import can cross a boundary they forbid without a finding. Where the
+  module is chosen at runtime, such as in a plugin loader, suppress this check
+  with a comment that says why.
+rule:
+  any:
+    - pattern: from importlib import import_module as $ALIAS
+    - kind: call
+      has:
+        field: function
+        regex: '^(.*\.)?(__import__|import_module)$'

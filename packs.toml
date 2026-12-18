@@ -4,6 +4,7 @@
 [packs.python-core]
 checks = [
     "no-bare-except",
+    "no-dynamic-import",
     "no-isort-off",
     "no-manual-init-boilerplate",
     "no-model-field-comment",
