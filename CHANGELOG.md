@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v9.15.0 (2026-12-18)
+
+### Features
+
+- **rules**: Flag dynamic imports that boundary checkers miss
+  ([`fa2311f`](https://github.com/justmatias/mstack/commit/fa2311fd3ecbfc49a0ab5f8566a9b25833b7c42d))
+
+
 ## v9.14.0 (2026-12-16)
 
 ### Features
