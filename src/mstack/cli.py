@@ -2,6 +2,7 @@ import argparse
 import importlib
 import logging
 import sys
+from importlib import metadata
 
 from mstack.guards.config import ConfigError
 
@@ -21,7 +22,6 @@ COMMANDS = {
 def main(argv: list[str] | None = None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
     logging.basicConfig(level=logging.INFO, format="%(message)s")
-    metadata = importlib.import_module("importlib.metadata")
     parser = argparse.ArgumentParser(
         prog="mstack",
         description=(
@@ -37,6 +37,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("command", choices=COMMANDS)
     parsed = parser.parse_args(arguments[:1])
+    # Commands load lazily, only from the modules COMMANDS lists.
+    # ast-grep-ignore: no-dynamic-import
     command = importlib.import_module(COMMANDS[parsed.command])
     try:
         return int(command.main(arguments[1:]))

@@ -1,0 +1,27 @@
+id: no-dynamic-import
+valid:
+  - |
+    import app.plugins
+  - |
+    from importlib import metadata
+  - |
+    from importlib import import_module
+  - |
+    registry.import_modules()
+invalid:
+  - |
+    __import__("app.plugins")
+  - |
+    builtins.__import__("app.plugins")
+  - |
+    importlib.import_module("app.plugins")
+  - |
+    import_module("app.plugins")
+  - |
+    loader.import_module("..plugins", package="app.core")
+  - |
+    importlib.import_module(f"app.{name}")
+  - |
+    importlib.import_module(name)
+  - |
+    from importlib import import_module as load
