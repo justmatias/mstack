@@ -1,0 +1,21 @@
+id: no-value-fixture-in-usefixtures
+language: Python
+severity: error
+message: Apply only action fixtures, named with a leading underscore, with @pytest.mark.usefixtures
+note: |
+  usefixtures discards the fixture's value, so it is for fixtures that only act.
+  Move the setup a value fixture performs into an underscore-prefixed action
+  fixture that takes the value fixture, apply that one with usefixtures, and take
+  the value fixture as a parameter where the test needs it.
+files:
+  - "**/test_*.py"
+rule:
+  kind: string
+  regex: '^[rRuUfF]?("""|''''''|"|'')[^_"'']'
+  inside:
+    kind: argument_list
+    inside:
+      kind: call
+      has:
+        field: function
+        regex: '(^|\.)usefixtures$'

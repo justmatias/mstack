@@ -13,14 +13,18 @@ from tests.mstack.helpers import git, init_git_repository
 
 
 @pytest.fixture
-def home(
-    *, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, _unset_codex_home: None
-) -> Path:
+def home(tmp_path: Path) -> Path:
     home = tmp_path / "home"
     home.mkdir()
+    return home
+
+
+@pytest.fixture
+def _patch_home(
+    *, home: Path, monkeypatch: pytest.MonkeyPatch, _unset_codex_home: None
+) -> None:
     monkeypatch.setenv("HOME", str(home))
     monkeypatch.setenv("USERPROFILE", str(home))
-    return home
 
 
 @pytest.fixture
@@ -43,8 +47,13 @@ def checkout(tmp_path: Path) -> Path:
 
 
 @pytest.fixture
-def installed_home(home: Path, checkout: Path) -> Path:
-    """What setup leaves for Claude Code: every skill and rendered rule."""
+def _install_for_claude(
+    *,
+    home: Path,
+    checkout: Path,
+    _patch_home: None,  # pylint: disable=unused-argument  # home is patched first
+) -> None:
+    """Writes what setup leaves for Claude Code: every skill and rendered rule."""
     for name, skill in skill_sources(checkout).items():
         shutil.copytree(skill, home / ".claude" / "skills" / name)
     rules = home / ".claude" / "rules"
@@ -53,11 +62,15 @@ def installed_home(home: Path, checkout: Path) -> Path:
         (rules / f"{mdc.stem}.md").write_text(
             render_rule(mdc.read_text(encoding="utf-8")), encoding="utf-8"
         )
-    return home
 
 
 @pytest.fixture
-def context(home: Path, checkout: Path):
+def context(
+    *,
+    home: Path,
+    checkout: Path,
+    _patch_home: None,  # pylint: disable=unused-argument  # home is patched first
+):
     def build(**overrides) -> Context:
         values = {"home": home, "tool": "claude", "checkout": checkout} | overrides
         return Context(**values)
@@ -66,34 +79,57 @@ def context(home: Path, checkout: Path):
 
 
 @pytest.fixture
-def codex_install(*, capsys, home, checkout, monkeypatch):
-    folder = home / "codex-profile"
-    folder.mkdir()
-    monkeypatch.setenv("CODEX_HOME", str(folder))
+def codex_folder(home: Path) -> Path:
+    return home / "codex-profile"
+
+
+@pytest.fixture
+def _install_for_codex(
+    *,
+    capsys,
+    home,
+    codex_folder,
+    checkout,
+    monkeypatch,
+    _patch_home: None,  # pylint: disable=unused-argument  # home is patched first
+) -> None:
+    codex_folder.mkdir()
+    monkeypatch.setenv("CODEX_HOME", str(codex_folder))
     for name, source in skill_sources(checkout).items():
         shutil.copytree(source, home / ".agents" / "skills" / name)
     assert render_main(["--combined", str(checkout)]) == 0
     block = capsys.readouterr().out
-    (folder / "AGENTS.md").write_text(
+    (codex_folder / "AGENTS.md").write_text(
         f"Personal guidance.\n\n{block}", encoding="utf-8"
     )
-    return folder
 
 
 @pytest.fixture
-def _install_for_gemini(*, capsys, home, checkout) -> None:
+def gemini_folder(home: Path) -> Path:
+    return home / ".gemini"
+
+
+@pytest.fixture
+def _install_for_gemini(
+    *,
+    capsys,
+    home,
+    gemini_folder,
+    checkout,
+    _patch_home: None,  # pylint: disable=unused-argument  # home is patched first
+) -> None:
     """Writes what setup leaves for Gemini CLI and Antigravity, which share ~/.gemini."""
     for name, source in skill_sources(checkout).items():
         shutil.copytree(source, home / ".agents" / "skills" / name)
-    shutil.copytree(checkout / "agents", home / ".gemini" / "config" / "agents")
-    manifest = home / ".gemini" / "config" / "skills.json"
+    shutil.copytree(checkout / "agents", gemini_folder / "config" / "agents")
+    manifest = gemini_folder / "config" / "skills.json"
     manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest.write_text(
         '{"entries": [{"path": "~/.agents/skills"}]}\n', encoding="utf-8"
     )
     assert render_main(["--combined", str(checkout)]) == 0
     block = capsys.readouterr().out
-    (home / ".gemini" / "GEMINI.md").write_text(
+    (gemini_folder / "GEMINI.md").write_text(
         f"Personal guidance.\n\n{block}", encoding="utf-8"
     )
 
@@ -101,12 +137,6 @@ def _install_for_gemini(*, capsys, home, checkout) -> None:
 @pytest.fixture(params=["codex,gemini", "cursor,gemini"])
 def tools_sharing_agents_skills(request) -> str:
     return request.param
-
-
-# Depending on _install_for_gemini makes it write the files before tests read them.
-@pytest.fixture
-def gemini_folder(_install_for_gemini, home: Path) -> Path:  # pylint: disable=unused-argument
-    return home / ".gemini"
 
 
 @pytest.fixture

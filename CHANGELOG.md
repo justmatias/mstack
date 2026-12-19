@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v9.16.0 (2026-12-19)
+
+### Bug Fixes
+
+- **rules**: Flag triple-quoted names in the usefixtures check
+  ([`585dd3d`](https://github.com/justmatias/mstack/commit/585dd3d64f7fe311e31db850eaf54710ab68848a))
+
+### Features
+
+- **rules**: Flag value fixtures applied with usefixtures
+  ([`ce1d74a`](https://github.com/justmatias/mstack/commit/ce1d74a9029f1d9870c10c9f573a6cbd3b2113a9))
+
+
 ## v9.15.0 (2026-12-18)
 
 ### Features

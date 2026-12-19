@@ -30,19 +30,18 @@ def test_doctor_reports_missing_skills_and_rules_when_nothing_is_installed(conte
     assert all(result.fix for result in results)
 
 
-@pytest.mark.usefixtures("installed_home")
+@pytest.mark.usefixtures("_install_for_claude")
 def test_doctor_passes_when_skills_and_rules_are_installed(context):
     results = check_skills_installed(context()) + check_rules(context())
 
     assert set(collect_statuses(results).values()) == {"ok"}
 
 
-def test_doctor_warns_when_both_tools_have_the_same_skill(
-    context, installed_home: Path
-):
+@pytest.mark.usefixtures("_install_for_claude")
+def test_doctor_warns_when_both_tools_have_the_same_skill(context, home: Path):
     shutil.copytree(
-        installed_home / ".claude" / "skills" / "sync",
-        installed_home / ".cursor" / "skills" / "sync",
+        home / ".claude" / "skills" / "sync",
+        home / ".cursor" / "skills" / "sync",
     )
 
     results = check_skills_installed(context(tool="both"))
@@ -50,8 +49,9 @@ def test_doctor_warns_when_both_tools_have_the_same_skill(
     assert collect_statuses(results)[("skills", "duplicates")] == "warn"
 
 
-def test_doctor_reports_an_error_when_a_skill_is_broken(context, installed_home: Path):
-    skill = installed_home / ".claude" / "skills" / "sync" / "SKILL.md"
+@pytest.mark.usefixtures("_install_for_claude")
+def test_doctor_reports_an_error_when_a_skill_is_broken(context, home: Path):
+    skill = home / ".claude" / "skills" / "sync" / "SKILL.md"
     text = skill.read_text(encoding="utf-8")
     skill.write_text(text.replace("name: sync", "name: other"), encoding="utf-8")
 
@@ -60,10 +60,9 @@ def test_doctor_reports_an_error_when_a_skill_is_broken(context, installed_home:
     assert collect_statuses(results)[("skills", "valid")] == "error"
 
 
-def test_doctor_reports_an_error_when_a_rule_keeps_its_frontmatter(
-    context, installed_home: Path
-):
-    rule = installed_home / ".claude" / "rules" / "error-handling.md"
+@pytest.mark.usefixtures("_install_for_claude")
+def test_doctor_reports_an_error_when_a_rule_keeps_its_frontmatter(context, home: Path):
+    rule = home / ".claude" / "rules" / "error-handling.md"
     text = rule.read_text(encoding="utf-8")
     rule.write_text("---\nalwaysApply: true\n---\n" + text, encoding="utf-8")
 
@@ -78,12 +77,12 @@ def test_doctor_skips_claude_rules_when_only_cursor_is_used(context):
     assert str(Path(".cursor") / "skills") in detail
 
 
-@pytest.mark.usefixtures("installed_home")
+@pytest.mark.usefixtures("_install_for_claude")
 def test_drift_passes_when_every_copy_matches_the_checkout(context):
     assert collect_drift_rows(check_drift(context())) == [("checkout", "ok")]
 
 
-@pytest.mark.usefixtures("installed_home")
+@pytest.mark.usefixtures("_install_for_claude")
 def test_drift_warns_when_the_installed_skill_was_edited(context, home: Path):
     append_line(home / ".claude" / "skills" / "sync" / "SKILL.md")
 
@@ -93,7 +92,7 @@ def test_drift_warns_when_the_installed_skill_was_edited(context, home: Path):
     assert results[0].fix
 
 
-@pytest.mark.usefixtures("installed_home")
+@pytest.mark.usefixtures("_install_for_claude")
 def test_drift_warns_when_the_checkout_skill_changed(context, checkout: Path):
     (skill_sources(checkout)["sync"] / "references" / "new.md").write_text(
         "New.\n", encoding="utf-8"
@@ -102,7 +101,7 @@ def test_drift_warns_when_the_checkout_skill_changed(context, checkout: Path):
     assert collect_drift_rows(check_drift(context())) == [("skill sync", "warn")]
 
 
-@pytest.mark.usefixtures("installed_home")
+@pytest.mark.usefixtures("_install_for_claude")
 def test_drift_warns_when_the_installed_rule_differs_from_the_rendered_one(
     context, home: Path
 ):
@@ -111,7 +110,7 @@ def test_drift_warns_when_the_installed_rule_differs_from_the_rendered_one(
     assert collect_drift_rows(check_drift(context())) == [("rule naming", "warn")]
 
 
-@pytest.mark.usefixtures("installed_home")
+@pytest.mark.usefixtures("_install_for_claude")
 def test_drift_ignores_files_when_they_are_backups_or_caches(context, home: Path):
     skill = home / ".claude" / "skills" / "sync"
     (skill / "__pycache__").mkdir()
@@ -121,7 +120,7 @@ def test_drift_ignores_files_when_they_are_backups_or_caches(context, home: Path
     assert collect_drift_rows(check_drift(context())) == [("checkout", "ok")]
 
 
-@pytest.mark.usefixtures("installed_home")
+@pytest.mark.usefixtures("_install_for_claude")
 def test_drift_reports_an_error_when_a_backup_sits_inside_the_agents_folder(
     context, home: Path
 ):
@@ -132,7 +131,7 @@ def test_drift_reports_an_error_when_a_backup_sits_inside_the_agents_folder(
     assert collect_drift_rows(check_drift(context())) == [("backups agents", "error")]
 
 
-@pytest.mark.usefixtures("installed_home")
+@pytest.mark.usefixtures("_install_for_claude")
 def test_drift_warns_when_the_installed_agent_differs(
     *, context, checkout: Path, home: Path
 ):
@@ -192,8 +191,9 @@ def test_cli_check_fails_when_mstack_on_path_has_another_version(
     assert "0.0.1" in results[0].detail
 
 
+@pytest.mark.usefixtures("_install_for_codex")
 def test_codex_doctor_passes_when_the_shared_skills_and_block_match(
-    *, codex_install, capsys, checkout, monkeypatch
+    *, codex_folder, capsys, checkout, monkeypatch
 ):
     monkeypatch.setattr(
         mstack.doctor, "CHECKS", [check_skills_installed, check_rules, check_drift]
@@ -204,16 +204,17 @@ def test_codex_doctor_passes_when_the_shared_skills_and_block_match(
     assert exit_code == 0, report
     assert report["tool"] == "codex"
     assert all(result["status"] == "ok" for result in report["results"])
-    text = (codex_install / "AGENTS.md").read_text(encoding="utf-8")
+    text = (codex_folder / "AGENTS.md").read_text(encoding="utf-8")
     assert "Explain recovery decisions." in text
     assert "Applies to files matching" in text
     assert "## Checks" not in text
 
 
+@pytest.mark.usefixtures("_install_for_codex")
 def test_codex_rules_reports_a_missing_block_when_an_override_takes_precedence(
-    codex_install, context
+    codex_folder, context
 ):
-    override = codex_install / "AGENTS.override.md"
+    override = codex_folder / "AGENTS.override.md"
     override.write_text("Temporary guidance.\n", encoding="utf-8")
 
     results = check_rules(context(tool="codex"))
@@ -222,8 +223,9 @@ def test_codex_rules_reports_a_missing_block_when_an_override_takes_precedence(
     assert str(override) in results[0].detail
 
 
-def test_codex_rule_drift_warns_when_the_managed_block_differs(codex_install, context):
-    path = codex_install / "AGENTS.md"
+@pytest.mark.usefixtures("_install_for_codex")
+def test_codex_rule_drift_warns_when_the_managed_block_differs(codex_folder, context):
+    path = codex_folder / "AGENTS.md"
     text = path.read_text(encoding="utf-8")
     path.write_text(
         text.replace("Explain recovery decisions.", "Edited guidance."),
@@ -235,7 +237,7 @@ def test_codex_rule_drift_warns_when_the_managed_block_differs(codex_install, co
     ]
 
 
-@pytest.mark.usefixtures("codex_install")
+@pytest.mark.usefixtures("_install_for_codex")
 def test_cursor_shares_the_codex_skills_when_home_matches(context):
     results = check_skills_installed(context(tool="cursor,codex"))
 
@@ -244,13 +246,14 @@ def test_cursor_shares_the_codex_skills_when_home_matches(context):
     ]
 
 
-@pytest.mark.usefixtures("codex_install", "installed_home")
+@pytest.mark.usefixtures("_install_for_codex", "_install_for_claude")
 def test_cursor_warns_when_required_claude_and_codex_copies_overlap(context):
     results = check_skills_installed(context(tool="claude,cursor,codex"))
 
     assert collect_statuses(results)[("skills", "duplicates")] == "warn"
 
 
+@pytest.mark.usefixtures("_install_for_gemini")
 def test_gemini_doctor_passes_when_the_shared_skills_block_and_agents_match(
     *, gemini_folder, capsys, checkout, monkeypatch
 ):
@@ -267,6 +270,7 @@ def test_gemini_doctor_passes_when_the_shared_skills_block_and_agents_match(
     assert f"mstack rules in {gemini_folder / 'GEMINI.md'}" in details
 
 
+@pytest.mark.usefixtures("_install_for_gemini")
 def test_gemini_rules_reports_an_error_when_the_managed_block_is_missing(
     gemini_folder, context
 ):
@@ -278,6 +282,7 @@ def test_gemini_rules_reports_an_error_when_the_managed_block_is_missing(
     assert str(gemini_folder / "GEMINI.md") in results[0].detail
 
 
+@pytest.mark.usefixtures("_install_for_gemini")
 def test_gemini_drift_warns_when_the_managed_block_differs(gemini_folder, context):
     path = gemini_folder / "GEMINI.md"
     text = path.read_text(encoding="utf-8")
@@ -291,6 +296,7 @@ def test_gemini_drift_warns_when_the_managed_block_differs(gemini_folder, contex
     ]
 
 
+@pytest.mark.usefixtures("_install_for_gemini")
 def test_gemini_drift_warns_when_the_antigravity_agent_differs(gemini_folder, context):
     append_line(gemini_folder / "config" / "agents" / "comment-sicko.md")
 
@@ -312,6 +318,7 @@ def test_gemini_uses_one_skills_copy_when_another_shared_tool_is_selected(
     assert str(home / ".agents" / "skills") in installed.detail
 
 
+@pytest.mark.usefixtures("_install_for_gemini")
 def test_gemini_warns_when_antigravity_loads_a_second_copy(gemini_folder, context):
     shutil.copytree(
         gemini_folder.parent / ".agents" / "skills" / "sync",
@@ -325,6 +332,7 @@ def test_gemini_warns_when_antigravity_loads_a_second_copy(gemini_folder, contex
     assert "Antigravity" in duplicates[0].detail
 
 
+@pytest.mark.usefixtures("_install_for_gemini")
 def test_gemini_errors_when_shared_skills_are_not_registered(gemini_folder, context):
     manifest = gemini_folder / "config" / "skills.json"
     assert manifest.is_file()
@@ -338,6 +346,7 @@ def test_gemini_errors_when_shared_skills_are_not_registered(gemini_folder, cont
     assert str(manifest) in discovery[0].detail
 
 
+@pytest.mark.usefixtures("_install_for_gemini")
 def test_gemini_discovery_passes_when_manifest_uses_home_relative_path(
     gemini_folder, context
 ):
@@ -353,6 +362,7 @@ def test_gemini_discovery_passes_when_manifest_uses_home_relative_path(
     assert [result.status for result in discovery] == ["ok"]
 
 
+@pytest.mark.usefixtures("_install_for_gemini")
 def test_gemini_errors_when_skill_manifest_is_invalid_json(gemini_folder, context):
     manifest = gemini_folder / "config" / "skills.json"
     assert manifest.is_file()
@@ -378,7 +388,7 @@ def test_gemini_skips_duplicates_when_no_single_surface_loads_both_folders(
     assert ("skills", "duplicates") not in collect_statuses(results)
 
 
-@pytest.mark.usefixtures("home")
+@pytest.mark.usefixtures("_patch_home")
 def test_json_report_and_exit_code_when_nothing_is_installed(capsys, checkout: Path):
     exit_code, report = run_doctor(capsys, "--checkout", str(checkout))
 
@@ -390,7 +400,7 @@ def test_json_report_and_exit_code_when_nothing_is_installed(capsys, checkout: P
     }
 
 
-@pytest.mark.usefixtures("installed_home")
+@pytest.mark.usefixtures("_install_for_claude")
 def test_doctor_exits_zero_when_setup_is_complete(
     *, capsys, checkout: Path, monkeypatch
 ):
@@ -407,6 +417,7 @@ def test_doctor_exits_zero_when_setup_is_complete(
     assert report["ok"]
 
 
+@pytest.mark.usefixtures("_patch_home")
 def test_doctor_picks_the_tool_when_only_its_folders_exist(
     *, capsys, checkout: Path, home: Path
 ):
@@ -417,6 +428,7 @@ def test_doctor_picks_the_tool_when_only_its_folders_exist(
     assert report["tool"] == "cursor"
 
 
+@pytest.mark.usefixtures("_patch_home")
 def test_doctor_picks_gemini_when_its_folder_exists(
     *, capsys, checkout: Path, home: Path
 ):

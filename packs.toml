@@ -27,6 +27,7 @@ checks = [
     "no-skip-without-reason",
     "no-sleep-in-tests",
     "no-underscore-fixture-parameter",
+    "no-value-fixture-in-usefixtures",
     "patch-environment-in-fixtures",
     "test-module-has-only-tests",
     "test-name-has-when-condition",
