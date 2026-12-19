@@ -1,0 +1,33 @@
+id: no-value-fixture-in-usefixtures
+valid:
+  - |
+    @pytest.mark.usefixtures("_seed_database")
+    def test_items_are_listed(store):
+        assert store.list()
+  - |
+    pytestmark = pytest.mark.usefixtures("_seed_database", "_freeze_settings")
+  # Near miss: a value fixture taken as a parameter is fine.
+  - |
+    @pytest.mark.usefixtures("_write_target")
+    def test_target_is_read(target):
+        assert target.read_text()
+  # Near miss: other marks take value names.
+  - |
+    @pytest.mark.parametrize("quantity", [1, 2])
+    def test_total_is_positive(quantity):
+        assert quantity > 0
+invalid:
+  - |
+    @pytest.mark.usefixtures("seeded_store")
+    def test_items_are_listed():
+        assert True
+  - |
+    @pytest.mark.usefixtures("_seed_database", "target")
+    def test_items_are_listed():
+        assert True
+  - |
+    pytestmark = pytest.mark.usefixtures("target")
+  - |
+    @mark.usefixtures('target')
+    def test_items_are_listed():
+        assert True
