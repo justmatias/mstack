@@ -28,6 +28,10 @@ invalid:
   - |
     pytestmark = pytest.mark.usefixtures("target")
   - |
+    @pytest.mark.usefixtures("""target""")
+    def test_items_are_listed():
+        assert True
+  - |
     @mark.usefixtures('target')
     def test_items_are_listed():
         assert True

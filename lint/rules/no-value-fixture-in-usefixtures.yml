@@ -9,10 +9,9 @@ note: |
   the value fixture as a parameter where the test needs it.
 files:
   - "**/test_*.py"
-  - "**/conftest.py"
 rule:
   kind: string
-  regex: '^[rRuU]?["''][^_"'']'
+  regex: '^[rRuUfF]?("""|''''''|"|'')[^_"'']'
   inside:
     kind: argument_list
     inside:
