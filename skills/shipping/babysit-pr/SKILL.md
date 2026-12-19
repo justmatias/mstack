@@ -34,7 +34,6 @@ When an event needs no action, end the turn without a message. Never post or say
 
 - Act only on checks and comments newer than the latest push.
 - Verify every bot finding against the source before changing code. Fix real findings and CI failures, tell repository failures from infrastructure flakes, and rerun a flake once before calling it one.
-- When a finding is not worth addressing, reply with a written reason and resolve the thread. Post every comment on the user's behalf with [leave-pr-comments](../leave-pr-comments/SKILL.md).
 - If the repo keeps rules for its review bots (a folder of bot instructions), read them before replying to that bot's findings: its findings cite them.
 - Advisory bots (those that only comment and gate nothing) get the same checking as any finding, but never wait for them and never hold a merge for them.
 

@@ -45,7 +45,6 @@ Skills live in five groups, which setup flattens on install:
 | --- | --- |
 | `toolkit/` | `sync`, `reflect`, `correct`, `integrate`, `repair` |
 | `engineering/` | `diff-review`, `blast-radius`, `architect`, `improve-codebase-architecture`, `tdd`, `lean`, `lean-review`, `no-comments`, `modernize`, `research` |
-| `shipping/` | `open-pr`, `leave-pr-comments`, `review-loop`, `babysit-pr`, `full-send`, `full-stop`, `takeover`, `show-me-your-work`, `to-issues` |
 | `learning/` | `how`, `why`, `teach`, `show-me` |
 | `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff`, `rework-prompt` |
 
@@ -59,7 +58,6 @@ Skills live in five groups, which setup flattens on install:
 | `improve-codebase-architecture` | Find architectural friction, compare refactoring candidates in a visual report, and explore a selected candidate. |
 | `blast-radius` | Find what a change could break outside its diff, and prove the one fact its safety rests on by running real code. |
 | `open-pr` | Open a pull request that is fast to review: problem-first title and body, a visual summary, before and after evidence, and a merge-danger note (one-way or two-way door, blast radius). |
-| `leave-pr-comments` | Leave comments on GitHub that say an agent wrote them on the user's behalf (a note callout naming the model and the user), written conclusion-first, checked for secrets, previewed, and verified after posting. |
 | `review-loop` | Loop an independent reviewer over a change: pick the reviewer from the agents and CLIs available, answer each finding with the smallest fix or evidence-backed pushback, and stop on approval, a stuck dispute or a 3-round budget. |
 | `babysit-pr` | Watch a pull request through CI and review with one watcher, verify each bot finding before acting, keep the PR small, and rebase when the base moves. |
 | `full-send` | Take a task to a merged PR unattended: prove the change, run the review loop, open and babysit the PR, merge once the gate passes. Only when you say "full send". |
