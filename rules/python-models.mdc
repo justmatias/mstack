@@ -10,10 +10,12 @@ alwaysApply: false
 - Describe a model field with a brief `Field(description=...)` on the attribute, not a `#` comment above it.
 - Prefer a type with named fields when returning related values with distinct meanings. Keep tuples for naturally positional values or when an API requires them.
 - Construct a simple model at the call site when a helper would only forward constructor arguments. Use a named method for a meaningful state transition or a factory that owns construction policy.
+- Prefer a dataclass over an explicit initializer that only copies arguments into fields. Keep the initializer when it validates, transforms, derives, or otherwise prepares field values.
 
 Why: Pydantic gives models consistent validation, serialization, and errors. Named fields let callers use returned values without memorizing their positions. A field description stays attached to the field and shows up in the JSON schema and editor hovers; a comment above the attribute is visible only in the source.
 
 ## Checks
 - enforced-by: no-manual-init-boilerplate
 - enforced-by: no-model-field-comment
+- enforced-by: review-dataclass-initializer
 - enforcement: llm-review

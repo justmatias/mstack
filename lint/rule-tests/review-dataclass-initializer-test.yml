@@ -1,0 +1,20 @@
+id: review-dataclass-initializer
+valid:
+  - |
+    class Config:
+        def __init__(self, *, name: str, enabled: bool) -> None:
+            if not name:
+                raise ValueError("name is required")
+            self.name = name
+            self.enabled = enabled
+  - |
+    class Config:
+        def __init__(self, *, name: str, enabled: bool) -> None:
+            self.name = name.strip()
+            self.enabled = enabled
+invalid:
+  - |
+    class Config:
+        def __init__(self, *, name: str, enabled: bool) -> None:
+            self.name = name
+            self.enabled = enabled
