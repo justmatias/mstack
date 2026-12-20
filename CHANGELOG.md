@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v9.18.0 (2026-12-20)
+
+### Features
+
+- **rules**: Review dataclass initializer boilerplate
+  ([`cdafa95`](https://github.com/justmatias/mstack/commit/cdafa95d2c6639704366dd202c9d8ecf8eec4539))
+
+
 ## v9.17.0 (2026-12-19)
 
 ### Features
