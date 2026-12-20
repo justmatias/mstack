@@ -1,0 +1,10 @@
+id: review-dataclass-initializer
+language: Python
+severity: warning
+message: "Could a keyword-only dataclass replace this initializer while preserving the class contract?"
+note: Keep explicit initializers when they validate, transform, derive, or otherwise prepare field values.
+rule:
+  pattern: |
+    def __init__(self, *, $FIRST: $FIRST_TYPE, $SECOND: $SECOND_TYPE) -> None:
+        self.$FIRST = $FIRST
+        self.$SECOND = $SECOND
