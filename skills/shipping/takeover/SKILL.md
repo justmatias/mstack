@@ -23,8 +23,6 @@ Use [modernize](../modernize/SKILL.md) to update the continuation against its in
 
 Independently verify the original failure and realistic workflows, following repository guidance and permissions. Green mocked tests do not prove the user experience works. State what remains unverified.
 
-When the requested finish includes a PR, use [open-pr](../open-pr/SKILL.md) to file or update it, then [babysit-pr](../babysit-pr/SKILL.md) rather than stopping at creation. Use [leave-pr-comments](../leave-pr-comments/SKILL.md) for replies. Merge the original PR only when authorized.
 
-Once a replacement PR is ready to merge or has merged, recheck the original. Leave it open if the replacement misses any of its work. If the original is still open and fully superseded, ask for permission to comment and close unless already authorized. Only with permission, use [leave-pr-comments](../leave-pr-comments/SKILL.md) to thank the contributors and link the replacement, then close the original as superseded. On retry, reuse an existing handoff comment.
 
 Report what you inherited, what you changed, how you verified it, how credit was preserved, the status of the original PR, and any remaining decision.

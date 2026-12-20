@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v9.17.0 (2026-12-19)
+
+### Features
+
+- **skills**: Remove leave-pr-comments skill
+  ([`14b966a`](https://github.com/justmatias/mstack/commit/14b966aeb5daf1dcc665c027cb9ea0807c12e1c8))
+
+
 ## v9.16.0 (2026-12-19)
 
 ### Bug Fixes
