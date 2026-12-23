@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v9.19.0 (2026-12-23)
+
+### Features
+
+- **skills**: Add to-questionnaire and codebase-design
+  ([`05fa057`](https://github.com/justmatias/mstack/commit/05fa0573084bfffc299b3f957ca65932b97353f3))
+
+
 ## v9.18.0 (2026-12-20)
 
 ### Features
