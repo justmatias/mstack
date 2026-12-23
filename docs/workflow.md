@@ -73,6 +73,33 @@ flowchart TD
 4. **Review.** `/diff-review <base>` reviews the diff on two separate axes: **Standards** (the repo's rules, above all the `llm-review` ones no check covers, plus a baseline of code smells) and **Spec** (does it do what the issue or spec asked?).
 5. **Simplify, if needed.** `/lean-review` makes working code smaller without changing what it does, one tested change at a time.
 
+### Ship an issue or a spec
+
+`/ship <issue or spec.md>` runs this loop for you, from the source to a pull request ready to merge. The [README](../README.md#from-an-issue-to-a-pull-request) has the diagram. It never merges.
+
+| | Lite (default) | Full |
+| --- | --- | --- |
+| Asks you | Only decisions that change the result | Every open decision |
+| You approve the brief | Only when it asked something | Always |
+| Design with `architect` | No | When the change crosses modules |
+| Independent review | 1 round | Up to 3 rounds, 5 for sensitive changes |
+
+A run switches to full on its own when the change is high risk or when a lite review finds a blocker. In Claude Code, run it from an Opus session: Opus leads and reviews, Sonnet builds and Haiku explores.
+
+To change the defaults for a repository, add this section to its `AGENTS.md` or `CLAUDE.md`. Every line is optional:
+
+```markdown
+## Ship
+
+- mode: full
+- verify: `uv run poe lint` and `uv run poe test`
+- high risk: `src/billing/`
+- skip: rulepack
+- models: builder opus
+```
+
+AEL runs when `.ael/` holds specs, rulepack when `.rulepack.toml` exists, and CI when the repository runs checks on pull requests. A step that does not apply is left out and named in the report. A step that applies but whose tool is missing stops the run.
+
 ### When an agent gets something wrong
 
 | Situation | Run | Result |
