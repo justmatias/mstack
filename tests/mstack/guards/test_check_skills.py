@@ -36,6 +36,17 @@ def test_skill_check_fails_when_skill_is_invalid(
     assert expected_problem in completed.stderr
 
 
+def test_skill_check_passes_when_skill_sets_model_and_effort(
+    run_mstack, skills_sandbox: Path, edit_skill
+):
+    edit_skill("sync/SKILL.md", "name: sync", "name: sync\nmodel: opus\neffort: medium")
+
+    completed = run_mstack("skills-check", str(skills_sandbox), "--json")
+
+    assert completed.returncode == 0, completed.stderr
+    assert json.loads(completed.stdout)["issues"] == []
+
+
 def test_credit_check_fails_when_credit_is_incomplete(
     run_mstack,
     skills_sandbox: Path,
