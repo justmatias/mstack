@@ -36,7 +36,7 @@ Rules about *how* to test (the right command, fixture or check) still apply. If 
 5. **Babysit it** with [babysit-pr](../babysit-pr/SKILL.md). Prove each fix before pushing it.
 6. **Merge** when the merge gate passes.
 7. **Clean up** the branch once GitHub reports the PR merged.
-8. **Report:** the PR link, the merge commit, your proof, and each decision you made for the user.
+8. **Report:** the PR link, the merge commit, your proof, and each decision you made for the user. Keep those decisions in a [`show-me-your-work`](../show-me-your-work/SKILL.md) log.
 
 Stay active from step 1 to step 8. Nobody will prompt you again, so while checks or bots are pending, wait with babysit-pr's watcher instead of ending the turn.
 

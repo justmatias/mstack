@@ -1,13 +1,13 @@
 ---
 name: sync
-description: "Sync the team's prose rules (.cursor/rules, AGENTS.md, CLAUDE.md, copilot instructions) with their automated checks in lint-rules/ (ast-grep, import-linter), in both directions. Use when the user says sync the rules, sync, after editing .cursor/rules, when a rule has no check, when adopting rules-as-checks in an existing repo, or with --check in CI."
+description: "Sync the team's prose rules (.cursor/rules, AGENTS.md, CLAUDE.md, copilot instructions) with their automated checks (ast-grep, import-linter), in both directions. Use when the user says sync the rules, sync, after editing .cursor/rules, when a rule has no check, when adopting rules-as-checks in an existing repo, or with --check in CI."
 ---
 
 # Sync rules
 
 **Practices, not domain**: extract coding practices only, never business names, rules, values, URLs or verbatim repo code. Details: [references/principles.md](references/principles.md).
 
-Keep `.cursor/rules/` focused on judgment guidance. Enforce checkable standards with existing linters or checks in `lint-rules/`. Remove prose a check already enforces. Checks can stand alone. Verify any links either side declares.
+Keep the rules folder focused on judgment guidance. Enforce checkable standards with existing linters or the repo's configured checks. Remove prose a check already enforces. Checks can stand alone. Verify any links either side declares.
 
 The paths here are the defaults; a repo may move them. Run `rulepack config` to see the configured `sgconfig` (default `lint/sgconfig.yml`), and find the rules folder (default `.cursor/rules/`). Use those, and pass a non-default rules folder to `mstack coverage --rules-dir`.
 
@@ -17,7 +17,7 @@ References: [rule format](references/rule-format.md), [authoring a check](refere
 
 | Invocation | Scope | Writes |
 | --- | --- | --- |
-| `sync` | The current repo's rules ↔ `lint-rules/` | After approval |
+| `sync` | The current repo's rules and configured checks | After approval |
 | `sync --check` | Same | Nothing. Exits non-zero (or reports failure) if there is drift. |
 
 ## 1. Discover
@@ -26,7 +26,7 @@ Follow [discovery.md](references/discovery.md). By default read only repo rules:
 
 Run `rulepack packs list` before proposing a check. It reads every declared source, so a git source that is not in `rulepack.lock` yet fails with a message to run `rulepack packs lock`: propose locking it first, with the user's approval, then list again. In `--check` mode, report the unlocked source and write nothing. When a pack from a source the repo declares already covers the rule, propose selecting it in `.rulepack.toml` (`packs = ["<source>/<pack>"]`, then `rulepack packs lock`) instead of copying its check. mstack's own packs come from `[sources.mstack]`. Create local checks only for gaps.
 
-If the repo needs local checks and has no checks layout (no `.rulepack.toml` and no sgconfig), propose `rulepack init` and show its `--dry-run` plan, as in [authoring-a-check.md](references/authoring-a-check.md#adopting-in-a-repo-with-no-lint-rules).
+If the repo needs local checks and has no checks layout (no `.rulepack.toml` and no sgconfig), propose `rulepack init` and show its `--dry-run` plan, as in [authoring-a-check.md](references/authoring-a-check.md#adopting-in-a-repo-with-no-checks-layout).
 
 ## 2. Inventory
 
@@ -52,7 +52,7 @@ Run the mechanical part:
 mstack coverage --json
 ```
 
-It reports `missing-checks-section`, `unknown-check`, `unknown-hook` (an `enforced-by-hook:` id that `.pre-commit-config.yaml` does not configure), `missing-source` and `unlisted-check`. Then compare semantically: for each rule with checks, read the YAML and its tests and decide whether they still enforce what the prose says. Put every rule in one category:
+Let `mstack coverage --json` name the mechanical issues, including `credit` and `invalid-frontmatter`. Then compare semantically: for each rule with checks, read the YAML and its tests and decide whether they still enforce what the prose says. Put every rule in one category:
 
 | Category | Meaning |
 | --- | --- |
@@ -76,7 +76,7 @@ In `--check` mode, print the table, write nothing, and fail if any row is not `o
 
 ## 6. Apply what was approved
 
-- `new` covered by a pack: add the pack to `packs` in `.rulepack.toml` if it is not selected yet, run `rulepack packs lock` when the source is a new git source, and add `- enforced-by: <pack check id>` to the rule's Checks section. Write no local check.
+- `new` covered by a pack: add the pack to `packs` in `.rulepack.toml` if it is not selected yet, run `rulepack packs lock` when the source is a new git source, and write no local check. Add `- enforced-by: <pack check id>` only when `mstack coverage` can see that id. Today coverage reads local YAML and import-linter contracts, not pack checks.
 - `new`, `stale` otherwise: follow [authoring-a-check.md](references/authoring-a-check.md) end to end, including the synthetic invalid case and the full-scan cleanup before enabling the check.
 - `broken-link`: repair a link that connects distinct guidance to a check. Otherwise remove the link and keep the standalone check.
 - `duplicate`: remove the repeated prose. Use the existing linter when it covers the standard.

@@ -15,7 +15,7 @@ Catch the user up on what changed in this chat since the last message they wrote
 
 This is not [`handoff`](../handoff/SKILL.md), which writes a brief for another agent.
 
-Use [`bro`](../bro/SKILL.md)'s voice: plain words, short sentences, no jargon, like one person catching up another. Say what changed for the user, not how you did it: "the tests pass", not "CI is green". Leave out hashes, file paths, commands, build numbers and test counts unless the user needs one to act. Call each PR, branch or agent by a name the user would know, not a label you invented. If a fact needs context to make sense, give the context or leave the fact out.
+Write the reply through [`bro`](../bro/SKILL.md). Say what changed for the user, not how you did it. Leave out hashes, file paths, commands, build numbers and test counts unless the user needs one to act. Call each PR, branch or agent by a name the user would know, not a label you invented. If a fact needs context to make sense, give the context or leave the fact out.
 
 ## Gather what changed
 

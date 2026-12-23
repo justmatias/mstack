@@ -11,7 +11,7 @@ metadata:
 
 # Architect
 
-Design the shape of a change before any code exists, so the code has one obvious place to go.
+Design the shape of a change before any code exists, so the code has one obvious place to go. Use the vocabulary in [`codebase-design`](../codebase-design/SKILL.md) when the change is about module depth, seams, or interfaces.
 
 1. **Trace what it touches.** Read every module, type and caller the change reaches, using [`how`](../how/SKILL.md) when an area is unfamiliar. Write down where each piece of state the change reads or writes lives today.
 2. **Sketch two different shapes.** Two shapes that differ in where state lives or where a boundary falls, not two spellings of one idea. Each sketch lists the types, the function signatures and which module owns what. Leave the bodies empty.

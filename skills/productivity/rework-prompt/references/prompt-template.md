@@ -12,7 +12,7 @@ Rework the implementation in {{PR URL}} against {{issue URL}}.
 
 **The goal is the smallest, clearest implementation that satisfies every acceptance criterion.** Reduce added lines of code, cognitive complexity and unnecessary abstractions while preserving the required behavior.
 
-Follow the repository's `AGENTS.md` and the review skills that apply.
+Follow the repository's `AGENTS.md` and the `lean` skill: smallest change that keeps every acceptance criterion.
 
 ## 1. Understand the requirements
 
@@ -22,7 +22,7 @@ Follow the repository's `AGENTS.md` and the review skills that apply.
 
 ## 2. Simplify
 
-Delete unnecessary abstractions, duplicated logic, unused state, speculative options and comments that explain complicated code. Prefer a simpler algorithm or data flow to shorter syntax. Reuse existing repository functionality where it fits.
+Apply `lean` to this change.
 
 ## 3. Preserve required behavior
 
@@ -36,7 +36,7 @@ Delete unnecessary abstractions, duplicated logic, unused state, speculative opt
 
 ## 5. Iterate
 
-After each pass, ask whether the code can be deleted, whether it can do the same with fewer parts and whether an existing function already does it. Stop when a further cut would cost clarity, correctness or meaningful test coverage.
+Keep applying `lean` until a further cut would cost clarity, correctness or meaningful test coverage.
 
 ## 6. Deliverable
 

@@ -1,6 +1,6 @@
 # Rule format
 
-Use prose in `.cursor/rules/*.mdc` for guidance that checks leave open. Automate standards with a configured linter, ast-grep YAML in `lint-rules/rules/`, or import-linter contracts in `.importlinter`. A check can stand alone.
+Use prose in `.cursor/rules/*.mdc` for guidance that checks leave open. Automate standards with a configured linter, ast-grep YAML under the configured checks folder, or import-linter contracts in `.importlinter`. A check can stand alone.
 
 ## The `.mdc` file
 

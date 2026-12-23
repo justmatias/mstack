@@ -43,7 +43,7 @@ Skills live in five groups, which setup flattens on install:
 
 | Group | Skills |
 | --- | --- |
-| `toolkit/` | `sync`, `reflect`, `correct`, `integrate`, `repair` |
+| `toolkit/` | `sync`, `reflect`, `correct`, `integrate`, `repair`, `agent-text-audit` |
 | `engineering/` | `diff-review`, `blast-radius`, `architect`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `lean`, `lean-review`, `no-comments`, `modernize`, `research` |
 | `learning/` | `how`, `why`, `teach`, `show-me` |
 | `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff`, `rework-prompt`, `to-questionnaire` |
@@ -54,6 +54,7 @@ Skills live in five groups, which setup flattens on install:
 | `reflect` | Turn the corrections and preferences from the current session into rules and checks. |
 | `correct` | Find the mistakes that keep repeating in a repo and make each one impossible. |
 | `integrate` | Bring skills or rules from a GitHub URL into `skills/` or `rules/`, merged into what already exists, with their license, credit and a check for each rule. |
+| `agent-text-audit` | Audit agent-facing instructions, then keep, check, or drop each piece of guidance. |
 | `diff-review` | Review a diff on two axes: the repo's rules (above all the `llm-review` ones no check covers) and the spec it was built from. |
 | `improve-codebase-architecture` | Find architectural friction, compare refactoring candidates in a visual report, and explore a selected candidate. |
 | `blast-radius` | Find what a change could break outside its diff, and prove the one fact its safety rests on by running real code. |

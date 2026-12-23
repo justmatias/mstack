@@ -27,9 +27,9 @@ git ls-files '.cursor/rules/**' .cursorrules AGENTS.md CLAUDE.md GEMINI.md '.cla
 
 | Source | What it holds |
 | --- | --- |
-| `lint-rules/sgconfig.yml` (the configured `sgconfig`) | `ruleDirs` and `testConfigs`, relative to the config file. |
-| `lint-rules/rules/*.yml` | One ast-grep rule per file, with an optional `metadata.source` link. |
-| `lint-rules/rule-tests/*-test.yml` | `valid` / `invalid` cases. |
+| the configured `sgconfig` | `ruleDirs` and `testConfigs`, relative to the config file. |
+| `<checks-dir>/rules/*.yml` | One ast-grep rule per file, with an optional `metadata.source` link. |
+| `<checks-dir>/rule-tests/*-test.yml` | `valid` / `invalid` cases. |
 | `.importlinter` | `[importlinter:contract:<id>]` sections. |
 | `# ast-grep-ignore` comments | Exceptions, each under a `# rule-exception:` line. |
 

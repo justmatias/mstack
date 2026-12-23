@@ -17,7 +17,7 @@ This is not `grill-me`, which interviews the user about a plan they can decide. 
 
 **Grill the send, not the subject.** Interview the user only about the send, which they can always answer: who it goes to, and what they need back. The questions in the document then target the **gap** between what the recipient knows and what the user needs.
 
-Look up anything you can find yourself (files, history, docs) instead of asking the user for it. Do not invent recipient details the user has not given.
+Look up facts the way [`grill-me`](../grill-me/SKILL.md) does. Do not invent recipient details the user has not given.
 
 ## 1. Who is it going to?
 

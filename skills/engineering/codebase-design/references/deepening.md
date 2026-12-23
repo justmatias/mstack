@@ -31,7 +31,7 @@ Third-party services you do not control. The deepened module takes the external 
 
 ## Testing strategy: replace, don't layer
 
-- Old unit tests on shallow modules become waste once tests at the deepened module's interface exist; delete them.
+- Once tests at the deepened module's interface pin the same behavior, delete only the old shallow-module tests that no longer pin anything those interface tests miss. Keep tests that still pin behavior.
 - Write new tests at the deepened module's interface. The **interface is the test surface**.
 - Tests assert on observable outcomes through the interface, not internal state.
 - Tests should survive internal refactors, since they describe behavior, not implementation. If a test has to change when the implementation changes, it is testing past the interface.

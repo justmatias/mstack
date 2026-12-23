@@ -2,11 +2,11 @@
 
 The recipe for turning one checkable prose rule into a check. `sync`, `reflect` and `correct` all follow it.
 
-Use the project's [rulepack](https://github.com/justmatias/rulepack) installation for automated checks. If unavailable, report the missing dependency and link to its installation guide. Run `mstack coverage` separately to verify prose references. Both tools read the repo's paths from `.rulepack.toml` (`sgconfig`, `importlinter`, `[scan]`) when it exists; run `rulepack config` to see them. `mstack coverage` takes the rules folder from `--rules-dir` (default `.cursor/rules/`). Paths below use older defaults: replace `lint-rules/` with the folder of the configured sgconfig (default `lint/sgconfig.yml`), and `.cursor/rules/` with the repo's rules folder. Pass paths in the work repo as absolute paths or relative to the current directory.
+Use the project's [rulepack](https://github.com/justmatias/rulepack) installation for automated checks. If unavailable, report the missing dependency and link to its installation guide. Run `mstack coverage` separately to verify prose references. Both tools read the repo's paths from `.rulepack.toml` (`sgconfig`, `importlinter`, `[scan]`) when it exists; run `rulepack config` to see them. `mstack coverage` takes the rules folder from `--rules-dir` (default `.cursor/rules/`). Write checks under the folder of the configured sgconfig (default `lint/sgconfig.yml`) and rules in the repo's rules folder. Pass paths in the work repo as absolute paths or relative to the current directory.
 
 ## 0. Blocking check or LLM review?
 
-Run `rulepack packs list` first (a git source missing from `rulepack.lock` needs `rulepack packs lock` before it lists; it writes the lock, so ask the user first). If a pack from a declared source covers the practice, select it in `.rulepack.toml`, lock a new git source, and name its check in the rule's `enforced-by:`; copying it into the repo makes a second copy that drifts.
+Run `rulepack packs list` first (a git source missing from `rulepack.lock` needs `rulepack packs lock` before it lists; it writes the lock, so ask the user first). If a pack from a declared source covers the practice, select it in `.rulepack.toml` and lock a new git source. Copying it into the repo makes a second copy that drifts. Name its check in `enforced-by:` only when `mstack coverage` can see that id.
 
 Decide this before you pick a tool. A static check costs a YAML file, its tests, its false positives and every exception people add to dodge it, so it has to be worth that. A rule with `enforcement: llm-review` costs only its prose: the reviewer reads it on every PR.
 
@@ -39,7 +39,7 @@ For blocking checks that passed step 0, try these tools in this order and stop a
 
 | Tool | Use it for | Example |
 | --- | --- | --- |
-| ast-grep (YAML in `lint-rules/rules/`) | Code patterns | no `print`, no `@dataclass`, no bare `except:` |
+| ast-grep (YAML under the configured checks folder) | Code patterns | no `print`, no `@dataclass`, no bare `except:` |
 | import-linter (`.importlinter`) | Dependencies between modules | `domain` does not import `infra` |
 | An existing linter run as a pre-commit hook (`enforced-by-hook: <id>`) | What a dedicated tool already checks | shellcheck for unquoted expansions, gitleaks for committed secrets, a commit-message check |
 | Fixit (LibCST, Python) | Logic a pattern cannot express, only after the user chose it in step 0 | an `__init__` that only assigns `self.x = x` across a whole class |
@@ -51,7 +51,7 @@ If no tool fits, or the check grows past what step 0 allows, the rule is judgmen
 
 ## 2. Write the YAML
 
-`lint-rules/rules/<id>.yml`, one rule per file, `id` in kebab-case and equal to the file name:
+`<checks-dir>/rules/<id>.yml`, one rule per file, `id` in kebab-case and equal to the file name:
 
 - `id`, `language`, `severity`, `message` (what to use instead), `note` (why), optional `metadata.source` (the path to related prose from the repo root), and `files`/`ignores` only with structural globs (`"**/domain/**"`).
 - Find node names with `ast-grep run -l <language> -p '<snippet>' --debug-query=ast`. Python facts: a bare `except:` is an `except_clause` with no `value` field; `kind` does not take a regex; a pattern such as `self.$A = $A` matches the `assignment` node, not its `expression_statement`. Bash facts (`language: Bash`): a call is a `command` whose `name` field is the program (`has: {field: name, regex: "^eval$"}`); `$(...)` and backticks are both `command_substitution` (tell them apart with `regex: "^\`"`); a script's top-level commands are direct children of `program`.
@@ -62,7 +62,7 @@ For an import-linter contract, add a `[importlinter:contract:<id>]` section with
 
 ## 3. Write the tests
 
-`lint-rules/rule-tests/<id>-test.yml` with at least 2 `valid` and 2 `invalid` cases:
+`<checks-dir>/rule-tests/<id>-test.yml` with at least one `valid` and one `invalid` case. Add a second of each when you can name a near miss:
 
 ```yaml
 id: <id>
@@ -88,7 +88,7 @@ For an import-linter contract, the "test" is proving the contract breaks: copy t
 rulepack lint --only test
 ```
 
-It runs `ast-grep test --skip-snapshot-tests` with the configured sgconfig (default `lint-rules/sgconfig.yml`). Iterate until it passes. `--skip-snapshot-tests` still fails when a valid case matches or an invalid case does not; it only skips label snapshots.
+It runs `ast-grep test --skip-snapshot-tests` with the configured sgconfig (default `lint/sgconfig.yml`). Iterate until it passes. `--skip-snapshot-tests` still fails when a valid case matches or an invalid case does not; it only skips label snapshots.
 
 ## 5. Measure existing violations
 
@@ -123,6 +123,6 @@ A repo with `make lint-rules` targets may call them instead; they run the same c
 
 Commit the check, its tests and any changed prose together, one commit per rule, with a Conventional Commits message (`feat(rules): add <id> check`).
 
-## Adopting in a repo with no `lint-rules/`
+## Adopting in a repo with no checks layout
 
 Preview the layout with `rulepack init --checks-dir lint --dry-run`. Use the project's checks folder in place of `lint` if needed. Show the plan and apply it only after approval. Refer to `rulepack init --help` for the installed version's options.
