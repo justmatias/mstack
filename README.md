@@ -44,9 +44,9 @@ Skills live in five groups, which setup flattens on install:
 | Group | Skills |
 | --- | --- |
 | `toolkit/` | `sync`, `reflect`, `correct`, `integrate`, `repair` |
-| `engineering/` | `diff-review`, `blast-radius`, `architect`, `improve-codebase-architecture`, `tdd`, `lean`, `lean-review`, `no-comments`, `modernize`, `research` |
+| `engineering/` | `diff-review`, `blast-radius`, `architect`, `codebase-design`, `improve-codebase-architecture`, `tdd`, `lean`, `lean-review`, `no-comments`, `modernize`, `research` |
 | `learning/` | `how`, `why`, `teach`, `show-me` |
-| `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff`, `rework-prompt` |
+| `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff`, `rework-prompt`, `to-questionnaire` |
 
 | Skill | Use it to |
 | --- | --- |
@@ -69,6 +69,7 @@ Skills live in five groups, which setup flattens on install:
 | `lean-review` | Shrink working code without changing what it does, one tested change at a time, following the repo's rules. |
 | `modernize` | Bring an old pull request up to date and say honestly whether it should stay open: check what landed on the base since, pick MODERNIZE, REWORK or CLOSE, then rebase and push with `--force-with-lease`. |
 | `architect` | Sketch types, signatures and module boundaries before code, compare two shapes, and pick the one with the clearest ownership. |
+| `codebase-design` | Design deep modules with a shared vocabulary: small interfaces, clean seams, and tests through the interface. Deepen a cluster by dependency kind, and compare alternative interfaces. |
 | `tdd` | Fix a bug test-first: a regression test that fails for the right reason, then the smallest fix, with before and after evidence. |
 | `research` | Investigate a question against primary sources in a background agent and save the findings, with a source for each claim, as a Markdown file in the repo. |
 | `bro` | Restate the last message in plain language, shorter and without jargon. |
@@ -82,6 +83,7 @@ Skills live in five groups, which setup flattens on install:
 | `grill-me` | Interview you about a plan in rounds, with a recommended answer for each question, until every decision is settled. |
 | `handoff` | Write a handoff document in the temp directory so a fresh agent can continue the work, with suggested skills and secrets redacted. |
 | `rework-prompt` | Write a self-contained prompt that tells an agent how to rework a PR against its issue: simplify it, verify it and deliver it. Targets the open PR, or a follow-up PR for a merged one. |
+| `to-questionnaire` | Turn a decision you cannot settle alone into a questionnaire for one other person, interviewing you only about who it goes to and what you need back. |
 | `no-comments` | Delete comments that should not exist with the `comment-sicko` subagent, fix the code that caused them, and offer to encode real constraints as types, tests or lints. |
 | `repair` | Close the gaps `mstack doctor` reports: reinstall the CLI, update drifted skills and rules with a backup, and rerun doctor until it is clean. |
 
