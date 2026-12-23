@@ -103,12 +103,6 @@
       "reason": "mstack architect is adapted from pstack architect, under the same name: users who installed pstack already have a skill with this name"
     },
     {
-      "skill": "blast-radius",
-      "other": "blast-radius",
-      "origin": "pstack",
-      "reason": "mstack blast-radius is adapted from pstack blast-radius, under the same name: users who installed pstack already have a skill with this name"
-    },
-    {
       "skill": "ketchup",
       "other": "ketchup",
       "origin": "pstack",
@@ -119,12 +113,6 @@
       "other": "show-me-your-work",
       "origin": "pstack",
       "reason": "mstack show-me-your-work is adapted from pstack show-me-your-work, under the same name: users who installed pstack already have a skill with this name"
-    },
-    {
-      "skill": "tdd",
-      "other": "tdd",
-      "origin": "pstack",
-      "reason": "mstack tdd is adapted from pstack tdd, under the same name: users who installed pstack already have a skill with this name"
     },
     {
       "skill": "lean",
@@ -155,12 +143,6 @@
       "other": "codebase-design",
       "origin": "mattpocock/skills",
       "reason": "mstack codebase-design is adapted from mattpocock/skills codebase-design, under the same name: users who installed mattpocock/skills already have a skill with this name"
-    },
-    {
-      "skill": "to-questionnaire",
-      "other": "to-questionnaire",
-      "origin": "mattpocock/skills",
-      "reason": "mstack to-questionnaire is adapted from mattpocock/skills to-questionnaire, under the same name: users who installed mattpocock/skills already have a skill with this name"
     },
     {
       "skill": "takeover",

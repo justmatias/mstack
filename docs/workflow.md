@@ -113,7 +113,7 @@ uv run poe test                  # pytest
 ```
 
 - **Add a rule to mstack.** Put review guidance in `rules/<name>.mdc`. Put a new automated check and its cases under `lint/`. Add a sample that breaks the check under `fixtures/invalid/`. Code in `fixtures/valid/` must stay clean.
-- **Add a skill:** a folder in a topic group, `skills/<group>/<name>/` (`toolkit`, `engineering`, `shipping`, `learning` or `productivity`), with a `SKILL.md`; `mstack skills-check` validates it. An adapted skill carries its upstream credit in the frontmatter.
+- **Add a skill:** a folder in a topic group, `skills/<group>/<name>/` (`toolkit`, `planning`, `code`, `shipping`, `session` or `learning`), with a `SKILL.md`; `mstack skills-check` validates it. An adapted skill carries its upstream credit in the frontmatter.
 - **Agents** go in `agents/`. See [agent-assets.md](setup/agent-assets.md) for the format.
 - **Planned work** is tracked in GitHub issues.
 - **Releases** are automatic: each pull request gets a release commit from semantic-release, based on its title's Conventional Commits type (`feat` is a minor release, `fix` and `perf` a patch, `!` a major), and merging it tags the release.
