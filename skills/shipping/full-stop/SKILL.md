@@ -31,4 +31,4 @@ Fetch the target branch and check the live PR's head, base, checks, reviews and 
 - **Waiting for required approval:** only human approval remains. Confirm that this is the actual blocker.
 - **Blocked:** explain what prevents readiness, what you tried and what is needed, and follow full-send's rules for asking the user.
 
-Report the PR link, the final head, the verdict, the proof, the reviewer outcome and the remaining risks, and say whether the PR is still open and unmerged.
+Report the PR link, the final head, the verdict, the proof, the reviewer outcome and the remaining risks, and say whether the PR is still open and unmerged. Keep the decisions you made for the user in a [`show-me-your-work`](../show-me-your-work/SKILL.md) log.

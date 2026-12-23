@@ -1,6 +1,6 @@
 ---
 name: repair
-description: "Close the gaps mstack doctor reports on this machine: run mstack doctor --json, map every error and warning to its fix (reinstall the CLI, install or update drifted skills, rules and agents with a backup, remove duplicate copies), apply the safe fixes, ask before the ones that touch the user's own edits or software, and rerun doctor until it has no errors. Use for /repair, fix mstack doctor, doctor shows warnings, doctor says ask your agent, or mstack is out of date or broken."
+description: "Close the gaps mstack doctor reports on this machine: run mstack doctor --json, apply the reported fixes with a backup, ask before touching the user's own edits or software, and rerun doctor until it has no errors or two rounds fix nothing. Use for /repair, fix mstack doctor, doctor shows warnings, doctor says ask your agent, or mstack is out of date or broken."
 disable-model-invocation: true
 ---
 
@@ -21,7 +21,7 @@ Group the results by `group` and `check`, and pick the fix from this table. A re
 | Group / check | Fix | Ask first? |
 | --- | --- | --- |
 | `tools` / `uv`, `git`, `gh` | Install it from the link in `fix`, with the package manager the machine already uses (`brew`, `apt`, `winget`) | Yes: it installs software |
-| `cli` / `mstack` | `uv tool install --editable <mstack> --reinstall`. If another `mstack` comes first on `PATH`, say which one and where | Yes, once |
+| `cli` / `mstack` | Use the command in `fix`. If an older `mstack` is already installed, add `--reinstall`. If another `mstack` comes first on `PATH`, say which one and where | Yes, once |
 | `drift` / `backups agents`, `backups rules` | Move each `<timestamp>` batch to `<the folder's parent>/.mstack-backups/<timestamp>/agents/` or `.../rules/`, then delete the empty `.mstack-backups` inside | No |
 | `source` / `checkout` (not found) | The same reinstall, from the checkout the user points you to. Ask where it is | Yes |
 | `source` / `checkout` (not a git repository) | Report it; do not run `git init` | No fix |

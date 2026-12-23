@@ -78,8 +78,8 @@ def test_skill_check_warns_when_prose_has_non_ascii_letters(
 ):
     edit_skill(
         "sync/SKILL.md",
-        "Keep `.cursor/rules/`",
-        'Mantené `código` and "señal" out. Keep `.cursor/rules/`',
+        "Keep the rules folder",
+        'Mantené `código` and "señal" out. Keep the rules folder',
     )
 
     completed = run_mstack("skills-check", str(skills_sandbox))

@@ -83,7 +83,7 @@ Run another round only when budget remains and a blocker or should is open, beha
 - **Agreed:** APPROVE on the current behavior diff, no blocker or should open, no concern of your own.
 - **Stuck:** a finding survives two replies, or the budget ran out. Show both sides in two or three lines each and let the user decide. Running out of budget is not approval.
 
-Do not push during the loop. After approval, push only if the user asked to push, ship or update the PR. When you push to a PR, add to its description: `Reviewed with review-loop: <N> rounds with <reviewer> <version>. Verdict: approved`, so a human reviewer can see which model reviewed the change.
+Do not push during the loop. After approval, push only if the user asked to push, ship or update the PR. Report the rounds, reviewer and verdict in the reply. Do not add that line to the PR description or the commit: `git-commits` forbids AI attribution there.
 
 **Report:** rounds, reviewer (and whether it shares the author's model family), what changed, initial and final diff size, fixed and declined findings with reasons, usage if returned, and whether anything was pushed.
 
