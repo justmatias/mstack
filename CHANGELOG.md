@@ -2,6 +2,34 @@
 
 <!-- version list -->
 
+## v9.20.0 (2026-12-23)
+
+### Documentation
+
+- **skills**: Stop restating guidance already in linked skills
+  ([#138](https://github.com/justmatias/mstack/pull/138),
+  [`9d730cb`](https://github.com/justmatias/mstack/commit/9d730cb263f4a08b5ea759cd46b11ffab117a3be))
+
+### Features
+
+- **skills**: Remove blast-radius, tdd and to-questionnaire
+  ([`4ac7904`](https://github.com/justmatias/mstack/commit/4ac79040a803aa5b7619c6ac6efa759297d320a6))
+
+- **skills**: Replace rework-prompt with rework
+  ([`5e994e2`](https://github.com/justmatias/mstack/commit/5e994e2c6e8a942d2232bd74f3d353af5ac51fd7))
+
+### Refactoring
+
+- **skills**: Group skills by when they are used
+  ([`e40ca55`](https://github.com/justmatias/mstack/commit/e40ca552fe8423983d13fea0724e56c85ecc27e6))
+
+- **skills**: Move rework to shipping
+  ([`3ac4b00`](https://github.com/justmatias/mstack/commit/3ac4b00ee28a90aa11fa1daa5195a1b6f97cf748))
+
+- **skills**: Move to-issues to productivity
+  ([`0e23ae6`](https://github.com/justmatias/mstack/commit/0e23ae6c88d226e3e0cdcf35dfe8e03e1f387126))
+
+
 ## v9.19.0 (2026-12-23)
 
 ### Features
