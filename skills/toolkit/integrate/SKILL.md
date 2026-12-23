@@ -47,7 +47,7 @@ Read the root `LICENSE` and any inside the item's folder (that one wins). Record
 A new item is the last resort: two skills sharing a job split triggers, and two rules saying the same thing drift apart.
 
 1. Write each existing item's job in one line.
-   - Skills: every `skills/*/*/SKILL.md` (or `skills/*/SKILL.md`), `.agents/skills/setup-mstack/SKILL.md`, their references, and `.agents/skills/setup-mstack/references/known-overlaps.json` in the mstack checkout.
+   - Skills: every `skills/*/*/SKILL.md` (or `skills/*/SKILL.md`), `.agents/skills/setup-mstack/SKILL.md` in the mstack checkout, and their references.
    - Rules: every `.mdc` with its `## Checks`, the always-loaded instructions (`instructions/`, `AGENTS.md`, `CLAUDE.md`) and the linters the repo runs.
 2. Compare each upstream item with every existing one and pick a route:
 
@@ -62,8 +62,6 @@ A new item is the last resort: two skills sharing a job split triggers, and two 
 
    Also skip what step 2 blocked or step 3 dropped. `--into` is a hint, not a bypass: say in the plan if something else fits better.
 3. For each route, name the closest existing items and one line of why. An **add** says why nothing fits.
-
-When a result still overlaps an upstream users may already have installed, add the pair to `known-overlaps.json`.
 
 ## 5. Show the plan and wait
 
@@ -80,7 +78,7 @@ Follow [drafting.md](references/drafting.md).
 3. Show `diff -ru` against the upstream item, and for a merge or rebase against the current target.
 4. After explicit approval of that diff, move what you would overwrite or remove to `<target>/.mstack-backups/<YYYYMMDD-HHMMSS UTC>/<name>`. Back up a rule beside the rules folder instead (`<target's parent>/.mstack-backups/<timestamp>/rules/<name>`), since tools load every file under it. Never `<name>.bak`. Then copy the draft in.
 5. Rules: run `sync` on the target so each rule gets its proven check.
-6. Verify `mstack skills-check <target>`, and `mstack coverage` for rules. In the mstack checkout also update `known-overlaps.json` and the `README.md` Skills row, and run `uv run poe test` and `uv run poe lint-rules-changed`.
+6. Verify `mstack skills-check <target>`, and `mstack coverage` for rules. In the mstack checkout also update the `README.md` Skills row, and run `uv run poe test` and `uv run poe lint-rules-changed`.
 
 Delete the temp clone and drafts.
 
