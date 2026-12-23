@@ -151,6 +151,18 @@
       "reason": "mstack adapts the upstream skill under the same name, so users who installed mattpocock/skills may already have it"
     },
     {
+      "skill": "codebase-design",
+      "other": "codebase-design",
+      "origin": "mattpocock/skills",
+      "reason": "mstack codebase-design is adapted from mattpocock/skills codebase-design, under the same name: users who installed mattpocock/skills already have a skill with this name"
+    },
+    {
+      "skill": "to-questionnaire",
+      "other": "to-questionnaire",
+      "origin": "mattpocock/skills",
+      "reason": "mstack to-questionnaire is adapted from mattpocock/skills to-questionnaire, under the same name: users who installed mattpocock/skills already have a skill with this name"
+    },
+    {
       "skill": "takeover",
       "other": "takeover",
       "origin": "t3dotgg/tstack",
