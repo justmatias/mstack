@@ -39,15 +39,16 @@ Cursor uses the skills from Claude Code or Codex and the agents from Claude Code
 
 **2. Use the skills in your projects.** Setup leaves existing editor hooks untouched. For automated checks, install [rulepack](https://github.com/justmatias/rulepack) separately.
 
-Skills live in five groups, which setup flattens on install:
+Skills live in six groups, which setup flattens on install:
 
 | Group | Skills |
 | --- | --- |
 | `toolkit/` | `sync`, `reflect`, `correct`, `integrate`, `repair`, `agent-text-audit` |
-| `engineering/` | `diff-review`, `architect`, `codebase-design`, `improve-codebase-architecture`, `lean`, `lean-review`, `no-comments`, `modernize`, `research` |
-| `shipping/` | `open-pr`, `review-loop`, `babysit-pr`, `full-send`, `full-stop`, `takeover`, `rework`, `show-me-your-work` |
+| `planning/` | `grill-me`, `sharpen`, `to-issues`, `research`, `architect`, `codebase-design`, `improve-codebase-architecture`, `codebase-audit` |
+| `code/` | `lean`, `lean-review`, `no-comments`, `diff-review` |
+| `shipping/` | `open-pr`, `review-loop`, `babysit-pr`, `full-send`, `full-stop`, `takeover`, `rework`, `modernize` |
+| `session/` | `bro`, `unslop`, `ketchup`, `handoff`, `show-me-your-work` |
 | `learning/` | `how`, `why`, `teach`, `show-me` |
-| `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff`, `to-issues` |
 
 | Skill | Use it to |
 | --- | --- |
