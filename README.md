@@ -46,7 +46,7 @@ Skills live in five groups, which setup flattens on install:
 | `toolkit/` | `sync`, `reflect`, `correct`, `integrate`, `repair`, `agent-text-audit` |
 | `engineering/` | `diff-review`, `architect`, `codebase-design`, `improve-codebase-architecture`, `lean`, `lean-review`, `no-comments`, `modernize`, `research` |
 | `learning/` | `how`, `why`, `teach`, `show-me` |
-| `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff`, `rework-prompt`, `to-issues` |
+| `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff`, `rework`, `to-issues` |
 
 | Skill | Use it to |
 | --- | --- |
@@ -81,7 +81,7 @@ Skills live in five groups, which setup flattens on install:
 | `ketchup` | Catch you up on what changed in this chat since your last message, and list every call waiting on you with a recommended pick. |
 | `grill-me` | Interview you about a plan in rounds, with a recommended answer for each question, until every decision is settled. |
 | `handoff` | Write a handoff document in the temp directory so a fresh agent can continue the work, with suggested skills and secrets redacted. |
-| `rework-prompt` | Write a self-contained prompt that tells an agent how to rework a PR against its issue: simplify it, verify it and deliver it. Targets the open PR, or a follow-up PR for a merged one. |
+| `rework` | Make a PR simpler while it still meets its issue: cut what the acceptance criteria do not need, verify it and push. A merged PR gets a follow-up PR. |
 | `no-comments` | Delete comments that should not exist with the `comment-sicko` subagent, fix the code that caused them, and offer to encode real constraints as types, tests or lints. |
 | `repair` | Close the gaps `mstack doctor` reports: reinstall the CLI, update drifted skills and rules with a backup, and rerun doctor until it is clean. |
 
