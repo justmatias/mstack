@@ -46,7 +46,7 @@ Skills live in five groups, which setup flattens on install:
 | `toolkit/` | `sync`, `reflect`, `correct`, `integrate`, `repair`, `agent-text-audit` |
 | `engineering/` | `diff-review`, `architect`, `codebase-design`, `improve-codebase-architecture`, `lean`, `lean-review`, `no-comments`, `modernize`, `research` |
 | `learning/` | `how`, `why`, `teach`, `show-me` |
-| `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff`, `rework-prompt` |
+| `productivity/` | `bro`, `unslop`, `sharpen`, `ketchup`, `grill-me`, `handoff`, `rework-prompt`, `to-issues` |
 
 | Skill | Use it to |
 | --- | --- |
