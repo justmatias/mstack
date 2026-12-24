@@ -11,8 +11,7 @@ SIBLING_SKILL_LINK = re.compile(r"\]\(\.\./([a-z0-9-]+)/SKILL\.md\)")
 def test_agent_can_start_every_skill_ship_runs():
     linked_names = set(SIBLING_SKILL_LINK.findall(SHIP_SKILL.read_text("utf-8")))
     skill_files = {
-        path.parent.name: path
-        for path in REPOSITORY_ROOT.glob("skills/*/*/SKILL.md")
+        path.parent.name: path for path in REPOSITORY_ROOT.glob("skills/*/*/SKILL.md")
     }
 
     user_only_names = sorted(
