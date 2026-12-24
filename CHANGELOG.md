@@ -2,6 +2,31 @@
 
 <!-- version list -->
 
+## v9.21.0 (2026-12-24)
+
+### Bug Fixes
+
+- **skills**: Rebuild in ship when the base moves under a build
+  ([`e147a68`](https://github.com/justmatias/mstack/commit/e147a686a167b0b10e5d08f0b8622919ebc7b5b3))
+
+### Features
+
+- **guards**: Accept model and effort in skill frontmatter
+  ([`0eb47f6`](https://github.com/justmatias/mstack/commit/0eb47f6aff772b730517e73b7f67cec942bbe9e8))
+
+- **skills**: Replace full-send and full-stop with ship
+  ([`ea4d24d`](https://github.com/justmatias/mstack/commit/ea4d24d401755d76a9522fd16f09d333514bbf6e))
+
+- **skills**: Wait with the T3 Code watcher in babysit-pr
+  ([`716eab7`](https://github.com/justmatias/mstack/commit/716eab7acf88d9883cf0e196f1d019f687020b1a))
+
+### Refactoring
+
+- **setup**: Find overlapping skills from their credits
+  ([#140](https://github.com/justmatias/mstack/pull/140),
+  [`59dfb90`](https://github.com/justmatias/mstack/commit/59dfb90708a5441c818a0e310b1975c9612d6562))
+
+
 ## v9.20.0 (2026-12-23)
 
 ### Documentation
