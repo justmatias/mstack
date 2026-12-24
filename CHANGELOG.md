@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v10.3.0 (2026-12-24)
+
+### Features
+
+- **setup**: Link Claude Code skills to the shared skills folder
+  ([`ee7a46d`](https://github.com/justmatias/mstack/commit/ee7a46d76f488fc1f3e8ecde583fe1b5b2af1a56))
+
+
 ## v10.2.0 (2026-12-24)
 
 ### Features

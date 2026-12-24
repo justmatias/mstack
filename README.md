@@ -60,7 +60,7 @@ The setup skill lives in `.agents/skills/setup-mstack/`, the project skills fold
 | Codex | `~/.agents/skills/`, `~/.codex/agents/` | a managed block in `~/.codex/AGENTS.md` |
 | Gemini CLI, Antigravity | `~/.agents/skills/` (registered in `~/.gemini/config/skills.json` for Antigravity), `~/.gemini/config/agents/` (Antigravity) | a managed block in `~/.gemini/GEMINI.md` |
 
-Cursor uses the skills from Claude Code or Codex and the agents from Claude Code. If all three are set up, `/repair` flags the duplicate skill copies Cursor can see. Gemini CLI and Antigravity share `~/.gemini` and are one target, `gemini`; they use the same `~/.agents/skills/` copy as Codex (with `~/.gemini/config/skills.json` registering it for Antigravity), and `/repair` flags a skill also copied into one of their own skill folders. `CODEX_HOME` overrides `~/.codex` when set.
+With Claude Code and Codex, Gemini CLI or Antigravity on one machine, the skills live in `~/.agents/skills/` and `~/.claude/skills/` links to each one, so there is one copy to update. Cursor uses the skills from Claude Code or Codex and the agents from Claude Code. If all three are set up, `/repair` flags the duplicate skill copies Cursor can see. Gemini CLI and Antigravity share `~/.gemini` and are one target, `gemini`; they use the same `~/.agents/skills/` copy as Codex (with `~/.gemini/config/skills.json` registering it for Antigravity), and `/repair` flags a skill also copied into one of their own skill folders. `CODEX_HOME` overrides `~/.codex` when set.
 
 **2. Use the skills in your projects.** Setup leaves existing editor hooks untouched. For automated checks, install [rulepack](https://github.com/justmatias/rulepack) separately.
 
