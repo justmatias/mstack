@@ -92,10 +92,10 @@ To change the defaults for a repository, add this section to its `AGENTS.md` or 
 ## Ship
 
 - mode: full
-- verify: `uv run poe lint` and `uv run poe test`
-- high risk: `src/billing/`
+- verify: `<lint command>` and `<test command>`
+- high risk: `<path>`
 - skip: rulepack
-- models: explorer haiku, builder sonnet, reviewer opus
+- models: explorer <model>, builder <model>, reviewer <model>
 ```
 
 AEL runs when `.ael/` holds specs, rulepack when `.rulepack.toml` exists, and CI when the repository runs checks on pull requests. A step that does not apply is left out and named in the report. A step that applies but whose tool is missing stops the run.

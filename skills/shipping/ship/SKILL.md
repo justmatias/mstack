@@ -65,10 +65,10 @@ Read the `## Ship` section of the repository's `AGENTS.md` or `CLAUDE.md`, and o
 ## Ship
 
 - mode: full
-- verify: `uv run poe lint` and `uv run poe test`
-- high risk: `src/billing/`
+- verify: `<lint command>` and `<test command>`
+- high risk: `<path>`
 - skip: rulepack
-- models: explorer haiku, builder sonnet, reviewer opus
+- models: explorer <model>, builder <model>, reviewer <model>
 ```
 
 `models` answers the model question in advance. Without `verify`, use the commands the repository documents or its CI runs. `skip` turns off a step from the table below, never the proof or the review.
@@ -120,7 +120,7 @@ Leave out a step whose condition is false, and say so in one line of the report.
 
 Run both at the same time:
 
-- [review-loop](../review-loop/SKILL.md) with the brief as its requirements, the mode's rounds and the reviewer from "Models". Ask the reviewer to try to break each criterion and to answer with one line per criterion. Do not send your own summary or opinion of the change.
+- [review-loop](../review-loop/SKILL.md) with the brief as its requirements, the mode's rounds and the reviewer from "Models and tools". Ask the reviewer to try to break each criterion and to answer with one line per criterion. Do not send your own summary or opinion of the change.
 - [babysit-pr](../babysit-pr/SKILL.md) for CI and review bots.
 
 Collect the findings of a round, fix them together, prove the affected criteria again, and push once. If the fixes start to grow the PR well beyond the brief, stop and ask. After a rebase, the review still holds if `git patch-id --stable` gives the same id for the diff before and after; otherwise review what changed.
