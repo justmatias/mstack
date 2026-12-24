@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v10.0.0 (2026-12-24)
+
+### Refactoring
+
+- Remove mstack CLI, guards, and tests
+  ([`cb2282c`](https://github.com/justmatias/mstack/commit/cb2282cd18d05286ad1b9dca0b1451a1d2b8170e))
+
+
 ## v9.22.1 (2026-12-24)
 
 ### Bug Fixes
