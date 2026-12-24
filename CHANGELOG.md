@@ -2,6 +2,17 @@
 
 <!-- version list -->
 
+## v10.2.0 (2026-12-24)
+
+### Features
+
+- **skills**: Label issues in organization repos you administer
+  ([`bcf230c`](https://github.com/justmatias/mstack/commit/bcf230c3448cfca803c2915cbb9e9f062194f822))
+
+- **skills**: Show a ship run's status with issue labels
+  ([`44ff731`](https://github.com/justmatias/mstack/commit/44ff7317121a974cc9c02e0e908ad5ea218f0971))
+
+
 ## v10.1.0 (2026-12-24)
 
 ### Chores
