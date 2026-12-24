@@ -85,7 +85,7 @@ Skills live in six groups, which setup flattens on install:
 | `agent-text-audit` | Audit agent-facing instructions, then keep, check, or drop each piece of guidance. |
 | `diff-review` | Review a diff on two axes: the repo's rules (above all the `llm-review` ones no check covers) and the spec it was built from. |
 | `improve-codebase-architecture` | Find architectural friction, compare refactoring candidates in a visual report, and explore a selected candidate. |
-| `open-pr` | Open a pull request that is fast to review: problem-first title and body, a visual summary, before and after evidence, and a merge-danger note (one-way or two-way door, blast radius). |
+| `open-pr` | Open a pull request that is fast to review: problem-first title and body, a visual summary, and before and after evidence. |
 | `review-loop` | Loop an independent reviewer over a change: pick the reviewer from the agents and CLIs available, answer each finding with the smallest fix or evidence-backed pushback, and stop on approval, a stuck dispute or a 3-round budget. |
 | `babysit-pr` | Watch a pull request through CI and review with one watcher, verify each bot finding before acting, keep the PR small, and rebase when the base moves. |
 | `ship` | Take a GitHub issue or a Markdown spec to a PR ready for you to merge ([the workflow](#from-an-issue-to-a-pull-request)). Never merges. |
