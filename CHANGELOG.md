@@ -2,6 +2,30 @@
 
 <!-- version list -->
 
+## v9.22.0 (2026-12-24)
+
+### Bug Fixes
+
+- **skills**: Remove stale examples from ship
+  ([`dbd51a1`](https://github.com/justmatias/mstack/commit/dbd51a1bce30c1f117c32c5d013a9e2892ea4c7b))
+
+### Features
+
+- **skills**: Let the user pick the models ship uses
+  ([`1c59630`](https://github.com/justmatias/mstack/commit/1c59630fecdf2be573f8b05d2ca8e659bc6f6f07))
+
+- **skills**: Make ship independent of the harness
+  ([`5ddf525`](https://github.com/justmatias/mstack/commit/5ddf525ad26a995d7aca107ff465046c1c761121))
+
+- **skills**: Prompt for ship models with the harness picker
+  ([`0311334`](https://github.com/justmatias/mstack/commit/0311334dff01b1f3f651209394be46c41cc7089e))
+
+### Refactoring
+
+- **guards**: Drop model and effort from mstack skill frontmatter
+  ([`af570bf`](https://github.com/justmatias/mstack/commit/af570bf94ed463053f61e1bc69e27b1ae23470d0))
+
+
 ## v9.21.0 (2026-12-24)
 
 ### Bug Fixes
