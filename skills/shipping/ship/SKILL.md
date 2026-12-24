@@ -55,7 +55,7 @@ This workflow needs only a shell, `git`, an authenticated `gh` and a way to read
 
 Read [harnesses.md](references/harnesses.md) first: it names the models and tools for your harness and what to do when one is missing.
 
-**The user picks the models.** Before anything else, unless the invocation or the settings already name them, ask once which model each of the explorer, builder and reviewer uses. List the models this harness offers, preselect the recommended one for each role, and say which model is leading. One answer accepts all the recommendations. Skip the question when the harness cannot choose models.
+**The user picks the models.** Before anything else, unless the invocation or the settings already name them, prompt them to pick one for each of the explorer, builder and reviewer, and say which model is leading. Use the harness's question tool, so they select from a list instead of typing: one question per role, all in one prompt, offering the models this harness has, with the recommended one first and marked. Only without a question tool, ask in a message and wait. Skip the question when the harness cannot choose models.
 
 ## Repository setup
 

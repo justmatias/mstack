@@ -12,6 +12,15 @@ Use what your harness has. The steps, the gate and the report stay the same ever
 
 Use aliases that follow new releases, never a versioned id. These are the recommendations to offer; the user's pick wins. The lead is the model of this session: if it is weaker than the table says, say so once and continue.
 
+## Asking for the models
+
+| Harness | Prompt with |
+| --- | --- |
+| Claude Code | One `AskUserQuestion` call with three questions |
+| Others | Their own question or picker tool; a message only when there is none |
+
+Offer only models the harness can start a subagent with.
+
 ## Working with subagents
 
 - **Explorer:** ask it for `file:line` pointers, not conclusions. The lead reads the lines a decision rests on. Skip it when one or two reads answer the question.
