@@ -2,8 +2,6 @@
 name: ship
 description: "Take a GitHub issue or a Markdown spec to a pull request that is ready to merge: turn it into a brief with acceptance criteria, settle open decisions, build the smallest change, prove each criterion, get an independent review, and hand off. Runs lite or full, and skips steps the repository is not set up for. Never merges. Use for /ship, ship issue 123, ship this spec, or take this issue to a PR."
 disable-model-invocation: true
-model: opus
-effort: medium
 license: MIT
 metadata:
   adapted-from: "skills/full-send and skills/full-stop in t3dotgg/tstack (https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414/skills). Thanks to Theo Browne for the originals."
@@ -44,32 +42,36 @@ Take the mode from the invocation, else from the repository's settings, else lit
 
 **High risk is always full.** Switch to full, whatever was asked for, when the change touches auth, permissions, payments, secrets, migrations, personal data, a public API, or an area the repository lists as high risk. Switch too when a lite review finds a blocker. Do not stop to ask. When the risk shows up after building started, keep the work, check its design if it crosses modules, and use the full review; ask only if the risk opens a new decision. Never go back to lite. Report what caused the switch.
 
-## Models
+## Models and tools
 
-| Role | Claude Code | Does |
+This workflow needs only a shell, `git`, an authenticated `gh` and a way to read files. Everything else a harness offers is optional.
+
+| Role | Recommended | Does |
 | --- | --- | --- |
-| Lead | `opus`, medium | This conversation: the brief, the design, every decision, the proof of each criterion, the hand-off |
-| Explorer | `haiku`, medium | Read-only lookups: where things live, who calls what, what the docs say |
-| Builder | `sonnet`, medium | Writes the code and tests from the brief, and the fixes |
-| Reviewer | `opus`, medium | A fresh subagent for each review round, never the lead |
+| Lead | strongest | This conversation: the brief, the design, every decision, the proof of each criterion, the hand-off |
+| Explorer | fastest | Read-only lookups: where things live, who calls what, what the docs say |
+| Builder | mid-tier | Writes the code and tests from the brief, and the fixes |
+| Reviewer | strongest | A fresh context for each review round, never the lead |
 
-Read [models.md](references/models.md) before starting the first subagent.
+Read [harnesses.md](references/harnesses.md) first: it names the models and tools for your harness and what to do when one is missing.
+
+**The user picks the models.** Before anything else, unless the invocation or the settings already name them, prompt them to pick one for each of the explorer, builder and reviewer, and say which model is leading. Use the harness's question tool, so they select from a list instead of typing: one question per role, all in one prompt, offering the models this harness has, with the recommended one first and marked. Only without a question tool, ask in a message and wait. Skip the question when the harness cannot choose models.
 
 ## Repository setup
 
-Read the `## Ship` section of the repository's `AGENTS.md` or `CLAUDE.md`, if there is one. Every key is optional:
+Read the `## Ship` section of the repository's `AGENTS.md` or `CLAUDE.md`, and of the user's global instructions, if there is one. The repository wins, except for `models`, where the user's choice does. Every key is optional:
 
 ```markdown
 ## Ship
 
 - mode: full
-- verify: `uv run poe lint` and `uv run poe test`
-- high risk: `src/billing/`
+- verify: `<lint command>` and `<test command>`
+- high risk: `<path>`
 - skip: rulepack
-- models: builder opus
+- models: explorer <model>, builder <model>, reviewer <model>
 ```
 
-`models` changes the model of a role. Without `verify`, use the commands the repository documents or its CI runs. `skip` turns off a step from the table below, never the proof or the review.
+`models` answers the model question in advance. Without `verify`, use the commands the repository documents or its CI runs. `skip` turns off a step from the table below, never the proof or the review.
 
 | Step | Runs when |
 | --- | --- |
@@ -118,7 +120,7 @@ Leave out a step whose condition is false, and say so in one line of the report.
 
 Run both at the same time:
 
-- [review-loop](../review-loop/SKILL.md) with the brief as its requirements, the mode's rounds and the reviewer from "Models". Ask the reviewer to try to break each criterion and to answer with one line per criterion. Do not send your own summary or opinion of the change.
+- [review-loop](../review-loop/SKILL.md) with the brief as its requirements, the mode's rounds and the reviewer from "Models and tools". Ask the reviewer to try to break each criterion and to answer with one line per criterion. Do not send your own summary or opinion of the change.
 - [babysit-pr](../babysit-pr/SKILL.md) for CI and review bots.
 
 Collect the findings of a round, fix them together, prove the affected criteria again, and push once. If the fixes start to grow the PR well beyond the brief, stop and ask. After a rebase, the review still holds if `git patch-id --stable` gives the same id for the diff before and after; otherwise review what changed.
@@ -150,4 +152,4 @@ If the user pushes back on the PR after this, convert it to a draft before chang
 
 ## Asking the user
 
-After step 2 the user may be away. Use the question tool, with the PR link, the blocker and the options, your recommendation first. Ask only when a rule above says to, when the gate cannot pass and you cannot fix it, when the next step is outside the permissions, or when another PR makes this one obsolete. Without an answer, leave the PR as a draft and start the final message with the question.
+After step 2 the user may be away. Ask with the harness's question tool, or else in a message that ends the turn, with the PR link, the blocker and the options, your recommendation first. Ask only when a rule above says to, when the gate cannot pass and you cannot fix it, when the next step is outside the permissions, or when another PR makes this one obsolete. Without an answer, leave the PR as a draft and start the final message with the question.

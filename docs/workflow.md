@@ -84,7 +84,7 @@ flowchart TD
 | Design with `architect` | No | When the change crosses modules |
 | Independent review | 1 round | Up to 3 rounds, 5 for sensitive changes |
 
-A run switches to full on its own when the change is high risk or when a lite review finds a blocker. In Claude Code, run it from an Opus session: Opus leads and reviews, Sonnet builds and Haiku explores.
+A run switches to full on its own when the change is high risk or when a lite review finds a blocker. Run it from a session on your strongest model, which leads. `/ship` then asks which models explore, build and review, recommending a fast, a mid-tier and the strongest one (in Claude Code: Haiku, Sonnet and Opus). To stop it asking, name them in the command or put the `models` line below in your global instructions.
 
 To change the defaults for a repository, add this section to its `AGENTS.md` or `CLAUDE.md`. Every line is optional:
 
@@ -92,13 +92,20 @@ To change the defaults for a repository, add this section to its `AGENTS.md` or 
 ## Ship
 
 - mode: full
-- verify: `uv run poe lint` and `uv run poe test`
-- high risk: `src/billing/`
+- verify: `<lint command>` and `<test command>`
+- high risk: `<path>`
 - skip: rulepack
-- models: builder opus
+- models: explorer <model>, builder <model>, reviewer <model>
 ```
 
 AEL runs when `.ael/` holds specs, rulepack when `.rulepack.toml` exists, and CI when the repository runs checks on pull requests. A step that does not apply is left out and named in the report. A step that applies but whose tool is missing stops the run.
+
+#### On another machine or harness
+
+`/ship` needs `git` and an authenticated [`gh`](https://cli.github.com/). Subagents, model choice, question tools and PR watchers are used when the harness has them.
+
+- **Claude Code, Cursor, Codex, Gemini CLI, Antigravity:** [set up the machine](#1-set-up-a-machine-once-per-machine). In Codex the command is `$ship`.
+- **Any other agent:** copy every `skills/<group>/<name>/` folder side by side into one folder, since the skills link to each other as siblings. Then tell the agent: "Follow `<folder>/ship/SKILL.md` for issue 123."
 
 ### When an agent gets something wrong
 

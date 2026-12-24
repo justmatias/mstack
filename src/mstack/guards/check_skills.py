@@ -24,15 +24,7 @@ LINK = re.compile(r"\[[^\]]*\]\(\s*<?(?P<target>[^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*
 EXTERNAL_LINK = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|#|/|~)")
 AUXILIARY_FOLDERS = ("references", "scripts")
 # Keys mstack's own skills use. Any other key is an error under the mstack profile.
-MSTACK_KEYS = {
-    "name",
-    "description",
-    "license",
-    "metadata",
-    "disable-model-invocation",
-    "effort",
-    "model",
-}
+MSTACK_KEYS = {"name", "description", "license", "metadata", "disable-model-invocation"}
 # Optional keys that Claude Code or Cursor accept. Under the generic profile, any
 # other key is only a warning.
 GENERIC_KEYS = MSTACK_KEYS | {
@@ -41,7 +33,9 @@ GENERIC_KEYS = MSTACK_KEYS | {
     "argument-hint",
     "compatibility",
     "context",
+    "effort",
     "hooks",
+    "model",
     "paths",
     "user-invocable",
     "version",
