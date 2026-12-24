@@ -6,7 +6,7 @@ note: |
   A parametrized fixture keeps a test's signature to fixtures only, and every test
   that takes the fixture runs each case without repeating the case list.
 metadata:
-  source: rules/pytest-fixtures.mdc
+  source: rules/python/pytest-fixtures.mdc
 rule:
   kind: decorator
   any:

@@ -143,7 +143,7 @@ uv run pre-commit install        # pre-commit hooks
 uv run poe lint-rules-changed    # checks also run on pull requests
 ```
 
-- **Add a rule to mstack.** Put review guidance in `rules/<name>.mdc`. Put a new automated check and its cases under `lint/`. Add a sample that breaks the check under `fixtures/invalid/`. Code in `fixtures/valid/` must stay clean.
+- **Add a rule to mstack.** Put review guidance in `rules/<group>/<name>.mdc`. Put a new automated check and its cases under `lint/`. Add a sample that breaks the check under `fixtures/invalid/`. Code in `fixtures/valid/` must stay clean.
 - **Add a skill:** a folder in a topic group, `skills/<group>/<name>/` (`toolkit`, `planning`, `code`, `shipping`, `session` or `learning`), with a `SKILL.md`. An adapted skill carries its upstream credit in the frontmatter.
 - **Agents** go in `agents/`. See [agent-assets.md](setup/agent-assets.md) for the format.
 - **Planned work** is tracked in GitHub issues.

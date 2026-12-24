@@ -1,7 +1,6 @@
 ---
 description: How to read data without repeating queries
-globs: "**/*.py"
-alwaysApply: false
+alwaysApply: true
 ---
 
 # Data access
