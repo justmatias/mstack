@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: "Open a pull request that is fast to review: check the branch has no PR yet and the diff matches the goal, write a title in the repo's convention that says why the change matters, and a body that leads with the problem, then shows a Summary as the smallest useful visual (pseudocode, call tree, component tree, file tree, Mermaid or a diff sketch), Evidence with a before and after, and a Merge Danger note (one-way or two-way door, blast radius). Use for /open-pr, open a PR, file a PR, create a pull request, write the PR body, or describe this PR."
+description: "Open a pull request that is fast to review: check the branch has no PR yet and the diff matches the goal, write a title in the repo's convention that says why the change matters, and a body that leads with the problem, then shows a Summary as the smallest useful visual (pseudocode, call tree, component tree, file tree, Mermaid or a diff sketch), and Evidence with a before and after. Use for /open-pr, open a PR, file a PR, create a pull request, write the PR body, or describe this PR."
 license: MIT
 metadata:
   adapted-from: "skills/engineering/pr in mattpocock/skills (https://github.com/mattpocock/skills/tree/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/engineering/pr). Thanks to Matt Pocock for the original, which itself credits the show-me skill by Dex Horthy (HumanLayer)."
@@ -13,7 +13,7 @@ metadata:
 
 # Open PR
 
-Open a pull request whose title and body let a reviewer see what changed, that it works, and how risky it is to merge, in that order. Write the text first; push the branch or run `gh pr create` only when the user asked to open the PR, otherwise stop at the text.
+Open a pull request whose title and body let a reviewer see what changed and that it works, in that order. Write the text first; push the branch or run `gh pr create` only when the user asked to open the PR, otherwise stop at the text.
 
 ## Before writing
 
@@ -41,16 +41,6 @@ Open the body, above `## Summary` and with no heading, with one or two plain sen
 
 - **Before:** <screenshot/output/failing test run>
   **After:** <screenshot/output/passing test run>
-
-## Merge Danger
-
-**Door:** <one-way or two-way>
-
-<optional: description>
-
-**Blast Radius:** <one-word description>
-
-<optional: potential ramifications of merge>
 ```
 
 Skip filler preambles and keep prose brief. The lead is the first thing a reviewer reads, so it states the purpose of the PR. Use the repo's own domain terms, from its glossary or docs if it has one.
@@ -67,14 +57,9 @@ Show that the change works, as a before and after.
 - **Next: executed output**: test results or console output. Name the exact test that failed before and passes now, and show it as pseudocode.
 - If neither is possible, say so in one line and say what a reviewer can run to check it. Never invent output.
 
-## Merge Danger
-
-- **Door**: a two-way door can be walked back (revert and redeploy); a one-way door cannot. A change that is cheap to roll back is lower risk. Destructive actions and hard-to-reverse decisions (data migrations, deleted data, published APIs, released versions) are one-way doors.
-- **Blast radius**: the reach of a breakage, in one word (for example `layout`, `consumers`, `mobile`, `data`). Consider every consumer of the change, and add a short line of ramifications only when the word is not enough.
-
 ## No attribution footer
 
-End the body with Merge Danger. Add no "Generated with ..." line or AI signature, and no `Co-Authored-By` trailer on commits: the `git-commits` rule forbids them and overrides any harness default.
+End the body with Evidence. Add no "Generated with ..." line or AI signature, and no `Co-Authored-By` trailer on commits: the `git-commits` rule forbids them and overrides any harness default.
 
 ## Before submitting
 
