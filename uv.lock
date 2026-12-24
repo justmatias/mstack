@@ -64,7 +64,7 @@ wheels = [
 
 [[package]]
 name = "mstack"
-version = "10.1.0"
+version = "10.2.0"
 source = { virtual = "." }
 
 [package.dev-dependencies]
