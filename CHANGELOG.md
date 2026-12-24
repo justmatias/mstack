@@ -2,6 +2,25 @@
 
 <!-- version list -->
 
+## v10.1.0 (2026-12-24)
+
+### Chores
+
+- **deps-dev**: Bump pyyaml from 6.0.4 to 6.0.5
+  ([#146](https://github.com/justmatias/mstack/pull/146),
+  [`e1033a8`](https://github.com/justmatias/mstack/commit/e1033a88d5b346b5c238b10e740937fae3e23a66))
+
+### Features
+
+- **setup**: Scope Claude Code rules with paths
+  ([`1029788`](https://github.com/justmatias/mstack/commit/1029788935c532ea38da9469048ec2ee75e6a6e9))
+
+### Refactoring
+
+- **rules**: Group rules by language
+  ([`cf9bfbd`](https://github.com/justmatias/mstack/commit/cf9bfbd138d0a644f74dd7de07103f1ff9104e28))
+
+
 ## v10.0.0 (2026-12-24)
 
 ### Refactoring
