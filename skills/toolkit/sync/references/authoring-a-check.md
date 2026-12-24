@@ -2,11 +2,11 @@
 
 The recipe for turning one checkable prose rule into a check. `sync`, `reflect` and `correct` all follow it.
 
-Use the project's [rulepack](https://github.com/justmatias/rulepack) installation for automated checks. If unavailable, report the missing dependency and link to its installation guide. Run `mstack coverage` separately to verify prose references. Both tools read the repo's paths from `.rulepack.toml` (`sgconfig`, `importlinter`, `[scan]`) when it exists; run `rulepack config` to see them. `mstack coverage` takes the rules folder from `--rules-dir` (default `.cursor/rules/`). Write checks under the folder of the configured sgconfig (default `lint/sgconfig.yml`) and rules in the repo's rules folder. Pass paths in the work repo as absolute paths or relative to the current directory.
+Use the project's [rulepack](https://github.com/justmatias/rulepack) installation for automated checks. If unavailable, report the missing dependency and link to its installation guide. Verify prose `## Checks` references directly. Read the repo's paths from `.rulepack.toml` (`sgconfig`, `importlinter`, `[scan]`) when it exists; run `rulepack config` to see them. Write checks under the folder of the configured sgconfig (default `lint/sgconfig.yml`) and rules in the repo's rules folder (default `.cursor/rules/`). Pass paths in the work repo as absolute paths or relative to the current directory.
 
 ## 0. Blocking check or LLM review?
 
-Run `rulepack packs list` first (a git source missing from `rulepack.lock` needs `rulepack packs lock` before it lists; it writes the lock, so ask the user first). If a pack from a declared source covers the practice, select it in `.rulepack.toml` and lock a new git source. Copying it into the repo makes a second copy that drifts. Name its check in `enforced-by:` only when `mstack coverage` can see that id.
+Run `rulepack packs list` first (a git source missing from `rulepack.lock` needs `rulepack packs lock` before it lists; it writes the lock, so ask the user first). If a pack from a declared source covers the practice, select it in `.rulepack.toml` and lock a new git source. Copying it into the repo makes a second copy that drifts. Name its check in `enforced-by:` only when the repo's coverage check can resolve pack ids.
 
 Decide this before you pick a tool. A static check costs a YAML file, its tests, its false positives and every exception people add to dodge it, so it has to be worth that. A rule with `enforcement: llm-review` costs only its prose: the reviewer reads it on every PR.
 

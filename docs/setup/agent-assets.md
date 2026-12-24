@@ -21,3 +21,27 @@ Gemini CLI and Antigravity share the skills in `~/.agents/skills/` with Codex. T
 ```
 
 When the manifest already exists, setup preserves its other entries and backs it up before adding this path.
+
+## Rules
+
+Source rules live in `rules/<name>.mdc`. When installing a rule for a tool that does not load `.mdc` frontmatter:
+
+1. Remove the YAML frontmatter block (`---` ... `---`).
+2. Remove the `## Checks` section (from `## Checks` until the next `## ` heading or end of file) and trim surrounding blank lines.
+3. If the frontmatter defines `globs`, prepend `Applies to files matching \`<glob>\`.` followed by a blank line (join list globs with `, `, each in backticks).
+4. If the frontmatter defines `metadata.adapted-from*` or `metadata.inspired-by*`, append the credit lines at the end after a blank line:
+   - `Adapted from <value> License: <upstream-license or license>.` (omit ` License: ...` when neither is present)
+   - `Inspired by <value>`
+5. End with a single trailing newline.
+
+For **Claude Code**, write each rendered rule to `~/.claude/rules/<name>.md`. For **Cursor**, print the rendered rules with each rule's `description` as a heading for the user to paste into Cursor Settings → Rules → User Rules.
+
+For **Codex** (`<codex>/AGENTS.md` or non-empty `<codex>/AGENTS.override.md`) and **Gemini CLI / Antigravity** (`~/.gemini/GEMINI.md`), join every rendered rule in `rules/*.mdc` sorted by filename with a blank line between rules, and wrap the block in markers:
+
+```markdown
+<!-- mstack:begin -->
+
+<rendered rules separated by blank lines>
+
+<!-- mstack:end -->
+```

@@ -9,9 +9,9 @@ description: "Sync the team's prose rules (.cursor/rules, AGENTS.md, CLAUDE.md, 
 
 Keep the rules folder focused on judgment guidance. Enforce checkable standards with existing linters or the repo's configured checks. Remove prose a check already enforces. Checks can stand alone. Verify any links either side declares.
 
-The paths here are the defaults; a repo may move them. Run `rulepack config` to see the configured `sgconfig` (default `lint/sgconfig.yml`), and find the rules folder (default `.cursor/rules/`). Use those, and pass a non-default rules folder to `mstack coverage --rules-dir`.
+The paths here are the defaults; a repo may move them. Run `rulepack config` to see the configured `sgconfig` (default `lint/sgconfig.yml`), and find the rules folder (default `.cursor/rules/`).
 
-References: [rule format](references/rule-format.md), [authoring a check](references/authoring-a-check.md), [discovery](references/discovery.md). Use the project's rulepack installation for linting and `mstack coverage` for prose references.
+References: [rule format](references/rule-format.md), [authoring a check](references/authoring-a-check.md), [discovery](references/discovery.md). Use the project's rulepack installation for linting and verify prose check references directly.
 
 ## Modes
 
@@ -46,13 +46,13 @@ Apply the static-check criteria in step 0 of [authoring-a-check](references/auth
 
 ## 4. Compute drift
 
-Run the mechanical part:
+First check the mechanical links across every `.mdc` rule, ast-grep YAML, `.importlinter` contract and `.pre-commit-config.yaml` hook:
 
-```bash
-mstack coverage --json
-```
+- every `.mdc` has valid frontmatter (and complete upstream credit if adapted) and a `## Checks` section;
+- every `enforced-by:` id exists as a local ast-grep rule or import-linter contract, and every `enforced-by-hook:` id exists in `.pre-commit-config.yaml`;
+- every ast-grep `metadata.source` points to an existing prose rule that lists its id under `## Checks`.
 
-Let `mstack coverage --json` name the mechanical issues, including `credit` and `invalid-frontmatter`. Then compare semantically: for each rule with checks, read the YAML and its tests and decide whether they still enforce what the prose says. Put every rule in one category:
+Then compare semantically: for each rule with checks, read the YAML and its tests and decide whether they still enforce what the prose says. Put every rule in one category:
 
 | Category | Meaning |
 | --- | --- |
@@ -72,11 +72,11 @@ Show one table, then wait for explicit approval. The user may approve a subset.
 | Rule (file:line) | Category | Action | Files |
 | --- | --- | --- | --- |
 
-In `--check` mode, print the table, write nothing, and fail if any row is not `ok`. Run `mstack coverage` separately from `rulepack lint` to check prose references.
+In `--check` mode, print the table, write nothing, and fail if any row is not `ok`.
 
 ## 6. Apply what was approved
 
-- `new` covered by a pack: add the pack to `packs` in `.rulepack.toml` if it is not selected yet, run `rulepack packs lock` when the source is a new git source, and write no local check. Add `- enforced-by: <pack check id>` only when `mstack coverage` can see that id. Today coverage reads local YAML and import-linter contracts, not pack checks.
+- `new` covered by a pack: add the pack to `packs` in `.rulepack.toml` if it is not selected yet, run `rulepack packs lock` when the source is a new git source, and write no local check. Add `- enforced-by: <pack check id>` only when the repo's coverage check can resolve pack ids (otherwise keep local `enforced-by:` for local YAML and import-linter contracts).
 - `new`, `stale` otherwise: follow [authoring-a-check.md](references/authoring-a-check.md) end to end, including the synthetic invalid case and the full-scan cleanup before enabling the check.
 - `broken-link`: repair a link that connects distinct guidance to a check. Otherwise remove the link and keep the standalone check.
 - `duplicate`: remove the repeated prose. Use the existing linter when it covers the standard.

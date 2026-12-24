@@ -29,7 +29,7 @@ Why: one sentence on why the team follows the rule.
 - `alwaysApply`: `true` only for rules that apply to every request.
 - One bullet per atomic rule: one verifiable statement each.
 - A `Why:` line for the guidance that a reviewer needs.
-- A rule adapted from another repo (through `integrate`) also carries its credit in the frontmatter: `license`, and `metadata.adapted-from`, `upstream-commit` (a 40-character sha) and `upstream-license`, the same keys as a skill. `mstack coverage` reports `credit` when they are incomplete, and `mstack render-rule` keeps the credit as the last lines of the installed rule.
+- A rule adapted from another repo (through `integrate`) also carries its credit in the frontmatter: `license`, and `metadata.adapted-from`, `upstream-commit` (a 40-character sha) and `upstream-license`, the same keys as a skill. Keep these complete; when rendering a rule for tools without frontmatter, keep the credit as the last lines of the installed rule.
 
 ## The `## Checks` section
 
@@ -41,9 +41,9 @@ Every `.mdc` ends with a `## Checks` section. Each line is one of:
 | `- enforced-by-hook: <id>` | A pre-commit hook with `id: <id>` in `.pre-commit-config.yaml` (any repo, `local` ones included), for a rule an existing linter enforces: shellcheck, gitleaks, `no-commit-to-branch`, a commit-message check. |
 | `- enforcement: llm-review` | Judgment rule: no deterministic check. The LLM reviewer on the PR comments on it. |
 
-Use `enforced-by-hook:` only when no ast-grep rule or import-linter contract can express the rule and a pinned linter already does; it is its own keyword, so a hook and an ast-grep rule may share an id. `mstack coverage` reports `unknown-hook` when the id is not configured (or there is no `.pre-commit-config.yaml`; `--pre-commit-config` names another file). Hooks have no `metadata.source`, so only rule → hook is checked, and a hook skipped with `SKIP` still counts as configured.
+Use `enforced-by-hook:` only when no ast-grep rule or import-linter contract can express the rule and a pinned linter already does; it is its own keyword, so a hook and an ast-grep rule may share an id. Every `enforced-by-hook:` id must exist in `.pre-commit-config.yaml`. Hooks have no `metadata.source`, so only rule → hook is checked, and a hook skipped with `SKIP` still counts as configured.
 
-A file may mix these when some bullets are checkable and others are judgment. A rule with no Checks section is drift: `mstack coverage` fails on it.
+A file may mix these when some bullets are checkable and others are judgment. A rule with no Checks section is drift.
 
 ## `metadata.source` in the YAML
 
@@ -64,7 +64,7 @@ rule:
   pattern: print($$$ARGS)
 ```
 
-When an ast-grep check declares `metadata.source`, `mstack coverage` verifies that the file exists and lists the id in its Checks section.
+When an ast-grep check declares `metadata.source`, the target prose rule must exist and list the id in its Checks section.
 
 Path-matching facts (ast-grep 0.51): `files`/`ignores` globs match the path exactly as it was passed to `ast-grep scan`. Write them as `**/<folder>/**` so relative and absolute paths both match.
 

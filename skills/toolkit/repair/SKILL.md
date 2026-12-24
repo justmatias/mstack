@@ -1,75 +1,67 @@
 ---
 name: repair
-description: "Close the gaps mstack doctor reports on this machine: run mstack doctor --json, apply the reported fixes with a backup, ask before touching the user's own edits or software, and rerun doctor until it has no errors or two rounds fix nothing. Use for /repair, fix mstack doctor, doctor shows warnings, doctor says ask your agent, or mstack is out of date or broken."
+description: "Audit and repair installed mstack skills, rules and agents on this machine against a local mstack checkout: find missing, drifted, malformed or duplicate copies, apply fixes with a backup, ask before touching the user's own edits or software, and re-verify until clean. Use for /repair, audit mstack setup, fix drifted skills or rules, repair mstack, prune old mstack backups, or check if mstack is out of date."
 disable-model-invocation: true
 ---
 
 # Repair
 
-`mstack doctor` only reports. This skill acts on its report: it turns every error and warning into the fix that closes it, applies it, and checks again. It changes only what doctor flagged, never runs the full setup, and never overwrites or deletes anything without a backup.
+Audit this machine's installed mstack skills, rules and agents against the local mstack checkout, fix the gaps with backups, and verify until clean. Change only what is out of line, never run a full interactive setup unless needed, and never overwrite or delete anything without a backup.
 
-## 1. Run doctor
+## 1. Locate the checkout and target tools
 
-1. Run `mstack doctor --json` (add `--tool` with the named tools separated by commas, and `--online` if they asked about updates). If `mstack` is not on `PATH`, or it fails to start, the CLI is the first gap: go to the `cli` row in step 2, then run doctor again.
-2. Read `checkout`, `tool` and `platform` from the JSON, and keep every result whose `status` is not `ok`. `<mstack>` below is that `checkout`: the setup instructions this skill defers to are in `<mstack>/.agents/skills/setup-mstack/SKILL.md`, which is never installed, so read it from there.
-3. If nothing is left, say so in one line and stop.
+1. Find `<mstack>`: if the current workspace has `skills/`, `rules/` and `.agents/skills/setup-mstack/SKILL.md`, use it; otherwise ask the user for the path to their local mstack checkout.
+2. Read `<mstack>/.agents/skills/setup-mstack/SKILL.md` and `<mstack>/docs/setup/agent-assets.md` for the authoritative destination folders, sharing rules and `.mdc` rendering rules.
+3. Determine which tools to audit: use the tools the user named (`claude`, `cursor`, `codex`, `gemini`), or default to every tool whose user folder exists (`~/.claude`, `~/.cursor`, `$CODEX_HOME` or `~/.codex`, `~/.gemini`).
 
-## 2. Map each result to its fix
+## 2. Audit the machine
 
-Group the results by `group` and `check`, and pick the fix from this table. A result doctor adds later and this table lacks: use its `fix` field, or report it to the user.
+Check every category below and record each finding with its severity (`error` or `warning`) and proposed fix. Never modify anything yet.
 
-| Group / check | Fix | Ask first? |
-| --- | --- | --- |
-| `tools` / `uv`, `git`, `gh` | Install it from the link in `fix`, with the package manager the machine already uses (`brew`, `apt`, `winget`) | Yes: it installs software |
-| `cli` / `mstack` | Use the command in `fix`. If an older `mstack` is already installed, add `--reinstall`. If another `mstack` comes first on `PATH`, say which one and where | Yes, once |
-| `drift` / `backups agents`, `backups rules` | Move each `<timestamp>` batch to `<the folder's parent>/.mstack-backups/<timestamp>/agents/` or `.../rules/`, then delete the empty `.mstack-backups` inside | No |
-| `source` / `checkout` (not found) | The same reinstall, from the checkout the user points you to. Ask where it is | Yes |
-| `source` / `checkout` (not a git repository) | Report it; do not run `git init` | No fix |
-| `source` / `uncommitted` | The user's work in progress. Report it; never commit, stash or discard it | No fix |
-| `skills` / `installed`, `rules` / `installed`, `drift` / any other | Step 3, for the named items only | Depends on the state |
-| `rules` / `frontmatter` | Back up the rule, then rewrite it with `mstack render-rule <mstack>/rules/<name>.mdc > ~/.claude/rules/<name>.md` | No |
-| `skills` / `valid` | If the skill is an mstack one, step 3 reinstalls it. If it is the user's own, show the issue and the smallest edit that fixes it | Yes, for the user's own skill |
-| `drift` / `rule codex`, `rule gemini` (error) | The checkout's combined rules do not render. Report the error | No fix |
-| `rules` / `codex`, `gemini`, `drift` / `rule codex`, `rule gemini` (warning) | Compare the block with `mstack render-rule --combined <mstack>`. Follow step 3 and the setup skill's Codex instructions for the file named in the report | Yes, for malformed markers or user edits |
-| `skills` / `duplicates` | Use the setup skill's folder choices. Back up and remove a redundant copy only if every selected tool can still load a copy and the user has approved removal of any personal edits | Yes, for personal edits |
-| `skills` / `discovery` | Ensure `~/.gemini/config/skills.json` has an `entries` item for `~/.agents/skills`; preserve existing entries and back up before editing | Yes, if the manifest already exists and needs a change |
-| `version` / `latest` | If `git -C <mstack> status --porcelain` is empty and the branch tracks `origin`, `git -C <mstack> pull --ff-only`; then reinstall the CLI and run doctor again: the drift rows that appear go through step 3. With uncommitted changes or a branch that is not the default, report it and stop | Yes: it changes the checkout |
-| `drift` / `rule <name>` (error) | The checkout's rule does not render: report it, it is a bug in the checkout | No fix |
+| Category | What to check | Fix | Ask first? |
+| --- | --- | --- | --- |
+| Checkout & tools | `git` available (and `gh` if used by skills); `<mstack>` is a git repo; check `git -C <mstack> status --porcelain` for uncommitted changes. If the user asked about updates, compare local `HEAD`/tags against `git -C <mstack> ls-remote --tags origin` | Report missing tools or uncommitted work (never commit, stash or discard). If behind and clean on the default branch, propose `git -C <mstack> pull --ff-only` | Yes, to install tools or pull the checkout |
+| Skills installed & drift | Every `<mstack>/skills/<group>/<name>/` exists in the expected flat folder (`~/.claude/skills/`, `~/.cursor/skills/` if not sharing, `~/.agents/skills/` for Codex/Gemini/Antigravity) and matches `<mstack>` | Step 3, for missing or drifted items only | Depends on state |
+| Skill validity | Each installed `SKILL.md` has valid YAML frontmatter, `name` matching the folder, non-empty `description`, and working relative links | Reinstall mstack skills via step 3; for user-owned skills, propose the smallest fix | Yes, for user-owned skills |
+| Duplicate skills | Cursor loads `~/.claude/skills/`, `~/.cursor/skills/` and `~/.agents/skills/`; Gemini CLI and Antigravity load `~/.agents/skills/` plus `~/.gemini/skills/`, `~/.gemini/config/skills/`, `~/.gemini/antigravity/skills/` and `~/.gemini/antigravity-cli/skills/` | Back up and remove redundant copies only when every selected tool can still load one copy | Yes, for any personal edits |
+| Antigravity discovery | When `gemini` is selected, `~/.gemini/config/skills.json` contains an `entries` item with `"path": "~/.agents/skills"` | Create the manifest if missing, or back up and merge the entry while preserving other entries | Yes, if the manifest exists and has user edits |
+| Claude Code rules | Every `<mstack>/rules/*.mdc` exists at `~/.claude/rules/<name>.md` without YAML frontmatter and matches the rendered rule | Step 3 (or rewrite from rendered `.mdc` with a backup if frontmatter is present) | Depends on state |
+| Codex & Gemini rules | Active Codex file (non-empty `<codex>/AGENTS.override.md`, else `<codex>/AGENTS.md`) and `~/.gemini/GEMINI.md` each contain exactly one well-formed `<!-- mstack:begin -->` ... `<!-- mstack:end -->` block matching the rendered combined rules | Replace only the managed block (or append if missing), preserving all user text outside it | Yes, for malformed markers or user edits inside the block |
+| Agents | Claude Code (`~/.claude/agents/`), Cursor (`~/.cursor/agents/` if not sharing), Codex (`<codex>/agents/*.toml`), Antigravity (`~/.gemini/config/agents/`) match `<mstack>/agents/` | Step 3 | Depends on state |
+| Backups | Look for `.mstack-backups/` placed *inside* a `rules/` or `agents/` folder (tools load files inside those folders). If the user asked to prune old backups, find timestamped `<YYYYMMDD-HHMMSS>` batches older than 30 days across tool folders while keeping the newest batch in each location | Move misplaced batches to `<folder's parent>/.mstack-backups/<timestamp>/rules/` or `.../agents/`. Preview sizes and prune eligible batches when asked | No for moving misplaced backups; yes before deleting old backups |
 
-## 3. Bring installed items back in line
+If nothing is out of line, say so in one line and stop.
 
-For each skill, rule or agent doctor named, compare mstack's version with the installed one, and decide what happened. Follow steps 2 and 4 of the setup skill for these items only, without its full inventory:
+## 3. Classify each missing or drifted item
+
+For each skill, rule or agent that differs from `<mstack>`, compare the installed copy with `<mstack>` and its git history (`git -C <mstack> log -p -- <path>`), following steps 2 and 4 of `setup-mstack`:
 
 | What you find | Action |
 | --- | --- |
-| Not installed (`installed` error) | Install it, without asking |
-| The installed copy equals an older mstack version (`git -C <mstack> log -p -- <path>`): only mstack moved on | Update it with a backup, without asking |
-| The installed copy has changes mstack never had: the user's own edit | Ask, with the diff and a recommendation: keep, update or combine. Keeping leaves the `drift` warning, and that is fine |
+| Not installed | Install it, without asking |
+| Installed copy matches an older mstack commit (only mstack moved on) | Update it with a backup, without asking |
+| Installed copy has changes mstack never had (user's own edit) | Ask with the diff and a recommendation: keep, update or combine. Keeping leaves intentional drift, and that is fine |
 
 Always:
 
-- **Back up first**, into `<folder>/.mstack-backups/<UTC timestamp>/<name>` inside the folder the item came from, with the timestamp as `YYYYMMDD-HHMMSS`, never as `<name>.bak` next to it. A rule or an agent goes beside its folder instead, into `<its parent>/.mstack-backups/<UTC timestamp>/rules/<name>` or `.../agents/<name>`: the tools load every file under a rules or agents folder, backups included.
-- For `skills` / `discovery`, if `~/.gemini/config/skills.json` is missing, create it with the shared skills path. If it exists, preserve all other entries; ask before changing a user-edited manifest.
-- Install rules with `mstack render-rule`, never by hand, or doctor reports them as drift again.
-- Use the setup skill's folder choices for the selected tools.
+- **Back up first**, into `<folder>/.mstack-backups/<YYYYMMDD-HHMMSS UTC>/<name>`. Place rule and agent backups beside their folder (`<folder's parent>/.mstack-backups/<timestamp>/rules/<name>` or `.../agents/<name>`) so tools never load them. Back up shared files (`AGENTS.md`, `GEMINI.md`, `skills.json`) whole. Never `<name>.bak`.
+- Render `.mdc` rules strictly according to `<mstack>/docs/setup/agent-assets.md`.
+- Respect `<mstack>/.agents/skills/setup-mstack/SKILL.md` folder-sharing rules for the selected tools.
 
 ## 4. Show the plan and wait
 
-Before changing anything, show one table: each doctor result, the fix you will apply, and whether it needs an answer. Apply the rows that need none after one approval for the batch, and ask the others one at a time with your recommendation and one line of why.
+Before changing anything, show one table: each finding, the fix you will apply, and whether it needs an answer. Wait for approval of the batch, and ask items that need a decision one at a time with your recommendation and one line of why.
 
-## 5. Apply and check again
+## 5. Apply and verify again
 
-Apply the approved fixes in this order: tools, CLI, checkout and version, platform, then installed items (a reinstalled CLI or a pulled checkout changes what drifts). Then run `mstack doctor` again.
-
-- Repeat from step 2 for any new or remaining error. Stop after two rounds that fix nothing, and report what is left and why.
-- A warning may stay when it is the user's choice: their uncommitted work, an item they chose to keep (it stays as `drift`), a declined optional tool. Name each one.
+Apply the approved fixes in this order: tools, checkout update (if requested; re-audit drift after pulling), misplaced backups, then installed skills, rules, agents and manifests. Re-run the step 2 checks until no errors remain (stop after two rounds that fix nothing and report what is left and why).
 
 ## 6. Reply
 
-A short list. Leave out empty lines:
+A short list, leaving out empty lines:
 
-- Doctor before and after: the error and warning counts.
-- Fixed: each result and what closed it (for example "`drift skill sync`: updated, backed up").
-- Left on purpose: each remaining warning and why.
-- Needs the user: what only they can do (install a tool, open a new session so the tools load the new skills).
-- Backups: `<folder>/.mstack-backups/<timestamp>/`, and for rules and agents `<their folder's parent>/.mstack-backups/<timestamp>/rules/` or `.../agents/`.
+- Findings before and after: error and warning counts.
+- Fixed: each item and what closed it (for example "`drift skill sync`: updated, backed up").
+- Left on purpose: each remaining difference and why.
+- Needs the user: what only they can do (install a tool, paste Cursor rules, open a new session so tools reload skills).
+- Backups: paths created or pruned.

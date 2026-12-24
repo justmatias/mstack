@@ -33,8 +33,6 @@ git ls-files '.cursor/rules/**' .cursorrules AGENTS.md CLAUDE.md GEMINI.md '.cla
 | `.importlinter` | `[importlinter:contract:<id>]` sections. |
 | `# ast-grep-ignore` comments | Exceptions, each under a `# rule-exception:` line. |
 
-`mstack coverage --json` reads all of these and reports the mechanical drift.
-
 ## User rules (only on request)
 
 | Source | Environment |
@@ -43,8 +41,6 @@ git ls-files '.cursor/rules/**' .cursorrules AGENTS.md CLAUDE.md GEMINI.md '.cla
 | `~/.claude/CLAUDE.md`, `~/.claude/rules/*.md` | Claude Code user memory |
 | `~/.codex/AGENTS.md` or the non-empty `AGENTS.override.md`. `CODEX_HOME` overrides the folder | Codex user instructions |
 | `~/.gemini/GEMINI.md`; Antigravity also `~/.gemini/AGENTS.md` and `~/.gemini/config/` | Gemini CLI and Antigravity user instructions |
-
-`mstack platform` prints the folder each tool uses.
 
 User rules are personal. Read them only when asked, and never copy them into a repo without confirmation.
 

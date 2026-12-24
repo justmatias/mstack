@@ -17,7 +17,7 @@ The operator keeps correcting agents in this repo for the same mistakes. Change 
 
 Assume every contributor is an agent that sees only the files it opened, copies the nearest example, and takes the shortest path that compiles. Design the repo so a change that looks right from one file is right for the whole repo.
 
-Shared references: [rule format](../sync/references/rule-format.md), [authoring a check](../sync/references/authoring-a-check.md), [discovery](../sync/references/discovery.md). Use the project's rulepack installation for linting and `mstack coverage` for prose references.
+Shared references: [rule format](../sync/references/rule-format.md), [authoring a check](../sync/references/authoring-a-check.md), [discovery](../sync/references/discovery.md). Use the project's rulepack installation for linting and verify prose check references directly.
 
 ## Find the mistake classes
 
