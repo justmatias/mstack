@@ -1,6 +1,6 @@
 # How to use mstack
 
-This is the end-to-end workflow: set up a machine once, adopt rules as checks in a repo, then turn recurring corrections into automated checks or guidance for review. The [README](../README.md) has the reference tables; [`src/mstack/README.md`](../src/mstack/README.md) documents every command and flag.
+This is the end-to-end workflow: set up a machine once, adopt rules as checks in a repo, then turn recurring corrections into automated checks or guidance for review. The [README](../README.md) has the reference tables.
 
 mstack works the same on Linux, macOS and Windows, with Claude Code, Cursor or both, so you can bring it to any machine you work on.
 
@@ -19,12 +19,12 @@ flowchart LR
 
 - An `.mdc` file gives agents guidance for decisions that automated checks leave open.
 - Each rule ends with a `## Checks` section that names how it is enforced: `enforced-by: <id>` (an ast-grep rule or an import-linter contract), `enforced-by-hook: <id>` (a pre-commit hook such as gitleaks), or `enforcement: llm-review` (a judgment call that only a reviewer can check).
-- A check can stand on its own. If an ast-grep check declares `metadata.source`, `mstack coverage` verifies the prose file exists and lists the check.
-- `rulepack lint` runs the checks' own tests, the scan, invalid fixture checks and pack manifest validation, and `mstack coverage` checks that prose and checks agree. In this repo, `uv run poe lint-rules` runs both, the same way locally, in pre-commit and in CI.
+- A check can stand on its own. If an ast-grep check declares `metadata.source`, the target prose file should exist and list the check.
+- `rulepack lint` runs the checks' own tests, the scan, invalid fixture checks and pack manifest validation. In this repo, `uv run poe lint-rules` runs it the same way locally, in pre-commit and in CI.
 
 ## 1. Set up a machine (once per machine)
 
-You need git, [`uv`](https://docs.astral.sh/uv/), and Claude Code or Cursor.
+You need git and at least one supported AI coding tool (Claude Code, Cursor, Codex, Gemini CLI or Antigravity).
 
 ```bash
 git clone https://github.com/justmatias/mstack
@@ -34,15 +34,14 @@ claude "set up mstack"          # Cursor, opencode: /setup-mstack; Codex: $setup
 
 The setup skill (`.agents/skills/setup-mstack/`) runs from the checkout and is never installed. It:
 
-1. installs the `mstack` CLI (`uv tool install --editable <checkout>`);
-2. asks which tools you use, and runs `mstack platform` to find their folders;
-3. compares every skill, rule and agent with what you already have, and shows one plan;
-4. asks only where your own setup differs, backs up anything it replaces to `<folder>/.mstack-backups/<timestamp>/` (a rule or an agent beside its folder, where no tool loads it), and applies the plan;
-5. runs `mstack doctor` until it reports no errors.
+1. asks which tools you use and resolves their folders;
+2. compares every skill, rule and agent with what you already have, and shows one plan;
+3. asks only where your own setup differs, backs up anything it replaces to `<folder>/.mstack-backups/<timestamp>/` (a rule or an agent beside its folder, where no tool loads it), and applies the plan;
+4. verifies that every selected tool has the expected skills, rules, agents and manifests without unexpected duplicates.
 
-Rules reach Claude Code as `~/.claude/rules/<name>.md`, in the form `mstack render-rule` prints. Cursor keeps user rules in its settings, so for Cursor the skill prints them for you to paste.
+Rules reach Claude Code as `~/.claude/rules/<name>.md`, rendered according to [`docs/setup/agent-assets.md`](setup/agent-assets.md). Cursor keeps user rules in its settings, so for Cursor the skill prints them for you to paste.
 
-**Verify any time:** `mstack doctor` checks the tools, the CLI, the checkout, every skill and rule, and whether an installed copy drifted from the checkout. `/repair` applies the fixes it prints.
+**Verify any time:** `/repair` checks the checkout and every installed skill, rule and agent for drift, duplicates or broken setup, and applies fixes with backups.
 
 ## 2. Adopt rules as checks in a repo (once per repo)
 
@@ -50,7 +49,7 @@ Rules reach Claude Code as `~/.claude/rules/<name>.md`, in the form `mstack rend
 2. **Turn the existing rules into checks.** Run `/sync`. It reads the repo's rules (`.cursor/rules/`, `AGENTS.md`, `CLAUDE.md`, copilot instructions), splits them into atomic statements, and sorts each one into **pattern** (ast-grep), **architecture** (import-linter) or **judgment** (`llm-review`). For each checkable rule it writes the check, its tests and a synthetic copy of a real past mistake that the check must catch. Nothing is written before you approve the plan.
 3. **Pick the severity.** A new check with no existing violations ships as `error`. A check that existing code still breaks ships as `warning`: the full scan tolerates the old instances, while the changed-files scan fails on new or touched code.
 
-Run `rulepack config` to see the check paths the repo uses, from `.rulepack.toml`. `mstack coverage` reads the prose rules from `.cursor/rules/` unless `--rules-dir` names another folder (`rules/` in this repo).
+Run `rulepack config` to see the check paths the repo uses, from `.rulepack.toml`. In this repo, prose rules live in `rules/` instead of `.cursor/rules/`.
 
 ## 3. The daily loop
 
@@ -134,8 +133,7 @@ Rules and checks hold coding practices, never business names, values, URLs or co
 ## 4. Keep machines up to date
 
 1. `git pull` in the checkout.
-2. Run the setup again (`claude "set up mstack"`). Copies only mstack changed are updated with a backup; it asks before touching your own edits.
-3. `mstack doctor` confirms the result; `mstack doctor --online` also tells you when a newer release is out. `/repair` fixes whatever doctor reports, without running the full setup.
+2. Run the setup again (`claude "set up mstack"`) or `/repair`. Copies only mstack changed are updated with a backup; the agent asks before touching your own edits.
 
 ## 5. Work on mstack itself
 
@@ -143,11 +141,10 @@ Rules and checks hold coding practices, never business names, values, URLs or co
 uv sync                          # dev dependencies
 uv run pre-commit install        # pre-commit hooks
 uv run poe lint-rules-changed    # checks also run on pull requests
-uv run poe test                  # pytest
 ```
 
 - **Add a rule to mstack.** Put review guidance in `rules/<name>.mdc`. Put a new automated check and its cases under `lint/`. Add a sample that breaks the check under `fixtures/invalid/`. Code in `fixtures/valid/` must stay clean.
-- **Add a skill:** a folder in a topic group, `skills/<group>/<name>/` (`toolkit`, `planning`, `code`, `shipping`, `session` or `learning`), with a `SKILL.md`; `mstack skills-check` validates it. An adapted skill carries its upstream credit in the frontmatter.
+- **Add a skill:** a folder in a topic group, `skills/<group>/<name>/` (`toolkit`, `planning`, `code`, `shipping`, `session` or `learning`), with a `SKILL.md`. An adapted skill carries its upstream credit in the frontmatter.
 - **Agents** go in `agents/`. See [agent-assets.md](setup/agent-assets.md) for the format.
 - **Planned work** is tracked in GitHub issues.
 - **Releases** are automatic: each pull request gets a release commit from semantic-release, based on its title's Conventional Commits type (`feat` is a minor release, `fix` and `perf` a patch, `!` a major), and merging it tags the release.

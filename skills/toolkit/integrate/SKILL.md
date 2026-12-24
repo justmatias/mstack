@@ -73,12 +73,12 @@ Follow [drafting.md](references/drafting.md).
 
 ## 7. Review, apply and verify
 
-1. Skills: `mstack skills-check <tmp>/draft` (`--profile generic` outside the mstack checkout); a sibling-skill link only resolves if that skill is in the draft too. Rules: `mstack render-rule <tmp>/draft/rules/<name>.mdc` converts with the credit at its end.
+1. Skills: verify every draft skill's frontmatter (`name` kebab-case matching folder, non-empty `description` under 1024 characters, valid credit), relative links (including sibling links `../<name>/...`), and that no auxiliary files under `references/` or `scripts/` are unlinked. Rules: verify frontmatter, `## Checks`, and upstream credit (matching `docs/setup/agent-assets.md` when rendered).
 2. Grep the draft for upstream identifiers, URLs, hosts and emails. Only the frontmatter credit may keep them.
 3. Show `diff -ru` against the upstream item, and for a merge or rebase against the current target.
 4. After explicit approval of that diff, move what you would overwrite or remove to `<target>/.mstack-backups/<YYYYMMDD-HHMMSS UTC>/<name>`. Back up a rule beside the rules folder instead (`<target's parent>/.mstack-backups/<timestamp>/rules/<name>`), since tools load every file under it. Never `<name>.bak`. Then copy the draft in.
 5. Rules: run `sync` on the target so each rule gets its proven check.
-6. Verify `mstack skills-check <target>`, and `mstack coverage` for rules. In the mstack checkout also update the `README.md` Skills row, and run `uv run poe test` and `uv run poe lint-rules-changed`.
+6. Verify every installed skill's frontmatter and links, and every rule's `## Checks` references. In the mstack checkout also update the `README.md` Skills row, and run `uv run poe lint-rules-changed`.
 
 Delete the temp clone and drafts.
 

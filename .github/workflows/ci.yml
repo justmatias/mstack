@@ -50,11 +50,6 @@ jobs:
           BASE_REF: origin/${{ github.base_ref }}
         run: uv run poe lint-rules-changed
 
-      # Includes test_every_invalid_fixture_is_caught: each file in
-      # fixtures/invalid/ must still be flagged, so the checks can't go silent.
-      - name: Tests
-        run: uv run poe test
-
   security:
     name: Dependency vulnerability scan
     runs-on: ubuntu-latest
