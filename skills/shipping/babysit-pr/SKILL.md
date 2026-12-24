@@ -12,7 +12,7 @@ metadata:
 
 Take a pull request from "pushed" to "ready": CI is green, review feedback is handled, and the branch is current. Review bots help even when they are not always right, so treat their findings as claims to check.
 
-This skill does not merge. Whether to merge is decided by the caller (for example [full-send](../full-send/SKILL.md)) or by the user.
+This skill does not merge. That is up to the user.
 
 ## Waiting
 
@@ -20,7 +20,8 @@ Use one watcher per PR, and never a tight loop: every watcher on a GitHub accoun
 
 1. First handle what already exists: failing checks, unresolved threads, new comments.
 2. Then wait for the next change with one of these, never two at once on the same PR:
-   - **Claude Code:** the `Monitor` tool with an until-loop that polls `gh pr checks <n>` and the PR's comments every 30 seconds or more and prints one line per real change (a check failed, all checks finished, a new comment, review or thread reply from someone other than you, the base moved, the PR merged or closed). Remember what you already reported so a restart does not replay it.
+   - **T3 Code:** `watch_pull_request`, then end the turn: it wakes you on a change. Call `unwatch_pull_request` before handing off or asking the user something.
+   - **Claude Code elsewhere:** the `Monitor` tool with an until-loop that polls `gh pr checks <n>` and the PR's comments every 30 seconds or more and prints one line per real change (a check failed, all checks finished, a new comment, review or thread reply from someone other than you, the base moved, the PR merged or closed). Remember what you already reported so a restart does not replay it.
    - **Anywhere else:** `gh pr checks <n> --watch --fail-fast` as one long command, then re-read the PR when it returns.
 3. Start the wait again after you push, after you handle an event, and after a resume.
 

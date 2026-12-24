@@ -4,6 +4,32 @@ Skills, rules and agents for AI coding tools. Setup installs them on your machin
 
 **New here?** [`docs/workflow.md`](docs/workflow.md) walks through the whole workflow: setting up a machine, adopting rules as checks in a repo, and the daily loop.
 
+## From an issue to a pull request
+
+`/ship` takes a GitHub issue or a Markdown spec to a pull request that is ready for you to merge, by running the other skills in order:
+
+```text
+/ship 123                    # a GitHub issue
+/ship docs/specs/export.md   # a Markdown spec
+/ship 123 full               # set the mode for one run
+```
+
+```mermaid
+flowchart TD
+    source["Issue or spec"] --> brief["<b>1. Frame</b><br/>brief: criteria and<br/>how to prove each"]
+    brief -. "too big" .-> split["split into issues,<br/>ship the first"]
+    brief --> decide["<b>2. Decide</b><br/>architect (full mode),<br/>grill-me (open decisions)"]
+    decide --> approve{{"You approve the brief"}}
+    approve --> build["<b>3. Build</b><br/>lean, AEL contract"]
+    build --> prove["<b>4. Prove</b><br/>each criterion, before and after<br/>open-pr as draft"]
+    prove --> review["<b>5. Review</b><br/>review-loop + babysit-pr"]
+    review -- "findings" --> build
+    review -- "all clear" --> report["<b>6. Hand off</b><br/>value, visual proof, criteria"]
+    report --> merge{{"You merge"}}
+```
+
+It runs **lite** by default, which asks you only about decisions that change the result. **Full** adds a design step, your approval of every brief and up to three review rounds. High-risk changes, such as auth or migrations, always run full. AEL, rulepack and CI steps run only in repositories that are set up for them. [`docs/workflow.md`](docs/workflow.md#ship-an-issue-or-a-spec) covers the modes and the settings.
+
 ## What's inside
 
 | Folder | What it is |
@@ -46,7 +72,7 @@ Skills live in six groups, which setup flattens on install:
 | `toolkit/` | `sync`, `reflect`, `correct`, `integrate`, `repair`, `agent-text-audit` |
 | `planning/` | `grill-me`, `sharpen`, `to-issues`, `research`, `architect`, `codebase-design`, `improve-codebase-architecture`, `codebase-audit` |
 | `code/` | `lean`, `lean-review`, `no-comments`, `diff-review` |
-| `shipping/` | `open-pr`, `review-loop`, `babysit-pr`, `full-send`, `full-stop`, `takeover`, `rework`, `modernize` |
+| `shipping/` | `ship`, `open-pr`, `review-loop`, `babysit-pr`, `takeover`, `rework`, `modernize` |
 | `session/` | `bro`, `unslop`, `ketchup`, `handoff`, `show-me-your-work` |
 | `learning/` | `how`, `why`, `teach`, `show-me` |
 
@@ -62,8 +88,7 @@ Skills live in six groups, which setup flattens on install:
 | `open-pr` | Open a pull request that is fast to review: problem-first title and body, a visual summary, before and after evidence, and a merge-danger note (one-way or two-way door, blast radius). |
 | `review-loop` | Loop an independent reviewer over a change: pick the reviewer from the agents and CLIs available, answer each finding with the smallest fix or evidence-backed pushback, and stop on approval, a stuck dispute or a 3-round budget. |
 | `babysit-pr` | Watch a pull request through CI and review with one watcher, verify each bot finding before acting, keep the PR small, and rebase when the base moves. |
-| `full-send` | Take a task to a merged PR unattended: prove the change, run the review loop, open and babysit the PR, merge once the gate passes. Only when you say "full send". |
-| `full-stop` | The same as `full-send`, but stop with the PR ready for you to merge and never merge it. Only when you say "full stop". |
+| `ship` | Take a GitHub issue or a Markdown spec to a PR ready for you to merge ([the workflow](#from-an-issue-to-a-pull-request)). Never merges. |
 | `takeover` | Finish someone else's PR, branch or agent thread toward its original goal: import their commits, modernize them, verify the result, and keep their credit. |
 | `show-me-your-work` | Keep an append-only decision log for unattended work, audit it against the transcript, and have another model flag what you should look at. |
 | `to-issues` | Move Markdown specs from the repo into GitHub issues, one per spec, with a permalink to the source and dependencies as issue references, then delete the files. Also splits an issue that bundles several specs. |

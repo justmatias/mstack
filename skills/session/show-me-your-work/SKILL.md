@@ -1,6 +1,6 @@
 ---
 name: show-me-your-work
-description: "Keep a reviewable decision trail for long-running or unattended work: an append-only TSV log with one row per decision (what, why, evidence, result), audited against the transcript and scanned by a reviewer from another model before handing back. Local by default; committed only when a reviewer needs the trail to trust the result. Use for /show-me-your-work, keep a decision log, autonomous or multi-phase runs, or when full-send, full-stop or another skill asks for an audit trail."
+description: "Keep a reviewable decision trail for long-running or unattended work: an append-only TSV log with one row per decision (what, why, evidence, result), audited against the transcript and scanned by a reviewer from another model before handing back. Local by default; committed only when a reviewer needs the trail to trust the result. Use for /show-me-your-work, keep a decision log, autonomous or multi-phase runs, or when another skill asks for an audit trail."
 disable-model-invocation: true
 license: MIT
 metadata:
