@@ -46,18 +46,20 @@ Take the mode from the invocation, else from the repository's settings, else lit
 
 This workflow needs only a shell, `git`, an authenticated `gh` and a way to read files. Everything else a harness offers is optional.
 
-| Role | Model | Does |
+| Role | Recommended | Does |
 | --- | --- | --- |
 | Lead | strongest | This conversation: the brief, the design, every decision, the proof of each criterion, the hand-off |
 | Explorer | fastest | Read-only lookups: where things live, who calls what, what the docs say |
 | Builder | mid-tier | Writes the code and tests from the brief, and the fixes |
 | Reviewer | strongest | A fresh context for each review round, never the lead |
 
-Before the first step that uses one, read [harnesses.md](references/harnesses.md): it names the models and tools for your harness and what to do when one is missing.
+Read [harnesses.md](references/harnesses.md) first: it names the models and tools for your harness and what to do when one is missing.
+
+**The user picks the models.** Before anything else, unless the invocation or the settings already name them, ask once which model each of the explorer, builder and reviewer uses. List the models this harness offers, preselect the recommended one for each role, and say which model is leading. One answer accepts all the recommendations. Skip the question when the harness cannot choose models.
 
 ## Repository setup
 
-Read the `## Ship` section of the repository's `AGENTS.md` or `CLAUDE.md`, if there is one. Every key is optional:
+Read the `## Ship` section of the repository's `AGENTS.md` or `CLAUDE.md`, and of the user's global instructions, if there is one. The repository wins, except for `models`, where the user's choice does. Every key is optional:
 
 ```markdown
 ## Ship
@@ -66,10 +68,10 @@ Read the `## Ship` section of the repository's `AGENTS.md` or `CLAUDE.md`, if th
 - verify: `uv run poe lint` and `uv run poe test`
 - high risk: `src/billing/`
 - skip: rulepack
-- models: builder opus
+- models: explorer haiku, builder sonnet, reviewer opus
 ```
 
-`models` changes the model of a role. Without `verify`, use the commands the repository documents or its CI runs. `skip` turns off a step from the table below, never the proof or the review.
+`models` answers the model question in advance. Without `verify`, use the commands the repository documents or its CI runs. `skip` turns off a step from the table below, never the proof or the review.
 
 | Step | Runs when |
 | --- | --- |

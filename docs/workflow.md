@@ -84,7 +84,7 @@ flowchart TD
 | Design with `architect` | No | When the change crosses modules |
 | Independent review | 1 round | Up to 3 rounds, 5 for sensitive changes |
 
-A run switches to full on its own when the change is high risk or when a lite review finds a blocker. Run it from a session on your strongest model, which leads and reviews; a mid-tier model builds and a fast one explores. In Claude Code those are Opus, Sonnet and Haiku.
+A run switches to full on its own when the change is high risk or when a lite review finds a blocker. Run it from a session on your strongest model, which leads. `/ship` then asks which models explore, build and review, recommending a fast, a mid-tier and the strongest one (in Claude Code: Haiku, Sonnet and Opus). To stop it asking, name them in the command or put the `models` line below in your global instructions.
 
 To change the defaults for a repository, add this section to its `AGENTS.md` or `CLAUDE.md`. Every line is optional:
 
@@ -95,7 +95,7 @@ To change the defaults for a repository, add this section to its `AGENTS.md` or 
 - verify: `uv run poe lint` and `uv run poe test`
 - high risk: `src/billing/`
 - skip: rulepack
-- models: builder opus
+- models: explorer haiku, builder sonnet, reviewer opus
 ```
 
 AEL runs when `.ael/` holds specs, rulepack when `.rulepack.toml` exists, and CI when the repository runs checks on pull requests. A step that does not apply is left out and named in the report. A step that applies but whose tool is missing stops the run.

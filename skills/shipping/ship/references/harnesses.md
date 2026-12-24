@@ -10,7 +10,7 @@ Use what your harness has. The steps, the gate and the report stay the same ever
 | Explorer | `haiku`, medium | The cheapest model that can search code |
 | Builder | `sonnet`, medium | A mid-tier coding model |
 
-Use aliases that follow new releases, never a versioned id. The `models` setting overrides a role. The lead is the model of this session: if it is weaker than the table says, say so once and continue.
+Use aliases that follow new releases, never a versioned id. These are the recommendations to offer; the user's pick wins. The lead is the model of this session: if it is weaker than the table says, say so once and continue.
 
 ## Working with subagents
 
