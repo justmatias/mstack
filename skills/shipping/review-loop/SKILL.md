@@ -1,7 +1,6 @@
 ---
 name: review-loop
 description: "Use an independent reviewer to improve a change or challenge a consequential proposal. Run one fresh-context reviewer per round, check every finding, apply the smallest fix or push back with evidence, and track outcomes. Use for /review-loop, review loop, loop a reviewer over this change, challenge this decision with an independent reviewer, or when another skill asks for a review loop."
-disable-model-invocation: true
 license: MIT
 metadata:
   adapted-from: "skills/sol-loop in t3dotgg/tstack (https://github.com/t3dotgg/tstack/tree/11e37a74d0a6868c121cd0910ab2b3bd9873b92a/skills/sol-loop). Thanks to Theo Browne for the original."

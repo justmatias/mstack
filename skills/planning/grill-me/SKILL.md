@@ -1,7 +1,6 @@
 ---
 name: grill-me
 description: "Interview the user relentlessly about a plan, design or decision until you share one understanding, asking in rounds: every question whose prerequisites are settled, each with your recommended answer. Facts you can look up are your job, decisions are theirs. Use for /grill-me, grill me, stress-test this plan, poke holes in this design, or when another skill needs to walk a decision tree with the user."
-disable-model-invocation: true
 license: MIT
 metadata:
   adapted-from: "skills/productivity/grill-me and skills/productivity/grilling in mattpocock/skills (https://github.com/mattpocock/skills/tree/abeeaf95660ba9e8b7c753eb38f441ca707a8823/skills/productivity/grill-me and skills/productivity/grilling). Thanks to Matt Pocock for the original."

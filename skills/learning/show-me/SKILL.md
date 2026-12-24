@@ -1,7 +1,6 @@
 ---
 name: show-me
 description: "Help the user understand the current topic visually: pseudocode, call trees, component trees, file trees, Mermaid diagrams, diffs, or one focused HTML page, whichever is the smallest view that makes the point. Use for /show-me, draw it, diagram this, show me the shape of this."
-disable-model-invocation: true
 license: MIT
 metadata:
   adapted-from: "plugins/show-me/skills/show-me in humanlayer/skills (https://github.com/humanlayer/skills/tree/4d69d20f6e9b57b4fcf0d501ccfb1be961f0f329/plugins/show-me/skills/show-me). Thanks to HumanLayer for the original."

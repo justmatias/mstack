@@ -1,7 +1,6 @@
 ---
 name: architect
 description: "Sketch the types, signatures and module boundaries of a change before writing code, compare two shapes, and pick the one with the clearest ownership; then stay in the loop while the implementation fills it in. Use for /architect, architect this, design this, or non-trivial work where jumping straight to code would lock in the wrong shape."
-disable-model-invocation: true
 license: MIT
 metadata:
   adapted-from: "pstack/skills/architect in cursor/plugins (https://github.com/cursor/plugins/tree/d42aff08aa58965d2735c4ead61a9af82b89d0d0/pstack/skills/architect). Thanks to Lauren Tan for the original."
