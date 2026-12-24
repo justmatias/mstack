@@ -2,8 +2,6 @@
 name: ship
 description: "Take a GitHub issue or a Markdown spec to a pull request that is ready to merge: turn it into a brief with acceptance criteria, settle open decisions, build the smallest change, prove each criterion, get an independent review, and hand off. Runs lite or full, and skips steps the repository is not set up for. Never merges. Use for /ship, ship issue 123, ship this spec, or take this issue to a PR."
 disable-model-invocation: true
-model: opus
-effort: medium
 license: MIT
 metadata:
   adapted-from: "skills/full-send and skills/full-stop in t3dotgg/tstack (https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414/skills). Thanks to Theo Browne for the originals."
@@ -44,16 +42,18 @@ Take the mode from the invocation, else from the repository's settings, else lit
 
 **High risk is always full.** Switch to full, whatever was asked for, when the change touches auth, permissions, payments, secrets, migrations, personal data, a public API, or an area the repository lists as high risk. Switch too when a lite review finds a blocker. Do not stop to ask. When the risk shows up after building started, keep the work, check its design if it crosses modules, and use the full review; ask only if the risk opens a new decision. Never go back to lite. Report what caused the switch.
 
-## Models
+## Models and tools
 
-| Role | Claude Code | Does |
+This workflow needs only a shell, `git`, an authenticated `gh` and a way to read files. Everything else a harness offers is optional.
+
+| Role | Model | Does |
 | --- | --- | --- |
-| Lead | `opus`, medium | This conversation: the brief, the design, every decision, the proof of each criterion, the hand-off |
-| Explorer | `haiku`, medium | Read-only lookups: where things live, who calls what, what the docs say |
-| Builder | `sonnet`, medium | Writes the code and tests from the brief, and the fixes |
-| Reviewer | `opus`, medium | A fresh subagent for each review round, never the lead |
+| Lead | strongest | This conversation: the brief, the design, every decision, the proof of each criterion, the hand-off |
+| Explorer | fastest | Read-only lookups: where things live, who calls what, what the docs say |
+| Builder | mid-tier | Writes the code and tests from the brief, and the fixes |
+| Reviewer | strongest | A fresh context for each review round, never the lead |
 
-Read [models.md](references/models.md) before starting the first subagent.
+Before the first step that uses one, read [harnesses.md](references/harnesses.md): it names the models and tools for your harness and what to do when one is missing.
 
 ## Repository setup
 
@@ -150,4 +150,4 @@ If the user pushes back on the PR after this, convert it to a draft before chang
 
 ## Asking the user
 
-After step 2 the user may be away. Use the question tool, with the PR link, the blocker and the options, your recommendation first. Ask only when a rule above says to, when the gate cannot pass and you cannot fix it, when the next step is outside the permissions, or when another PR makes this one obsolete. Without an answer, leave the PR as a draft and start the final message with the question.
+After step 2 the user may be away. Ask with the harness's question tool, or else in a message that ends the turn, with the PR link, the blocker and the options, your recommendation first. Ask only when a rule above says to, when the gate cannot pass and you cannot fix it, when the next step is outside the permissions, or when another PR makes this one obsolete. Without an answer, leave the PR as a draft and start the final message with the question.

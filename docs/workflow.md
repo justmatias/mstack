@@ -84,7 +84,7 @@ flowchart TD
 | Design with `architect` | No | When the change crosses modules |
 | Independent review | 1 round | Up to 3 rounds, 5 for sensitive changes |
 
-A run switches to full on its own when the change is high risk or when a lite review finds a blocker. In Claude Code, run it from an Opus session: Opus leads and reviews, Sonnet builds and Haiku explores.
+A run switches to full on its own when the change is high risk or when a lite review finds a blocker. Run it from a session on your strongest model, which leads and reviews; a mid-tier model builds and a fast one explores. In Claude Code those are Opus, Sonnet and Haiku.
 
 To change the defaults for a repository, add this section to its `AGENTS.md` or `CLAUDE.md`. Every line is optional:
 
@@ -99,6 +99,13 @@ To change the defaults for a repository, add this section to its `AGENTS.md` or 
 ```
 
 AEL runs when `.ael/` holds specs, rulepack when `.rulepack.toml` exists, and CI when the repository runs checks on pull requests. A step that does not apply is left out and named in the report. A step that applies but whose tool is missing stops the run.
+
+#### On another machine or harness
+
+`/ship` needs `git` and an authenticated [`gh`](https://cli.github.com/). Subagents, model choice, question tools and PR watchers are used when the harness has them.
+
+- **Claude Code, Cursor, Codex, Gemini CLI, Antigravity:** [set up the machine](#1-set-up-a-machine-once-per-machine). In Codex the command is `$ship`.
+- **Any other agent:** copy every `skills/<group>/<name>/` folder side by side into one folder, since the skills link to each other as siblings. Then tell the agent: "Follow `<folder>/ship/SKILL.md` for issue 123."
 
 ### When an agent gets something wrong
 
