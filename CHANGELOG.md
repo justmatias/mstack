@@ -2,6 +2,24 @@
 
 <!-- version list -->
 
+## v9.22.1 (2026-12-24)
+
+### Bug Fixes
+
+- **skills**: Let ship start every skill it runs
+  ([`ecbd851`](https://github.com/justmatias/mstack/commit/ecbd851fe9ed34d5a0b767840cb92fbe7a99eafc))
+
+### Code Style
+
+- Format the ship skills test
+  ([`ee9c6cf`](https://github.com/justmatias/mstack/commit/ee9c6cf8f82e14405914e65b8c5361b532f7e2f2))
+
+### Testing
+
+- Name the ship skills test by its condition
+  ([`e217047`](https://github.com/justmatias/mstack/commit/e21704761b2538037ba63ea744c04fa7e4c506a2))
+
+
 ## v9.22.0 (2026-12-24)
 
 ### Bug Fixes
