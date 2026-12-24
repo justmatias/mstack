@@ -105,6 +105,7 @@ Leave out a step whose condition is false, and say so in one line of the report.
 2. With AEL, run `ael skill show code` and follow it. A change to `.ael/` or to anything it protects stops for the user: accepting it is theirs alone.
 3. For a bug, reproduce it before changing code.
 4. Hand the builder the brief, and have it build only what the brief needs, with [lean](../lean/SKILL.md).
+5. Fetch again when the builder returns, and when the user says the base moved. If new commits rewrite the files you are changing, rebuild on them rather than resolving conflicts into code nobody designed.
 
 ## 4. Prove
 
