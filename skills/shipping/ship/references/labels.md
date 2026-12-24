@@ -1,0 +1,27 @@
+# Status labels
+
+One label on the source issue shows where its run stands.
+
+| Label | Set when | Color | Description |
+| --- | --- | --- | --- |
+| `status: building` | the source has been read, and again each time work resumes | `1d76db` | ship is working on it |
+| `status: needs you` | the run waits for an answer, an approval or a blocker only the user can clear | `d93f0b` | ship is waiting for you |
+| `status: ready` | the PR is handed off as ready to merge | `0e8a16` | the pull request is ready to merge |
+
+## When to leave them out
+
+Labels apply only when the source is an issue in a repository the user owns. Check once, before the first label:
+
+```sh
+gh api user --jq .login
+gh repo view <owner>/<repo> --json owner,viewerPermission
+```
+
+Leave them out when the owner is not that login, when `viewerPermission` is not `ADMIN`, or when the repository's settings skip `labels`. Leave them out too when any label command fails, and do not retry. A label never stops or delays the run: say in one line of the report why there is none.
+
+## Setting one
+
+1. Read the repository's labels with `gh label list --search status:` and create only the missing ones from the table, with `gh label create`. Never edit or delete a label that exists, whatever its color or description.
+2. Keep one status at a time: `gh issue edit <n> --add-label "<new>" --remove-label "<the other status label it has>"`.
+
+A closed issue keeps its last label. After a split, only the issue being shipped gets one.
