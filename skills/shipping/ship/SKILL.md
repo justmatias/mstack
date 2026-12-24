@@ -97,7 +97,7 @@ Leave out a step whose condition is false, and say so in one line of the report.
 
 ## 2. Decide
 
-1. In full mode, when the change crosses modules, sketch it with steps 1 to 3 of [architect](../architect/SKILL.md). Its approval happens below, with the brief.
+1. In full mode, when the change crosses modules, sketch it with steps 1 to 3 of [architect](../architect/SKILL.md), with the explorer doing its lookups. Its approval happens below, with the brief.
 2. If decisions are open, settle them with [grill-me](../grill-me/SKILL.md), limited to what the mode asks. Put the answers in the brief.
 3. Show the brief and the sketch, and get one approval for both, when the mode requires it. Confirming the end of the `grill-me` session counts.
 
