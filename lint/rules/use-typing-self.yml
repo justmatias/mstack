@@ -7,7 +7,7 @@ note: |
   base. Self follows the subclass. Import it from typing on Python 3.11 or
   newer, and from typing_extensions before that. Self is invalid on a metaclass.
 metadata:
-  source: rules/python-function-signatures.mdc
+  source: rules/python/python-function-signatures.mdc
 rule:
   kind: function_definition
   not:

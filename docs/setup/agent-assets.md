@@ -24,7 +24,7 @@ When the manifest already exists, setup preserves its other entries and backs it
 
 ## Rules
 
-Source rules live in `rules/<name>.mdc`. When installing a rule for a tool that does not load `.mdc` frontmatter:
+Source rules live in `rules/<group>/<name>.mdc`, grouped by the language they cover (`general/` covers any). They are installed flat, so each filename is unique across groups. When installing a rule for a tool that does not load `.mdc` frontmatter:
 
 1. Remove the YAML frontmatter block (`---` ... `---`).
 2. Remove the `## Checks` section (from `## Checks` until the next `## ` heading or end of file) and trim surrounding blank lines.
@@ -36,7 +36,7 @@ Source rules live in `rules/<name>.mdc`. When installing a rule for a tool that 
 
 For **Claude Code**, write each rendered rule to `~/.claude/rules/<name>.md`. For **Cursor**, print the rendered rules with each rule's `description` as a heading for the user to paste into Cursor Settings → Rules → User Rules.
 
-For **Codex** (`<codex>/AGENTS.md` or non-empty `<codex>/AGENTS.override.md`) and **Gemini CLI / Antigravity** (`~/.gemini/GEMINI.md`), join every rendered rule in `rules/*.mdc` sorted by filename with a blank line between rules, and wrap the block in markers:
+For **Codex** (`<codex>/AGENTS.md` or non-empty `<codex>/AGENTS.override.md`) and **Gemini CLI / Antigravity** (`~/.gemini/GEMINI.md`), join every rendered rule in `rules/**/*.mdc` sorted by filename with a blank line between rules, and wrap the block in markers:
 
 ```markdown
 <!-- mstack:begin -->
