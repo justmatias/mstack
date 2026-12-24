@@ -31,12 +31,17 @@ Ask which tools to configure: Claude Code, Cursor, Codex, Gemini CLI or Antigrav
 
 | Item | Claude Code | Cursor | Codex | Gemini CLI and Antigravity |
 | --- | --- | --- | --- | --- |
-| Skills (`skills/<group>/<name>/`, installed flat) | `~/.claude/skills/` | `~/.cursor/skills/`, see sharing | `~/.agents/skills/` in the home where Codex runs | `~/.agents/skills/` |
+| Skills (`skills/<group>/<name>/`, installed flat) | `~/.claude/skills/`, see linking | `~/.cursor/skills/`, see sharing | `~/.agents/skills/` in the home where Codex runs | `~/.agents/skills/` |
 | Antigravity skill discovery | — | — | — | `~/.gemini/config/skills.json` registers `~/.agents/skills/` |
 | Agents (`agents/<name>.md`) | `~/.claude/agents/` | `~/.cursor/agents/`, see sharing | `<codex>/agents/<name>.toml` | `~/.gemini/config/agents/` (Antigravity) |
 | Rules (`rules/<group>/<name>.mdc`, installed flat) | `~/.claude/rules/<name>.md` | pasted into Cursor Settings → Rules → User Rules | a managed block in `<codex>/AGENTS.md` | a managed block in `~/.gemini/GEMINI.md` |
 
 - **Sharing:** Cursor loads the skills in `~/.claude/skills/` and `~/.agents/skills/`, so it gets its own copy only when none of Claude Code, Codex, Gemini CLI or Antigravity is selected. It uses Claude Code's agents when both are selected. Gemini CLI and Antigravity load `~/.agents/skills/` too, so they share Codex's copy. Flag duplicates a selected tool can see, including copies in `~/.gemini/skills/`, `~/.gemini/config/skills/`, `~/.gemini/antigravity/skills/` and `~/.gemini/antigravity-cli/skills/`, which can shadow the shared one.
+- **Linking:** when Claude Code is selected together with Codex, Gemini CLI or Antigravity, and both skills folders are in the same home, keep one copy. `~/.agents/skills/<name>/` holds the files, and `~/.claude/skills/<name>` is a link to it: a junction on Windows (`New-Item -ItemType Junction -Path <link> -Target <folder>`), a symlink elsewhere (`ln -s <folder> <link>`). Otherwise install a copy.
+  - Link each mstack skill, never the whole folder: other tools keep their own items in both folders.
+  - Install and update the files in `~/.agents/skills/` only.
+  - An existing copy in `~/.claude/skills/` becomes a link when it matches the other copy or an older mstack version. When the user edited it, ask first (step 4).
+  - To remove or rename a skill, back up the files and remove the link itself: `cmd /c rmdir <link>` on Windows, `rm <link>` with no trailing slash elsewhere. Never delete recursively through a link, which can delete the files it points to.
 - **Gemini CLI and Antigravity:** the same rules block as Codex goes in `~/.gemini/GEMINI.md`, which both read ([Gemini CLI](https://geminicli.com/docs/cli/gemini-md/), [Antigravity](https://antigravity.google/docs/rules-workflows)). Agents install unchanged into Antigravity's `~/.gemini/config/agents/` ([subagents](https://antigravity.google/docs/subagents)); Gemini CLI's `~/.gemini/agents/` is not a target.
 - **Antigravity skill discovery:** register the shared `~/.agents/skills/` folder in `~/.gemini/config/skills.json` with an `entries` item whose path is `~/.agents/skills`. Antigravity reads this manifest in addition to its standard folders. If the manifest already exists, preserve its other entries and back it up before changing it; ask first if it contains user-specific edits.
 - **Codex agents:** TOML with `name` and `description` from the Markdown frontmatter and `developer_instructions` from its body; keep any upstream credit as TOML comments.
@@ -48,7 +53,8 @@ Formats and destinations: `docs/setup/agent-assets.md`.
 
 Compare each item with the installed one (`diff -ru` for folders, `diff -u` for files; ignore `.DS_Store`, `__pycache__`, `.mstack-backups`). For Antigravity, check whether `~/.gemini/config/skills.json` has an `entries` item for `~/.agents/skills`; keep every other entry. Compare rules in their rendered installed form (frontmatter and `## Checks` removed, `Applies to files matching ...` prepended from `globs`, and upstream credit appended per `docs/setup/agent-assets.md`; Claude Code rules turn `globs` into `paths` frontmatter instead).
 
-- **Missing:** install it.
+- **Missing:** install it, linked where linking applies.
+- **A broken link, a link elsewhere, or a copy where a link belongs:** fix it as linking says.
 - **Same:** nothing to do.
 - **Different:** check `git -C <mstack> log -p -- <path>` (add `--follow` for a rule, which may have moved between folders). If the installed copy equals an older mstack version, update it with a backup without asking. Otherwise the user edited it or it is someone else's item with the same name: ask (step 4).
 - **Old setup leftovers:** a symlink into a checkout (replace with a copy), a renamed skill (`integrate-skills` → `integrate`, `reflect-rules` → `reflect`, `correct-rules` → `correct`, `sync-rules` → `sync`, `review` → `diff-review`, `declutter` → `lean-review`, `rework-prompt` → `rework`, `full-stop` → `ship`), a removed skill (`recall`, `blast-radius`, `tdd`, `to-questionnaire`, `full-send`), or an extra copy in a compatibility folder. Before proposing removal, confirm the old copy matches mstack's history and each tool can find the replacement.
@@ -72,7 +78,7 @@ Choices: **keep** theirs, **update** to mstack's, **replace** a similar item wit
    For Antigravity skill discovery, create `~/.gemini/config/skills.json` with `{"entries": [{"path": "~/.agents/skills"}]}` when it is missing. When it exists, merge the entry into its `entries` array without removing other paths.
 2. **Cursor rules:** print the approved rules as one plain-text block (each `description` as a heading, then the rendered text) for the user to paste into Cursor Settings → Rules → User Rules.
 3. Verify the installed setup for every selected tool:
-   - every mstack skill is present in the expected folder and has valid `SKILL.md` frontmatter (`name` matching folder, non-empty `description`) and working relative links;
+   - every mstack skill is present in the expected folder, as a working link where linking applies, and has valid `SKILL.md` frontmatter (`name` matching folder, non-empty `description`) and working relative links;
    - no selected tool loads duplicate copies of the same skill across folders it reads;
    - Antigravity's `~/.gemini/config/skills.json` registers `~/.agents/skills`;
    - Claude Code rules match the rendered `.mdc` rules, with `paths` as their only frontmatter;

@@ -22,6 +22,7 @@ Check every category below and record each finding with its severity (`error` or
 | --- | --- | --- | --- |
 | Checkout & tools | `git` available (and `gh` if used by skills); `<mstack>` is a git repo; check `git -C <mstack> status --porcelain` for uncommitted changes. If the user asked about updates, compare local `HEAD`/tags against `git -C <mstack> ls-remote --tags origin` | Report missing tools or uncommitted work (never commit, stash or discard). If behind and clean on the default branch, propose `git -C <mstack> pull --ff-only` | Yes, to install tools or pull the checkout |
 | Skills installed & drift | Every `<mstack>/skills/<group>/<name>/` exists in the expected flat folder (`~/.claude/skills/`, `~/.cursor/skills/` if not sharing, `~/.agents/skills/` for Codex/Gemini/Antigravity) and matches `<mstack>` | Step 3, for missing or drifted items only | Depends on state |
+| Skill links | Where the linking rule of `setup-mstack` applies, each `~/.claude/skills/<name>` is a link to `~/.agents/skills/<name>` that resolves. A broken link, a link elsewhere or a separate copy is a finding | Relink as `setup-mstack` describes | Yes, for user edits in a separate copy |
 | Skill validity | Each installed `SKILL.md` has valid YAML frontmatter, `name` matching the folder, non-empty `description`, and working relative links | Reinstall mstack skills via step 3; for user-owned skills, propose the smallest fix | Yes, for user-owned skills |
 | Duplicate skills | Cursor loads `~/.claude/skills/`, `~/.cursor/skills/` and `~/.agents/skills/`; Gemini CLI and Antigravity load `~/.agents/skills/` plus `~/.gemini/skills/`, `~/.gemini/config/skills/`, `~/.gemini/antigravity/skills/` and `~/.gemini/antigravity-cli/skills/` | Back up and remove redundant copies only when every selected tool can still load one copy | Yes, for any personal edits |
 | Antigravity discovery | When `gemini` is selected, `~/.gemini/config/skills.json` contains an `entries` item with `"path": "~/.agents/skills"` | Create the manifest if missing, or back up and merge the entry while preserving other entries | Yes, if the manifest exists and has user edits |
@@ -45,6 +46,7 @@ For each skill, rule or agent that differs from `<mstack>`, compare the installe
 Always:
 
 - **Back up first**, into `<folder>/.mstack-backups/<YYYYMMDD-HHMMSS UTC>/<name>`. Place rule and agent backups beside their folder (`<folder's parent>/.mstack-backups/<timestamp>/rules/<name>` or `.../agents/<name>`) so tools never load them. Back up shared files (`AGENTS.md`, `GEMINI.md`, `skills.json`) whole. Never `<name>.bak`.
+- For a linked skill, back up and replace the files in `~/.agents/skills/` and leave the link in place. Never move the link into backups instead of the files, or delete recursively through it.
 - Render `.mdc` rules strictly according to `<mstack>/docs/setup/agent-assets.md`.
 - Respect `<mstack>/.agents/skills/setup-mstack/SKILL.md` folder-sharing rules for the selected tools.
 
