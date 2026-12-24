@@ -15,7 +15,7 @@ This skill runs from the mstack checkout (`<mstack>`, the folder with `skills/` 
 1. Every selected tool loads the mstack skills, rules and agents.
 2. Text outside managed rule blocks is unchanged.
 3. Everything replaced is backed up, and every difference from the user's setup was their decision.
-4. Verification confirms no missing items, no unexpected duplicates across shared folders, no frontmatter left in Claude Code rules, valid managed rule blocks, and valid Antigravity skill discovery.
+4. Verification confirms no missing items, no unexpected duplicates across shared folders, no frontmatter other than `paths` in Claude Code rules, valid managed rule blocks, and valid Antigravity skill discovery.
 
 ## Never break
 
@@ -46,11 +46,11 @@ Formats and destinations: `docs/setup/agent-assets.md`.
 
 ## 2. Compare what is there
 
-Compare each item with the installed one (`diff -ru` for folders, `diff -u` for files; ignore `.DS_Store`, `__pycache__`, `.mstack-backups`). For Antigravity, check whether `~/.gemini/config/skills.json` has an `entries` item for `~/.agents/skills`; keep every other entry. Compare rules in their rendered installed form (frontmatter and `## Checks` removed, `Applies to files matching ...` prepended from `globs`, and upstream credit appended per `docs/setup/agent-assets.md`).
+Compare each item with the installed one (`diff -ru` for folders, `diff -u` for files; ignore `.DS_Store`, `__pycache__`, `.mstack-backups`). For Antigravity, check whether `~/.gemini/config/skills.json` has an `entries` item for `~/.agents/skills`; keep every other entry. Compare rules in their rendered installed form (frontmatter and `## Checks` removed, `Applies to files matching ...` prepended from `globs`, and upstream credit appended per `docs/setup/agent-assets.md`; Claude Code rules turn `globs` into `paths` frontmatter instead).
 
 - **Missing:** install it.
 - **Same:** nothing to do.
-- **Different:** check `git -C <mstack> log -p -- <path>`. If the installed copy equals an older mstack version, update it with a backup without asking. Otherwise the user edited it or it is someone else's item with the same name: ask (step 4).
+- **Different:** check `git -C <mstack> log -p -- <path>` (add `--follow` for a rule, which may have moved between folders). If the installed copy equals an older mstack version, update it with a backup without asking. Otherwise the user edited it or it is someone else's item with the same name: ask (step 4).
 - **Old setup leftovers:** a symlink into a checkout (replace with a copy), a renamed skill (`integrate-skills` → `integrate`, `reflect-rules` → `reflect`, `correct-rules` → `correct`, `sync-rules` → `sync`, `review` → `diff-review`, `declutter` → `lean-review`, `rework-prompt` → `rework`, `full-stop` → `ship`), a removed skill (`recall`, `blast-radius`, `tdd`, `to-questionnaire`, `full-send`), or an extra copy in a compatibility folder. Before proposing removal, confirm the old copy matches mstack's history and each tool can find the replacement.
 - **Similar:** another installed item doing the same job under another name. An installed name that an mstack item's `metadata.adapted-from*` credits is one. For the rest, compare names and descriptions. Read both before recommending. A same-name overlap shows as **Different**: recommend **Combine**.
 
@@ -75,7 +75,7 @@ Choices: **keep** theirs, **update** to mstack's, **replace** a similar item wit
    - every mstack skill is present in the expected folder and has valid `SKILL.md` frontmatter (`name` matching folder, non-empty `description`) and working relative links;
    - no selected tool loads duplicate copies of the same skill across folders it reads;
    - Antigravity's `~/.gemini/config/skills.json` registers `~/.agents/skills`;
-   - Claude Code rules have no YAML frontmatter and match the rendered `.mdc` rules;
+   - Claude Code rules match the rendered `.mdc` rules, with `paths` as their only frontmatter;
    - Codex and Gemini global instructions each have one valid `<!-- mstack:begin -->` ... `<!-- mstack:end -->` block matching the rendered rules;
    - agents are installed in each selected tool's expected format and folder.
    Fix every gap and note any intentional differences the user chose to keep.
