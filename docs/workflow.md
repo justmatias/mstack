@@ -101,7 +101,7 @@ AEL runs when `.ael/` holds specs, rulepack when `.rulepack.toml` exists, and CI
 
 #### On another machine or harness
 
-In a repository you own, `/ship` marks the issue with one status label: `status: building`, `status: needs you` or `status: ready`. It creates the ones that are missing. Elsewhere, or if labels cannot be set, it leaves them out. To turn them off, add `labels` to `skip`.
+In a repository you administer, your own or an organization's, `/ship` marks the issue with one status label: `status: building`, `status: needs you` or `status: ready`. It creates the ones that are missing. Elsewhere, or if labels cannot be set, it leaves them out. To turn them off, add `- skip: labels` under `## Ship` in the repository's `AGENTS.md` or `CLAUDE.md`, or in your global instructions for every repository.
 
 `/ship` needs `git` and an authenticated [`gh`](https://cli.github.com/). Subagents, model choice, question tools and PR watchers are used when the harness has them.
 

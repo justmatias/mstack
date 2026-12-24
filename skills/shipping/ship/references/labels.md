@@ -10,14 +10,13 @@ One label on the source issue shows where its run stands.
 
 ## When to leave them out
 
-Labels apply only when the source is an issue in a repository the user owns. Check once, before the first label:
+Labels apply only when the source is an issue in a repository the user administers, their own or an organization's. Check once, before the first label:
 
 ```sh
-gh api user --jq .login
-gh repo view <owner>/<repo> --json owner,viewerPermission
+gh repo view <owner>/<repo> --json viewerPermission --jq .viewerPermission
 ```
 
-Leave them out when the owner is not that login, when `viewerPermission` is not `ADMIN`, or when the repository's settings skip `labels`. Leave them out too when any label command fails, and do not retry. A label never stops or delays the run: say in one line of the report why there is none.
+Leave them out when the answer is not `ADMIN`, or when a `## Ship` section, in the repository's `AGENTS.md` or `CLAUDE.md` or in the user's global instructions, has `- skip: labels`. Leave them out too when any label command fails, and do not retry. A label never stops or delays the run: say in one line of the report why there is none.
 
 ## Setting one
 

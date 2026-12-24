@@ -78,7 +78,7 @@ Read the `## Ship` section of the repository's `AGENTS.md` or `CLAUDE.md`, and o
 | AEL | `.ael/` contains `.k` files |
 | Rulepack | `.rulepack.toml` exists |
 | CI | the repository runs checks on pull requests |
-| Status labels | the source is an issue in a repository the user owns |
+| Status labels | the source is an issue in a repository the user administers |
 
 Leave out a step whose condition is false, and say so in one line of the report. When a check's condition is true but its tool is missing or broken, stop and tell the user: a check that could not run is not a pass. Status labels are not a check: follow [labels.md](references/labels.md), and never let one stop the run.
 
