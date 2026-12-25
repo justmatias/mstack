@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v10.4.0 (2026-12-25)
+
+### Features
+
+- **skills**: Mark externally blocked ship runs with a label
+  ([`b686a14`](https://github.com/justmatias/mstack/commit/b686a1448210fa9a617ace4c017c35871bae89ed))
+
+
 ## v10.3.0 (2026-12-24)
 
 ### Features
