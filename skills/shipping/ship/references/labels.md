@@ -5,8 +5,11 @@ One label on the source issue shows where its run stands.
 | Label | Set when | Color | Description |
 | --- | --- | --- | --- |
 | `status: building` | the source has been read, and again each time work resumes | `1d76db` | ship is working on it |
-| `status: needs you` | the run waits for an answer, an approval or a blocker only the user can clear | `d93f0b` | ship is waiting for you |
+| `status: needs you` | the run waits for something the user can do: an answer, an approval or work that clears a blocker | `d93f0b` | ship is waiting for you |
+| `status: blocked` | the run waits for something neither the user nor the agent can do, such as a release of a dependency or another person's review | `6e7781` | ship is waiting on someone or something else |
 | `status: ready` | the PR is handed off as ready to merge | `0e8a16` | the pull request is ready to merge |
+
+If the user or the agent can clear a blocker, even with extra work such as a workaround the user would accept, it is not `status: blocked`. Say in the report what the run is blocked on.
 
 ## When to leave them out
 
