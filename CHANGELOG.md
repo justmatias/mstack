@@ -2,6 +2,17 @@
 
 <!-- version list -->
 
+## v10.6.0 (2026-12-27)
+
+### Features
+
+- **rules**: Limit test growth in the testing rule
+  ([`f5e9b6b`](https://github.com/justmatias/mstack/commit/f5e9b6b8bdbd3d3888476668b6c2e144240ee879))
+
+- **skills**: Keep tests within a budget in lean and lean-review
+  ([`4208a2b`](https://github.com/justmatias/mstack/commit/4208a2b91abfb23013974d2559d77c7e28772a78))
+
+
 ## v10.5.0 (2026-12-27)
 
 ### Features
