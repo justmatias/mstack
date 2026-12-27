@@ -2,6 +2,17 @@
 
 <!-- version list -->
 
+## v10.5.0 (2026-12-27)
+
+### Features
+
+- **rules**: Wrap commit message body lines at 72 characters
+  ([`024c12e`](https://github.com/justmatias/mstack/commit/024c12e6c1d39184f31321fff8d3abd3526e667e))
+
+- **skills**: Refine lean-review docstring and test-skip guidance
+  ([`efb1a33`](https://github.com/justmatias/mstack/commit/efb1a33035356c61adb37cf2b4df21baf7e96eb3))
+
+
 ## v10.4.0 (2026-12-25)
 
 ### Features
