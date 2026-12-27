@@ -61,6 +61,7 @@ Challenge the approach before polishing individual lines. If an experiment can s
 - Code you move or merge keeps its error handling and validation.
 - A shortcut with a known limit gets one comment: `shortcut: <the limit>, <when to upgrade>`.
 - New non-trivial logic (a branch, a loop, a parser, money or security) leaves one small test. Trivial changes need none.
+- Extend or parametrize an existing test before adding one. Reuse its fixtures and setup.
 
 **Short is not cryptic.** A line that needs decoding is not short. The repo's rules win over line count: when a rule asks for spelled-out names, a named local, a model instead of a tuple or a split function, follow it and count the lines it costs as necessary.
 
@@ -71,6 +72,8 @@ For each significant addition, identify the requirement, caller or concrete fail
 Apply one coherent cut at a time. Check the affected behavior against the requirements and baseline, including relevant boundaries. Investigate failures before keeping a cut. Never weaken an assertion to make it pass.
 
 Reread the full diff after each pass. Implement the next useful simplification yourself. Stop when further cuts would compromise a requirement, clarity, safety or meaningful coverage. Run the repo's relevant tests, lint and type checks on the final change.
+
+Before replying, compare added test lines with changed source lines using `git diff --numstat`. Past twice the source and 60 lines, do another pass on the tests: merge cases, drop duplicated setup and remove tests that pin nothing a caller would notice. Changes that only add tests are exempt.
 
 ## Never cut
 

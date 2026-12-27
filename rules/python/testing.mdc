@@ -8,7 +8,10 @@ alwaysApply: false
 
 - Wait for the condition you need, or inject a fake clock.
 - Name the specific exception the behavior promises.
-- Cover one behavior per test and name it.
+- Cover one behavior per test and name it. A new input for a covered behavior is a `params` case or an assertion in its test, not a new function.
+- Before writing a test, find the one that already covers the behavior and extend it.
+- Add a test for a failure a user or caller would notice, not for each branch or helper.
+- When a change adds more than 60 test lines and more than twice its changed source lines, merge or cut tests, or say why they stay. Changes that only add tests are exempt.
 - Test public behavior, not private helpers or internals.
 - Unit tests don't reach the network or the real clock.
 - When the action under test changes or removes state, assert the starting state before it and the resulting state after it.
