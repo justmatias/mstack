@@ -18,7 +18,6 @@ Why: explicit dependencies show setup order. Names tell the reader what a fixtur
 
 ## Checks
 - enforced-by: conftest-has-only-fixtures
-- enforced-by: no-parametrized-test
 - enforced-by: no-underscore-fixture-parameter
 - enforced-by: no-value-fixture-in-usefixtures
 - enforced-by: patch-environment-in-fixtures

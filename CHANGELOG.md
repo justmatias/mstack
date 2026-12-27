@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v11.0.0 (2026-12-27)
+
+### Features
+
+- **checks**: Allow pytest.mark.parametrize
+  ([`3757219`](https://github.com/justmatias/mstack/commit/37572196dfb14b2bfd31b4ad4b799ab32b832195))
+
+### Breaking Changes
+
+- **checks**: The no-parametrized-test check is gone. Remove it from any pack_overrides entry that
+  names it.
+
+
 ## v10.6.0 (2026-12-27)
 
 ### Features
