@@ -22,7 +22,6 @@ checks = [
     "no-broad-pytest-raises",
     "no-fixture-in-test-module",
     "no-json-body-indexing",
-    "no-parametrized-test",
     "no-real-clock-in-tests",
     "no-skip-without-reason",
     "no-sleep-in-tests",
