@@ -11,7 +11,7 @@ metadata:
 
 # Lean review
 
-Make working code smaller without changing what it does: same outputs, errors and side effects, in the same order, with existing tests passing unedited. A new contributor must understand the result at least as fast as the original; revert any change that needs decoding. The repo's conventions win over every signal below. For new code, use [lean](../lean/SKILL.md).
+Make working code smaller without changing what it does: same outputs, errors and side effects, in the same order, with existing tests passing unedited (except in a test-only step, see step 4). A new contributor must understand the result at least as fast as the original; revert any change that needs decoding. The repo's conventions win over every signal below. For new code, use [lean](../lean/SKILL.md).
 
 This skill edits files and does not commit unless asked.
 
@@ -45,6 +45,8 @@ Start from [the smell baseline](../diff-review/references/smell-baseline.md): ea
 | Redundant cast or assertion | Remove it |
 | A `get_` that mutates, an `is_` that returns a value | Rename to what it does |
 | A comment or docstring that restates the code (including internal helpers and test fixtures) | Delete; keep ones that explain why or a non-obvious contract |
+| Tests that differ only in inputs and expected values | One parametrized test, keeping every case |
+| Added test lines over 60 and over twice the changed source lines | Merge tests and share setup |
 | A list or dict built in a loop, `if c: return True else: return False` | A comprehension, `return c` |
 
 Do not inline a helper that names a concept, merge simple functions into a complex one, or remove an abstraction that exists for testability. Flag judgment calls (state threaded through many layers, a possibly load-bearing abstraction) instead of changing them.
@@ -53,7 +55,7 @@ With `--report`, list each opportunity by file and line with its signal and prop
 
 ## 4. Apply one change at a time
 
-For each change: make it, run the tests that cover it (the full suite when unsure) and the repo's linters, then keep it or revert it. Comment-, docstring-, and prose-only edits cannot affect runtime behavior: skip running test suites (and environment rebuilds done solely for tests), and verify by inspecting the diff plus fast syntax or formatting checks. Never edit a test to make a simplification pass, and never batch untested changes. A change touching hundreds of lines is a codemod job (ast-grep `fix:`), not hand edits. If the user commits, simplifications go in their own `refactor(<scope>): ...` commits.
+For each change: make it, run the tests that cover it (the full suite when unsure) and the repo's linters, then keep it or revert it. Comment-, docstring-, and prose-only edits cannot affect runtime behavior: skip running test suites (and environment rebuilds done solely for tests), and verify by inspecting the diff plus fast syntax or formatting checks. Never edit a test to make a simplification pass, and never batch untested changes. A test-only step may merge or parametrize tests when source is untouched and every case and assertion survives: run them before and after. Flag a case you would delete instead of deleting it. A change touching hundreds of lines is a codemod job (ast-grep `fix:`), not hand edits. If the user commits, simplifications go in their own `refactor(<scope>): ...` commits.
 
 ## 5. Compare before and after
 
@@ -67,6 +69,6 @@ A short list, empty lines left out:
 - Net: `+<added> −<deleted>`.
 - Changes: one line each with its signal ("`handle`: nested checks → guard clauses").
 - Flagged, not changed: judgment calls and untested code left alone.
-- Checks: the commands run and results; confirm no test was edited.
+- Checks: the commands run and results; confirm no test was edited outside a test-only step.
 
 When the same signal keeps recurring and a check could catch it, suggest [correct](../correct/SKILL.md) or [sync](../sync/SKILL.md) in one line.
