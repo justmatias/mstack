@@ -12,7 +12,7 @@ metadata:
 
 - Commit subjects follow Conventional Commits: `type(scope)!: summary`, with a type from the repo's allowed list.
 - The subject is at most 72 characters, in the imperative mood ("add", not "added"), with no trailing period.
-- When there is a body, separate it from the subject with a blank line, and explain why the change was made, not what it does.
+- When there is a body, separate it from the subject with a blank line, wrap its lines at 72 characters, and explain why the change was made, not what it does.
 - One logical change per commit.
 - Never commit secrets, keys or local settings files.
 - Name each branch you create `type/short-description`: a type from the commit type list, then lowercase words joined by hyphens.

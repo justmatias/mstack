@@ -44,7 +44,7 @@ Start from [the smell baseline](../diff-review/references/smell-baseline.md): ea
 | Unreachable branches, unused names, commented-out code | Delete, after confirming nothing reaches it |
 | Redundant cast or assertion | Remove it |
 | A `get_` that mutates, an `is_` that returns a value | Rename to what it does |
-| A comment that restates the code | Delete; keep comments that explain why |
+| A comment or docstring that restates the code (including internal helpers and test fixtures) | Delete; keep ones that explain why or a non-obvious contract |
 | A list or dict built in a loop, `if c: return True else: return False` | A comprehension, `return c` |
 
 Do not inline a helper that names a concept, merge simple functions into a complex one, or remove an abstraction that exists for testability. Flag judgment calls (state threaded through many layers, a possibly load-bearing abstraction) instead of changing them.
@@ -53,7 +53,7 @@ With `--report`, list each opportunity by file and line with its signal and prop
 
 ## 4. Apply one change at a time
 
-For each change: make it, run the tests that cover it (the full suite when unsure) and the repo's linters, then keep it or revert it. Never edit a test to make a simplification pass, and never batch untested changes. A change touching hundreds of lines is a codemod job (ast-grep `fix:`), not hand edits. If the user commits, simplifications go in their own `refactor(<scope>): ...` commits.
+For each change: make it, run the tests that cover it (the full suite when unsure) and the repo's linters, then keep it or revert it. Comment-, docstring-, and prose-only edits cannot affect runtime behavior: skip running test suites (and environment rebuilds done solely for tests), and verify by inspecting the diff plus fast syntax or formatting checks. Never edit a test to make a simplification pass, and never batch untested changes. A change touching hundreds of lines is a codemod job (ast-grep `fix:`), not hand edits. If the user commits, simplifications go in their own `refactor(<scope>): ...` commits.
 
 ## 5. Compare before and after
 
